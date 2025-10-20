@@ -1,0 +1,334 @@
+Sku	Ref	Loc	Category	Brand	StockOnHand	BuyPrice	SellPrice
+10014552 / Berlin	10014552	Berlin	Footwear	Belkin	24.80005	7.37	17.18
+10014552 / DistributionCenter	10014552	DistributionCenter	Footwear	Belkin	1541	7.37	17.18
+10014552 / Milan	10014552	Milan	Footwear	Belkin	310	7.37	17.18
+10014552 / Paris	10014552	Paris	Footwear	Belkin	251	7.37	17.18
+10095232 / Berlin	10095232	Berlin	Footwear	Hoover	8	26.68	51.68
+10095232 / DistributionCenter	10095232	DistributionCenter	Footwear	Hoover	16	26.68	51.68
+10095232 / Milan	10095232	Milan	Footwear	Hoover	9.800003	26.68	51.68
+10095232 / Paris	10095232	Paris	Footwear	Hoover	24	26.68	51.68
+10099950 / Berlin	10099950	Berlin	Footwear	Staples	38	33.06	32.526
+10099950 / DistributionCenter	10099950	DistributionCenter	Footwear	Staples	20.70001	33.06	32.526
+10099950 / Milan	10099950	Milan	Footwear	Staples	12	33.06	32.526
+10099950 / Paris	10099950	Paris	Footwear	Staples	5	33.06	32.526
+10132892 / Berlin	10132892	Berlin	Footwear	Acco	5.699997	46.38	44.0375
+10132892 / DistributionCenter	10132892	DistributionCenter	Footwear	Acco	25	46.38	44.0375
+10132892 / Milan	10132892	Milan	Footwear	Acco	33	46.38	44.0375
+10132892 / Paris	10132892	Paris	Footwear	Acco	1	46.38	44.0375
+10136626 / Berlin	10136626	Berlin	Footwear	Avery	2	40	84.54
+10136626 / DistributionCenter	10136626	DistributionCenter	Footwear	Avery	11	40	84.54
+10136626 / Milan	10136626	Milan	Footwear	Avery	28	40	84.54
+10136626 / Paris	10136626	Paris	Footwear	Avery	3	40	84.54
+10210677 / Berlin	10210677	Berlin	Footwear	Catalog	33	63.65	61.6915
+10210677 / DistributionCenter	10210677	DistributionCenter	Footwear	Catalog	28	63.65	61.6915
+10210677 / Milan	10210677	Milan	Footwear	Catalog	3.200001	63.65	61.6915
+10210677 / Paris	10210677	Paris	Footwear	Catalog	8	63.65	61.6915
+10255812 / Berlin	10255812	Berlin	Footwear	Fellowes	16.2	8	20.86
+10255812 / DistributionCenter	10255812	DistributionCenter	Footwear	Fellowes	1932	8	20.86
+10255812 / Milan	10255812	Milan	Footwear	Fellowes	20.2	8	20.86
+10255812 / Paris	10255812	Paris	Footwear	Fellowes	10	8	20.86
+10422793 / Berlin	10422793	Berlin	Footwear	GBC	0	13.24	30.56
+10422793 / DistributionCenter	10422793	DistributionCenter	Footwear	GBC	29.60001	13.24	30.56
+10422793 / Milan	10422793	Milan	Footwear	GBC	83	13.24	30.56
+10422793 / Paris	10422793	Paris	Footwear	GBC	68	13.24	30.56
+10592438 / Berlin	10592438	Berlin	Footwear	Presstex	252	3.44	4.485
+10592438 / DistributionCenter	10592438	DistributionCenter	Footwear	Presstex	22	3.44	4.485
+10592438 / Milan	10592438	Milan	Footwear	Presstex	46	3.44	4.485
+10592438 / Paris	10592438	Paris	Footwear	Presstex	700	3.44	4.485
+10595489 / Berlin	10595489	Berlin	Footwear	Wilson	6.299999	37.84	104.34
+10595489 / DistributionCenter	10595489	DistributionCenter	Footwear	Wilson	86.59998	37.84	104.34
+10595489 / Milan	10595489	Milan	Footwear	Wilson	22	37.84	104.34
+10595489 / Paris	10595489	Paris	Footwear	Wilson	44	37.84	104.34
+10678449 / Berlin	10678449	Berlin	Footwear	Wilson	71	33.06	74.685
+10678449 / DistributionCenter	10678449	DistributionCenter	Footwear	Wilson	12	33.06	74.685
+10678449 / Milan	10678449	Milan	Footwear	Wilson	12.89999	33.06	74.685
+10678449 / Paris	10678449	Paris	Footwear	Wilson	18	33.06	74.685
+10764226 / Berlin	10764226	Berlin	Footwear	Wilson	15	17.37	53.745
+10764226 / DistributionCenter	10764226	DistributionCenter	Footwear	Wilson	10	17.37	53.745
+10764226 / Milan	10764226	Milan	Footwear	Wilson	18.2	17.37	53.745
+10764226 / Paris	10764226	Paris	Footwear	Wilson	14	17.37	53.745
+11045096 / Berlin	11045096	Berlin	Footwear	XtraLife	27	36.92	40.1635
+11045096 / DistributionCenter	11045096	DistributionCenter	Footwear	XtraLife	42	36.92	40.1635
+11045096 / Milan	11045096	Milan	Footwear	XtraLife	15	36.92	40.1635
+11045096 / Paris	11045096	Paris	Footwear	XtraLife	9	36.92	40.1635
+11097836 / Berlin	11097836	Berlin	Climbing	O'Sullivan	31	24.96	72.42
+11097836 / DistributionCenter	11097836	DistributionCenter	Climbing	O'Sullivan	20	24.96	72.42
+11097836 / Milan	11097836	Milan	Climbing	O'Sullivan	79	24.96	72.42
+11097836 / Paris	11097836	Paris	Climbing	O'Sullivan	142	24.96	72.42
+11481389 / Berlin	11481389	Berlin	Climbing	Rush	81	13.24	43.5
+11481389 / DistributionCenter	11481389	DistributionCenter	Climbing	Rush	0	13.24	43.5
+11481389 / Milan	11481389	Milan	Climbing	Rush	157	13.24	43.5
+11481389 / Paris	11481389	Paris	Climbing	Rush	9	13.24	43.5
+11557472 / Berlin	11557472	Berlin	Climbing	Safco	25	24.4	62.97
+11557472 / DistributionCenter	11557472	DistributionCenter	Climbing	Safco	102	24.4	62.97
+11557472 / Milan	11557472	Milan	Climbing	Safco	271	24.4	62.97
+11557472 / Paris	11557472	Paris	Climbing	Safco	51	24.4	62.97
+11635178 / Berlin	11635178	Berlin	Climbing	Hon	91	9.35	16.133
+11635178 / DistributionCenter	11635178	DistributionCenter	Climbing	Hon	0	9.35	16.133
+11635178 / Milan	11635178	Milan	Climbing	Hon	39	9.35	16.133
+11635178 / Paris	11635178	Paris	Climbing	Hon	69	9.35	16.133
+11711100 / Berlin	11711100	Berlin	Jackets	Gyration	7.400002	13.97	32.1
+11711100 / DistributionCenter	11711100	DistributionCenter	Jackets	Gyration	32	13.97	32.1
+11711100 / Milan	11711100	Milan	Jackets	Gyration	42	13.97	32.1
+11711100 / Paris	11711100	Paris	Jackets	Gyration	184	13.97	32.1
+11711150 / Berlin	11711150	Berlin	Jackets	Hewlett-Packard	56	74.73	110
+11711150 / DistributionCenter	11711150	DistributionCenter	Jackets	Hewlett-Packard	100	74.73	110
+11711150 / Milan	11711150	Milan	Jackets	Hewlett-Packard	13	74.73	110
+11711150 / Paris	11711150	Paris	Jackets	Hewlett-Packard	51	74.73	110
+11711636 / Berlin	11711636	Berlin	Jackets	Hewlett-Packard	29	24.91	42.72
+11711636 / DistributionCenter	11711636	DistributionCenter	Jackets	Hewlett-Packard	108	24.91	42.72
+11711636 / Milan	11711636	Milan	Jackets	Hewlett-Packard	10	24.91	42.72
+11711636 / Paris	11711636	Paris	Jackets	Hewlett-Packard	11	24.91	42.72
+11780124 / Berlin	11780124	Berlin	Jackets	Imation	91	3.52	36.39
+11780124 / DistributionCenter	11780124	DistributionCenter	Jackets	Imation	417	3.52	36.39
+11780124 / Milan	11780124	Milan	Jackets	Imation	0	3.52	36.39
+11780124 / Paris	11780124	Paris	Jackets	Imation	0.4000001	3.52	36.39
+11788268 / Berlin	11788268	Berlin	Jackets	Imation	7.099998	63.65	142.89
+11788268 / DistributionCenter	11788268	DistributionCenter	Jackets	Imation	243	63.65	142.89
+11788268 / Milan	11788268	Milan	Jackets	Imation	43	63.65	142.89
+11788268 / Paris	11788268	Paris	Jackets	Imation	98	63.65	142.89
+11800905 / Berlin	11800905	Berlin	Jackets	Keytronic	39	17.88	37.23
+11800905 / DistributionCenter	11800905	DistributionCenter	Jackets	Keytronic	59	17.88	37.23
+11800905 / Milan	11800905	Milan	Jackets	Keytronic	0	17.88	37.23
+11800905 / Paris	11800905	Paris	Jackets	Keytronic	201	17.88	37.23
+11906239 / Berlin	11906239	Berlin	Jackets	Logitech	303	31.33	45.1035
+11906239 / DistributionCenter	11906239	DistributionCenter	Jackets	Logitech	370	31.33	45.1035
+11906239 / Milan	11906239	Milan	Jackets	Logitech	4.700001	31.33	45.1035
+11906239 / Paris	11906239	Paris	Jackets	Logitech	6	31.33	45.1035
+11914966 / DistributionCenter	11914966	DistributionCenter	Bikes	Microsoft	20	28.51	61.48
+11929369 / Berlin	11929369	Berlin	Jackets	TDK	85	8.85	15.054
+11929369 / DistributionCenter	11929369	DistributionCenter	Jackets	TDK	23	8.85	15.054
+11929369 / Milan	11929369	Milan	Jackets	TDK	90	8.85	15.054
+11929369 / Paris	11929369	Paris	Jackets	TDK	14	8.85	15.054
+11941800 / Berlin	11941800	Berlin	Jackets	U.S.	87	24.91	27.8135
+11941800 / DistributionCenter	11941800	DistributionCenter	Jackets	U.S.	19.5	24.91	27.8135
+11941800 / Milan	11941800	Milan	Jackets	U.S.	97	24.91	27.8135
+11941800 / Paris	11941800	Paris	Jackets	U.S.	142	24.91	27.8135
+12401265 / Berlin	12401265	Berlin	Jackets	Verbatim	51	4.84	11.1345
+12401265 / DistributionCenter	12401265	DistributionCenter	Jackets	Verbatim	395	4.84	11.1345
+12401265 / Milan	12401265	Milan	Jackets	Verbatim	374	4.84	11.1345
+12401265 / Paris	12401265	Paris	Jackets	Verbatim	1881	4.84	11.1345
+12407652 / DistributionCenter	12407652	DistributionCenter	Bikes	Verbatim	20.4	13.69	35
+12409642 / DistributionCenter	12409642	DistributionCenter	Bikes	Canon	68	47.06	80.49
+12451991 / Berlin	12451991	Berlin	Jackets	Sharp	28	22.54	44.48
+12451991 / DistributionCenter	12451991	DistributionCenter	Jackets	Sharp	0	22.54	44.48
+12451991 / Milan	12451991	Milan	Jackets	Sharp	10	22.54	44.48
+12451991 / Paris	12451991	Paris	Jackets	Sharp	7	22.54	44.48
+12561507 / DistributionCenter	12561507	DistributionCenter	Boards	Ampad	13	29.34	53.54
+12564089 / Berlin	12564089	Berlin	Footwear	Jet-Pak	6	30.75	61.56
+12564089 / DistributionCenter	12564089	DistributionCenter	Footwear	Jet-Pak	10	30.75	61.56
+12564089 / Milan	12564089	Milan	Footwear	Jet-Pak	9.400002	30.75	61.56
+12564089 / Paris	12564089	Paris	Footwear	Jet-Pak	20	30.75	61.56
+12569093 / Berlin	12569093	Berlin	Footwear	Multimedia	23	22.38	38.4
+12569093 / DistributionCenter	12569093	DistributionCenter	Footwear	Multimedia	0	22.38	38.4
+12569093 / Milan	12569093	Milan	Footwear	Multimedia	30	22.38	38.4
+12569093 / Paris	12569093	Paris	Footwear	Multimedia	0	22.38	38.4
+12572098 / DistributionCenter	12572098	DistributionCenter	Boards	Staples	8	39.62	42.77
+12572752 / Berlin	12572752	Berlin	Footwear	Avery	21.9	52.91	83.79
+12572752 / DistributionCenter	12572752	DistributionCenter	Footwear	Avery	11	52.91	83.79
+12572752 / Milan	12572752	Milan	Footwear	Avery	0	52.91	83.79
+12572752 / Paris	12572752	Paris	Footwear	Avery	25	52.91	83.79
+12703703 / Berlin	12703703	Berlin	Footwear	Avery	11	15.35	31.71
+12703703 / DistributionCenter	12703703	DistributionCenter	Footwear	Avery	9	15.35	31.71
+12703703 / Milan	12703703	Milan	Footwear	Avery	11.7	15.35	31.71
+12703703 / Paris	12703703	Paris	Footwear	Avery	4	15.35	31.71
+12753764 / Berlin	12753764	Berlin	Footwear	Avery	11	11.48	23.36
+12753764 / DistributionCenter	12753764	DistributionCenter	Footwear	Avery	31	11.48	23.36
+12753764 / Milan	12753764	Milan	Footwear	Avery	4.5	11.48	23.36
+12753764 / Paris	12753764	Paris	Footwear	Avery	39	11.48	23.36
+12768029 / Berlin	12768029	Berlin	Footwear	Avery	22	18.2	35.85
+12768029 / DistributionCenter	12768029	DistributionCenter	Footwear	Avery	32	18.2	35.85
+12768029 / Milan	12768029	Milan	Footwear	Avery	14.4	18.2	35.85
+12768029 / Paris	12768029	Paris	Footwear	Avery	8	18.2	35.85
+12787016 / Berlin	12787016	Berlin	Footwear	Avery	13	39.77	109.23
+12787016 / DistributionCenter	12787016	DistributionCenter	Footwear	Avery	0	39.77	109.23
+12787016 / Milan	12787016	Milan	Footwear	Avery	15	39.77	109.23
+12787016 / Paris	12787016	Paris	Footwear	Avery	18	39.77	109.23
+12918171 / DistributionCenter	12918171	DistributionCenter	Bikes	DAX	105	4.84	10.9135
+12956674 / DistributionCenter	12956674	DistributionCenter	Bikes	Deflect-O	13	64.38	62.673
+13060917 / Berlin	13060917	Berlin	Climbing	Electrix	4	34.92	62.61
+13060917 / DistributionCenter	13060917	DistributionCenter	Climbing	Electrix	1.5	34.92	62.61
+13060917 / Milan	13060917	Milan	Climbing	Electrix	1	34.92	62.61
+13060917 / Paris	13060917	Paris	Climbing	Electrix	7	34.92	62.61
+13107618 / Berlin	13107618	Berlin	Climbing	Master	0.5	34.419	47.2095
+13107618 / DistributionCenter	13107618	DistributionCenter	Climbing	Master	22	34.419	47.2095
+13107618 / Milan	13107618	Milan	Climbing	Master	4	34.419	47.2095
+13107618 / Paris	13107618	Paris	Climbing	Master	6	34.419	47.2095
+13532626 / Berlin	13532626	Berlin	Footwear	Tenaya	0	59.65	223.05
+13532626 / DistributionCenter	13532626	DistributionCenter	Footwear	Tenaya	0	59.65	223.05
+13532626 / Milan	13532626	Milan	Footwear	Tenaya	1.2	59.65	223.05
+13532626 / Paris	13532626	Paris	Footwear	Tenaya	4.199999	59.65	223.05
+13594853 / Berlin	13594853	Berlin	Footwear	Scarpa	24	24.4	27.235
+13594853 / DistributionCenter	13594853	DistributionCenter	Footwear	Scarpa	24.20001	24.4	27.235
+13594853 / Milan	13594853	Milan	Footwear	Scarpa	18	24.4	27.235
+13594853 / Paris	13594853	Paris	Footwear	Scarpa	24	24.4	27.235
+13693084 / DistributionCenter	13693084	DistributionCenter	Bikes	Red Chili	26	0.92	1.5535
+13751180 / Berlin	13751180	Berlin	Footwear	Five.ten	106.8	0.8	1.3715
+13751180 / DistributionCenter	13751180	DistributionCenter	Footwear	Five.ten	1019	0.8	1.3715
+13751180 / Milan	13751180	Milan	Footwear	Five.ten	71.29999	0.8	1.3715
+13751180 / Paris	13751180	Paris	Footwear	Five.ten	439	0.8	1.3715
+13856231 / Berlin	13856231	Berlin	Footwear	Boreal	8	44.24	106.995
+13856231 / DistributionCenter	13856231	DistributionCenter	Footwear	Boreal	3.599998	44.24	106.995
+13856231 / Milan	13856231	Milan	Footwear	Boreal	0	44.24	106.995
+13856231 / Paris	13856231	Paris	Footwear	Boreal	8	44.24	106.995
+13908259 / Berlin	13908259	Berlin	Footwear	La Sportiva	4.100002	34	44.3755
+13908259 / DistributionCenter	13908259	DistributionCenter	Footwear	La Sportiva	69	34	44.3755
+13908259 / Milan	13908259	Milan	Footwear	La Sportiva	0	34	44.3755
+13908259 / Paris	13908259	Paris	Footwear	La Sportiva	60	34	44.3755
+13934616 / Berlin	13934616	Berlin	Footwear	La Sportiva	11	9.35	15.9445
+13934616 / DistributionCenter	13934616	DistributionCenter	Footwear	La Sportiva	14	9.35	15.9445
+13934616 / Milan	13934616	Milan	Footwear	La Sportiva	2	9.35	15.9445
+13934616 / Paris	13934616	Paris	Footwear	La Sportiva	6	9.35	15.9445
+13944445 / DistributionCenter	13944445	DistributionCenter	Bikes	La Sportiva	5	43.35	80
+13985896 / Berlin	13985896	Berlin	Footwear	La Sportiva	0	45.56	43.966
+13985896 / DistributionCenter	13985896	DistributionCenter	Footwear	La Sportiva	30.2	45.56	43.966
+13985896 / Milan	13985896	Milan	Footwear	La Sportiva	16	45.56	43.966
+13985896 / Paris	13985896	Paris	Footwear	La Sportiva	6	45.56	43.966
+14095459 / Berlin	14095459	Berlin	Footwear	La Sportiva	0.9000006	46.55	74.893
+14095459 / DistributionCenter	14095459	DistributionCenter	Footwear	La Sportiva	40	46.55	74.893
+14095459 / Milan	14095459	Milan	Footwear	La Sportiva	77	46.55	74.893
+14095459 / Paris	14095459	Paris	Footwear	La Sportiva	12.8	46.55	74.893
+14099484 / Berlin	14099484	Berlin	Footwear	La Sportiva	13	31.74	35.503
+14099484 / DistributionCenter	14099484	DistributionCenter	Footwear	La Sportiva	0	31.74	35.503
+14099484 / Milan	14099484	Milan	Footwear	La Sportiva	8.200001	31.74	35.503
+14099484 / Paris	14099484	Paris	Footwear	La Sportiva	10	31.74	35.503
+14113811 / DistributionCenter	14113811	DistributionCenter	Boards	La Sportiva	14	23.72	27.157
+14245992 / Berlin	14245992	Berlin	Footwear	La Sportiva	4.400001	12.13	23.569
+14245992 / DistributionCenter	14245992	DistributionCenter	Footwear	La Sportiva	14	12.13	23.569
+14245992 / Milan	14245992	Milan	Footwear	La Sportiva	6.599998	12.13	23.569
+14245992 / Paris	14245992	Paris	Footwear	La Sportiva	2	12.13	23.569
+14262733 / Berlin	14262733	Berlin	Footwear	La Sportiva	3.6	21.64	23.6925
+14262733 / DistributionCenter	14262733	DistributionCenter	Footwear	La Sportiva	26	21.64	23.6925
+14262733 / Milan	14262733	Milan	Footwear	La Sportiva	8.600002	21.64	23.6925
+14262733 / Paris	14262733	Paris	Footwear	La Sportiva	35	21.64	23.6925
+14289423 / DistributionCenter	14289423	DistributionCenter	Bikes	La Sportiva	9.299999	58.25	65.962
+14339722 / Berlin	14339722	Berlin	Footwear	La Sportiva	3	44.07	44.2325
+14339722 / DistributionCenter	14339722	DistributionCenter	Footwear	La Sportiva	10	44.07	44.2325
+14339722 / Milan	14339722	Milan	Footwear	La Sportiva	6	44.07	44.2325
+14339722 / Paris	14339722	Paris	Footwear	La Sportiva	16	44.07	44.2325
+14343336 / Berlin	14343336	Berlin	Footwear	La Sportiva	134	49.4	56.5565
+14343336 / DistributionCenter	14343336	DistributionCenter	Footwear	La Sportiva	129	49.4	56.5565
+14343336 / Milan	14343336	Milan	Footwear	La Sportiva	1.599998	49.4	56.5565
+14343336 / Paris	14343336	Paris	Footwear	La Sportiva	0	49.4	56.5565
+14367353 / DistributionCenter	14367353	DistributionCenter	Boards	La Sportiva	159	42.2	55.601
+14404386 / DistributionCenter	14404386	DistributionCenter	Boards	La Sportiva	17	63.31	61.009
+14411646 / DistributionCenter	14411646	DistributionCenter	Bikes	La Sportiva	12.4	18.47	23.309
+14523293 / Berlin	14523293	Berlin	Footwear	La Sportiva	4.400002	19.24	25.142
+14523293 / DistributionCenter	14523293	DistributionCenter	Footwear	La Sportiva	2	19.24	25.142
+14523293 / Milan	14523293	Milan	Footwear	La Sportiva	3	19.24	25.142
+14523293 / Paris	14523293	Paris	Footwear	La Sportiva	7	19.24	25.142
+14548487 / Berlin	14548487	Berlin	Footwear	La Sportiva	0	26.95	30.277
+14548487 / DistributionCenter	14548487	DistributionCenter	Footwear	La Sportiva	12	26.95	30.277
+14548487 / Milan	14548487	Milan	Footwear	La Sportiva	3	26.95	30.277
+14548487 / Paris	14548487	Paris	Footwear	La Sportiva	18	26.95	30.277
+14693335 / Berlin	14693335	Berlin	Footwear	La Sportiva	9.900002	35.21	40.6965
+14693335 / DistributionCenter	14693335	DistributionCenter	Footwear	La Sportiva	1	35.21	40.6965
+14693335 / Milan	14693335	Milan	Footwear	La Sportiva	3	35.21	40.6965
+14693335 / Paris	14693335	Paris	Footwear	La Sportiva	2.099998	35.21	40.6965
+14759689 / Berlin	14759689	Berlin	Footwear	La Sportiva	0	3.27	10.2635
+14759689 / DistributionCenter	14759689	DistributionCenter	Footwear	La Sportiva	396	3.27	10.2635
+14759689 / Milan	14759689	Milan	Footwear	La Sportiva	277	3.27	10.2635
+14759689 / Paris	14759689	Paris	Footwear	La Sportiva	282	3.27	10.2635
+14789055 / Berlin	14789055	Berlin	Footwear	Boston	13	23	40.2
+14789055 / DistributionCenter	14789055	DistributionCenter	Footwear	Boston	52.99998	23	40.2
+14789055 / Milan	14789055	Milan	Footwear	Boston	96	23	40.2
+14789055 / Paris	14789055	Paris	Footwear	Boston	26	23	40.2
+14802650 / DistributionCenter	14802650	DistributionCenter	Boards	Boston	39.7	43.43	70
+14820865 / Berlin	14820865	Berlin	Footwear	Eldon	8	17.88	24.0305
+14820865 / DistributionCenter	14820865	DistributionCenter	Footwear	Eldon	15	17.88	24.0305
+14820865 / Milan	14820865	Milan	Footwear	Eldon	80	17.88	24.0305
+14820865 / Paris	14820865	Paris	Footwear	Eldon	6	17.88	24.0305
+14895172 / Berlin	14895172	Berlin	Footwear	Newell	13	29.1	26.0195
+14895172 / DistributionCenter	14895172	DistributionCenter	Footwear	Newell	17.60001	29.1	26.0195
+14895172 / Milan	14895172	Milan	Footwear	Newell	14	29.1	26.0195
+14895172 / Paris	14895172	Paris	Footwear	Newell	31	29.1	26.0195
+14901389 / DistributionCenter	14901389	DistributionCenter	Boards	Newell	1191	31.23	35.503
+14993287 / Berlin	14993287	Berlin	Footwear	Newell	21	110.18	150
+14993287 / DistributionCenter	14993287	DistributionCenter	Footwear	Newell	21.8	110.18	150
+14993287 / Milan	14993287	Milan	Footwear	Newell	5.200001	110.18	150
+14993287 / Paris	14993287	Paris	Footwear	Newell	23	110.18	150
+15034737 / Berlin	15034737	Berlin	Footwear	Newell	11	49.85	54.873
+15034737 / DistributionCenter	15034737	DistributionCenter	Footwear	Newell	5	49.85	54.873
+15034737 / Milan	15034737	Milan	Footwear	Newell	10	49.85	54.873
+15034737 / Paris	15034737	Paris	Footwear	Newell	25	49.85	54.873
+15063964 / Berlin	15063964	Berlin	Footwear	Newell	0	0.92	1.521
+15063964 / DistributionCenter	15063964	DistributionCenter	Footwear	Newell	1120	0.92	1.521
+15063964 / Milan	15063964	Milan	Footwear	Newell	68	0.92	1.521
+15063964 / Paris	15063964	Paris	Footwear	Newell	347	0.92	1.521
+15092233 / Berlin	15092233	Berlin	Footwear	Prang	29	5	6.5
+15092233 / DistributionCenter	15092233	DistributionCenter	Footwear	Prang	8	5	6.5
+15092233 / Milan	15092233	Milan	Footwear	Prang	23	5	6.5
+15092233 / Paris	15092233	Paris	Footwear	Prang	17	5	6.5
+15149291 / DistributionCenter	15149291	DistributionCenter	Bikes	Sanford	2916	24.96	31.9865
+15343952 / Berlin	15343952	Berlin	Footwear	Staples	33	22.86	24.089
+15343952 / DistributionCenter	15343952	DistributionCenter	Footwear	Staples	28.89999	22.86	24.089
+15343952 / Milan	15343952	Milan	Footwear	Staples	40	22.86	24.089
+15343952 / Paris	15343952	Paris	Footwear	Staples	13	22.86	24.089
+15410849 / Berlin	15410849	Berlin	Footwear	OIC	6	58.64	83.57
+15410849 / DistributionCenter	15410849	DistributionCenter	Footwear	OIC	10	58.64	83.57
+15410849 / Milan	15410849	Milan	Footwear	OIC	16	58.64	83.57
+15410849 / Paris	15410849	Paris	Footwear	OIC	18	58.64	83.57
+15416092 / Berlin	15416092	Berlin	Footwear	OIC	27	22.15	37.88
+15416092 / DistributionCenter	15416092	DistributionCenter	Footwear	OIC	11.2	22.15	37.88
+15416092 / Milan	15416092	Milan	Footwear	OIC	4	22.15	37.88
+15416092 / Paris	15416092	Paris	Footwear	OIC	14	22.15	37.88
+15431986 / DistributionCenter	15431986	DistributionCenter	Bikes	Staples	25.60001	12.13	14.1895
+15519926 / Berlin	15519926	Berlin	Footwear	Staples	13	52.91	55.0485
+15519926 / DistributionCenter	15519926	DistributionCenter	Footwear	Staples	34.7	52.91	55.0485
+15519926 / Milan	15519926	Milan	Footwear	Staples	31	52.91	55.0485
+15519926 / Paris	15519926	Paris	Footwear	Staples	15	52.91	55.0485
+15808622 / Berlin	15808622	Berlin	Footwear	Acco	43	42.79	47.671
+15808622 / DistributionCenter	15808622	DistributionCenter	Footwear	Acco	20	42.79	47.671
+15808622 / Milan	15808622	Milan	Footwear	Acco	33	42.79	47.671
+15808622 / Paris	15808622	Paris	Footwear	Acco	14	42.79	47.671
+15880950 / Berlin	15880950	Berlin	Footwear	Fellowes	226	26.95	46.62
+15880950 / DistributionCenter	15880950	DistributionCenter	Footwear	Fellowes	22	26.95	46.62
+15880950 / Milan	15880950	Milan	Footwear	Fellowes	50	26.95	46.62
+15880950 / Paris	15880950	Paris	Footwear	Fellowes	44.39999	26.95	46.62
+15963625 / DistributionCenter	15963625	DistributionCenter	Bikes	Fellowes	255	29.45	32.461
+16018733 / Berlin	16018733	Berlin	Footwear	Fellowes	22	20.36	40.42
+16018733 / DistributionCenter	16018733	DistributionCenter	Footwear	Fellowes	5	20.36	40.42
+16018733 / Milan	16018733	Milan	Footwear	Fellowes	47	20.36	40.42
+16018733 / Paris	16018733	Paris	Footwear	Fellowes	13.4	20.36	40.42
+16075571 / Berlin	16075571	Berlin	Footwear	Iris	20.7	9	18.59
+16075571 / DistributionCenter	16075571	DistributionCenter	Footwear	Iris	6	9	18.59
+16075571 / Milan	16075571	Milan	Footwear	Iris	54	9	18.59
+16075571 / Paris	16075571	Paris	Footwear	Iris	90	9	18.59
+16089695 / Berlin	16089695	Berlin	Footwear	Tennsco	91.90002	3.44	4.6735
+16089695 / DistributionCenter	16089695	DistributionCenter	Footwear	Tennsco	363	3.44	4.6735
+16089695 / Milan	16089695	Milan	Footwear	Tennsco	1488	3.44	4.6735
+16089695 / Paris	16089695	Paris	Footwear	Tennsco	1642	3.44	4.6735
+16187687 / Berlin	16187687	Berlin	Footwear	Tennsco	23	13.97	21.97
+16187687 / DistributionCenter	16187687	DistributionCenter	Footwear	Tennsco	12.7	13.97	21.97
+16187687 / Milan	16187687	Milan	Footwear	Tennsco	39	13.97	21.97
+16187687 / Paris	16187687	Paris	Footwear	Tennsco	23	13.97	21.97
+16188573 / DistributionCenter	16188573	DistributionCenter	Boards	Anderson	55	18.47	36.28
+16239251 / Berlin	16239251	Berlin	Climbing	Chromcraft	132	22.91	25.5385
+16239251 / DistributionCenter	16239251	DistributionCenter	Climbing	Chromcraft	93.89999	22.91	25.5385
+16239251 / Milan	16239251	Milan	Climbing	Chromcraft	0	22.91	25.5385
+16239251 / Paris	16239251	Paris	Climbing	Chromcraft	103	22.91	25.5385
+16277400 / Berlin	16277400	Berlin	Climbing	SAFCO	53	22.54	66.63
+16277400 / DistributionCenter	16277400	DistributionCenter	Climbing	SAFCO	0	22.54	66.63
+16277400 / Milan	16277400	Milan	Climbing	SAFCO	23	22.54	66.63
+16277400 / Paris	16277400	Paris	Climbing	SAFCO	31	22.54	66.63
+16363786 / Berlin	16363786	Berlin	Jackets	MicroTAC	35	23.4	33.8585
+16363786 / DistributionCenter	16363786	DistributionCenter	Jackets	MicroTAC	67	23.4	33.8585
+16363786 / Milan	16363786	Milan	Jackets	MicroTAC	8	23.4	33.8585
+16363786 / Paris	16363786	Paris	Jackets	MicroTAC	84	23.4	33.8585
+16401974 / Berlin	16401974	Berlin	Jackets	StarTAC	105	38.99	62.58
+16401974 / DistributionCenter	16401974	DistributionCenter	Jackets	StarTAC	21	38.99	62.58
+16401974 / Milan	16401974	Milan	Jackets	StarTAC	304	38.99	62.58
+16401974 / Paris	16401974	Paris	Jackets	StarTAC	128	38.99	62.58
+16412231 / DistributionCenter	16412231	DistributionCenter	Bikes	StarTAC	218	23.28	42.04
+16430058 / Berlin	16430058	Berlin	Jackets	StarTAC	15	10	25.58
+16430058 / DistributionCenter	16430058	DistributionCenter	Jackets	StarTAC	0	10	25.58
+16430058 / Milan	16430058	Milan	Jackets	StarTAC	85	10	25.58
+16430058 / Paris	16430058	Paris	Jackets	StarTAC	161	10	25.58
+16595101 / Berlin	16595101	Berlin	Jackets	V3682	115	19.63	42.03
+16595101 / DistributionCenter	16595101	DistributionCenter	Jackets	V3682	18.3	19.63	42.03
+16595101 / Milan	16595101	Milan	Jackets	V3682	121	19.63	42.03
+16595101 / Paris	16595101	Paris	Jackets	V3682	97	19.63	42.03
+9952426 / Berlin	9952426	Berlin	Footwear	Belkin	25	64.38	93.1
+9952426 / DistributionCenter	9952426	DistributionCenter	Footwear	Belkin	29.20001	64.38	93.1
+9952426 / Milan	9952426	Milan	Footwear	Belkin	23	64.38	93.1
+9952426 / Paris	9952426	Paris	Footwear	Belkin	9.899998	64.38	93.1
