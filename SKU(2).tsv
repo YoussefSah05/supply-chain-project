@@ -1,0 +1,640 @@
+SKU	Supplier	Ref	Loc	Category	SubCategory	Brand	StockOnHand	StockOnOrder	BackOrder	BuyPrice	SellPrice
+10014552/Berlin	FHL	10014552	Berlin	Footwear	Running Shoes	Belkin	114	180	0	7.37	17.18
+10014552/Milan	FHL	10014552	Milan	Footwear	Running Shoes	Belkin	335	0	0	7.37	17.18
+10014552/Paris	FHL	10014552	Paris	Footwear	Running Shoes	Belkin	227	0	0	7.37	17.18
+10095232/Berlin	Office First	10095232	Berlin	Footwear	Running Shoes	Hoover	10	0	0	26.68	51.68
+10095232/Milan	Office First	10095232	Milan	Footwear	Running Shoes	Hoover	12	0	0	26.68	51.68
+10095232/Paris	Office First	10095232	Paris	Footwear	Running Shoes	Hoover	11	0	0	26.68	51.68
+10099950/Berlin	TalonCotex	10099950	Berlin	Footwear	Running Shoes	Staples	7	0	0	33.06	32.526
+10099950/Milan	TalonCotex	10099950	Milan	Footwear	Running Shoes	Staples	7	0	0	33.06	32.526
+10099950/Paris	TalonCotex	10099950	Paris	Footwear	Running Shoes	Staples	13	0	0	33.06	32.526
+10132892/Berlin	Thundra	10132892	Berlin	Footwear	Trekking Boots	Acco	12	0	0	46.38	44.0375
+10132892/Milan	Thundra	10132892	Milan	Footwear	Trekking Boots	Acco	0	1	4	46.38	44.0375
+10132892/Paris	Thundra	10132892	Paris	Footwear	Trekking Boots	Acco	0	2	2	46.38	44.0375
+10136626/Berlin	FHL	10136626	Berlin	Footwear	Trekking Boots	Avery	6	1	0	40	84.54
+10136626/Milan	FHL	10136626	Milan	Footwear	Trekking Boots	Avery	4	3	0	40	84.54
+10136626/Paris	FHL	10136626	Paris	Footwear	Trekking Boots	Avery	7	1	0	40	84.54
+10210677/Berlin	Thundra	10210677	Berlin	Footwear	Trekking Boots	Catalog	3	0	0	63.65	61.6915
+10210677/Milan	Thundra	10210677	Milan	Footwear	Trekking Boots	Catalog	3	0	0	63.65	61.6915
+10210677/Paris	Thundra	10210677	Paris	Footwear	Trekking Boots	Catalog	0	4	5	63.65	61.6915
+10255812/Berlin	RRD	10255812	Berlin	Footwear	Trekking Boots	Fellowes	7	7	0	8	20.86
+10255812/Milan	RRD	10255812	Milan	Footwear	Trekking Boots	Fellowes	1905	0	0	8	20.86
+10255812/Paris	RRD	10255812	Paris	Footwear	Trekking Boots	Fellowes	18	11	0	8	20.86
+10422793/Berlin	RRD	10422793	Berlin	Footwear	Trekking Boots	GBC	17	14	0	13.24	30.56
+10422793/Milan	RRD	10422793	Milan	Footwear	Trekking Boots	GBC	10	13	0	13.24	30.56
+10422793/Paris	RRD	10422793	Paris	Footwear	Trekking Boots	GBC	6	14	0	13.24	30.56
+10592438/Berlin	TalonCotex	10592438	Berlin	Footwear	Trekking Boots	Presstex	92	0	0	3.44	4.485
+10592438/Milan	TalonCotex	10592438	Milan	Footwear	Trekking Boots	Presstex	167	40	0	3.44	4.485
+10592438/Paris	TalonCotex	10592438	Paris	Footwear	Trekking Boots	Presstex	113	0	0	3.44	4.485
+10595489/Berlin	SuperSupply	10595489	Berlin	Footwear	Trekking Boots	Wilson	19	0	0	37.84	104.34
+10595489/Milan	SuperSupply	10595489	Milan	Footwear	Trekking Boots	Wilson	19	0	0	37.84	104.34
+10595489/Paris	SuperSupply	10595489	Paris	Footwear	Trekking Boots	Wilson	22	0	0	37.84	104.34
+10678449/Berlin	SuperSupply	10678449	Berlin	Footwear	Trekking Boots	Wilson	9	0	0	33.06	74.685
+10678449/Milan	SuperSupply	10678449	Milan	Footwear	Trekking Boots	Wilson	9	0	0	33.06	74.685
+10678449/Paris	SuperSupply	10678449	Paris	Footwear	Trekking Boots	Wilson	21	0	0	33.06	74.685
+10764226/Berlin	SuperSupply	10764226	Berlin	Footwear	Trekking Boots	Wilson	26	0	0	17.37	53.745
+10764226/Milan	SuperSupply	10764226	Milan	Footwear	Trekking Boots	Wilson	13	0	0	17.37	53.745
+10764226/Paris	SuperSupply	10764226	Paris	Footwear	Trekking Boots	Wilson	12	0	0	17.37	53.745
+11045096/Berlin	TalonCotex	11045096	Berlin	Footwear	Trekking Boots	XtraLife	5	0	0	36.92	40.1635
+11045096/Milan	TalonCotex	11045096	Milan	Footwear	Trekking Boots	XtraLife	18	0	0	36.92	40.1635
+11045096/Paris	TalonCotex	11045096	Paris	Footwear	Trekking Boots	XtraLife	23	0	0	36.92	40.1635
+11097836/Berlin	SuperSupply	11097836	Berlin	Climbing	Quickdraws	O'Sullivan	38	0	0	24.96	72.42
+11097836/Milan	SuperSupply	11097836	Milan	Climbing	Quickdraws	O'Sullivan	19	9	0	24.96	72.42
+11097836/Paris	SuperSupply	11097836	Paris	Climbing	Quickdraws	O'Sullivan	82	0	0	24.96	72.42
+11481389/Berlin	SuperSupply	11481389	Berlin	Climbing	Quickdraws	Rush	18	8	0	13.24	43.5
+11481389/Milan	SuperSupply	11481389	Milan	Climbing	Quickdraws	Rush	41	0	0	13.24	43.5
+11481389/Paris	SuperSupply	11481389	Paris	Climbing	Quickdraws	Rush	32	14	0	13.24	43.5
+11557472/Berlin	SuperSupply	11557472	Berlin	Climbing	Quickdraws	Safco	57	11	0	24.4	62.97
+11557472/Milan	SuperSupply	11557472	Milan	Climbing	Quickdraws	Safco	14	16	0	24.4	62.97
+11557472/Paris	SuperSupply	11557472	Paris	Climbing	Quickdraws	Safco	7	12	0	24.4	62.97
+11635178/Berlin	Thundra	11635178	Berlin	Climbing	Ascenders	Hon	39	11	0	9.35	16.133
+11635178/Milan	Thundra	11635178	Milan	Climbing	Ascenders	Hon	28	34	0	9.35	16.133
+11635178/Paris	Thundra	11635178	Paris	Climbing	Ascenders	Hon	39	6	0	9.35	16.133
+11711100/Berlin	Office First	11711100	Berlin	Jackets	Waterproof	Gyration	33	0	0	13.97	32.1
+11711100/Milan	Office First	11711100	Milan	Jackets	Waterproof	Gyration	22	7	0	13.97	32.1
+11711100/Paris	Office First	11711100	Paris	Jackets	Waterproof	Gyration	17	0	0	13.97	32.1
+11711150/Berlin	Lokad	11711150	Berlin	Jackets	Waterproof	Hewlett-Packard	7	6	0	74.73	110
+11711150/Milan	Lokad	11711150	Milan	Jackets	Waterproof	Hewlett-Packard	8	0	0	74.73	110
+11711150/Paris	Lokad	11711150	Paris	Jackets	Waterproof	Hewlett-Packard	1	17	0	74.73	110
+11711636/Berlin	RRD	11711636	Berlin	Jackets	Waterproof	Hewlett-Packard	0	3	1	24.91	42.72
+11711636/Milan	RRD	11711636	Milan	Jackets	Waterproof	Hewlett-Packard	2	5	0	24.91	42.72
+11711636/Paris	RRD	11711636	Paris	Jackets	Waterproof	Hewlett-Packard	0	5	7	24.91	42.72
+11780124/Berlin	SuperSupply	11780124	Berlin	Jackets	Waterproof	Imation	122	0	0	3.52	36.39
+11780124/Milan	SuperSupply	11780124	Milan	Jackets	Waterproof	Imation	399	0	0	3.52	36.39
+11780124/Paris	SuperSupply	11780124	Paris	Jackets	Waterproof	Imation	74	0	0	3.52	36.39
+11788268/Berlin	SuperSupply	11788268	Berlin	Jackets	Waterproof	Imation	9	0	0	63.65	142.89
+11788268/Milan	SuperSupply	11788268	Milan	Jackets	Waterproof	Imation	4	0	0	63.65	142.89
+11788268/Paris	SuperSupply	11788268	Paris	Jackets	Waterproof	Imation	6	0	0	63.65	142.89
+11800905/Berlin	Office First	11800905	Berlin	Jackets	Waterproof	Keytronic	23	8	0	17.88	37.23
+11800905/Milan	Office First	11800905	Milan	Jackets	Waterproof	Keytronic	19	9	0	17.88	37.23
+11800905/Paris	Office First	11800905	Paris	Jackets	Waterproof	Keytronic	11	12	0	17.88	37.23
+11906239/Berlin	Thundra	11906239	Berlin	Jackets	Waterproof	Logitech	100	0	0	31.33	45.1035
+11906239/Milan	Thundra	11906239	Milan	Jackets	Waterproof	Logitech	32	0	0	31.33	45.1035
+11906239/Paris	Thundra	11906239	Paris	Jackets	Waterproof	Logitech	0	52	51	31.33	45.1035
+11914966/Berlin	Office First	11914966	Berlin	Jackets	Waterproof	Microsoft	12	13	0	28.51	61.48
+11914966/Milan	Office First	11914966	Milan	Jackets	Waterproof	Microsoft	13	0	0	28.51	61.48
+11914966/Paris	Office First	11914966	Paris	Jackets	Waterproof	Microsoft	11	0	0	28.51	61.48
+11929369/Berlin	TalonCotex	11929369	Berlin	Jackets	Waterproof	TDK	28	0	0	8.85	15.054
+11929369/Milan	TalonCotex	11929369	Milan	Jackets	Waterproof	TDK	24	0	0	8.85	15.054
+11929369/Paris	TalonCotex	11929369	Paris	Jackets	Waterproof	TDK	18	0	0	8.85	15.054
+11941800/Berlin	Thundra	11941800	Berlin	Jackets	Waterproof	U.S.	18	3	0	24.91	27.8135
+11941800/Milan	Thundra	11941800	Milan	Jackets	Waterproof	U.S.	3	5	0	24.91	27.8135
+11941800/Paris	Thundra	11941800	Paris	Jackets	Waterproof	U.S.	14	6	0	24.91	27.8135
+12401265/Berlin	Thundra	12401265	Berlin	Jackets	Waterproof	Verbatim	227	0	0	4.84	11.1345
+12401265/Milan	Thundra	12401265	Milan	Jackets	Waterproof	Verbatim	299	0	0	4.84	11.1345
+12401265/Paris	Thundra	12401265	Paris	Jackets	Waterproof	Verbatim	161	0	0	4.84	11.1345
+12407652/Berlin	Lokad	12407652	Berlin	Jackets	Waterproof	Verbatim	12	8	0	13.69	35
+12407652/Milan	Lokad	12407652	Milan	Jackets	Waterproof	Verbatim	19	0	0	13.69	35
+12407652/Paris	Lokad	12407652	Paris	Jackets	Waterproof	Verbatim	11	4	0	13.69	35
+12409642/Berlin	Office First	12409642	Berlin	Jackets	Polar Fleece	Canon	68	0	0	47.06	80.49
+12409642/Milan	Office First	12409642	Milan	Jackets	Polar Fleece	Canon	13	0	0	47.06	80.49
+12409642/Paris	Office First	12409642	Paris	Jackets	Polar Fleece	Canon	1	0	0	47.06	80.49
+12451991/Berlin	RRD	12451991	Berlin	Jackets	Polar Fleece	Sharp	7	0	0	22.54	44.48
+12451991/Milan	RRD	12451991	Milan	Jackets	Polar Fleece	Sharp	3	2	0	22.54	44.48
+12451991/Paris	RRD	12451991	Paris	Jackets	Polar Fleece	Sharp	1	0	0	22.54	44.48
+12561507/Berlin	FHL	12561507	Berlin	Footwear	Running Shoes	Ampad	12	4	0	29.34	53.54
+12561507/Milan	FHL	12561507	Milan	Footwear	Running Shoes	Ampad	13	0	0	29.34	53.54
+12561507/Paris	FHL	12561507	Paris	Footwear	Running Shoes	Ampad	15	5	0	29.34	53.54
+12564089/Berlin	FHL	12564089	Berlin	Footwear	Running Shoes	Jet-Pak	6	1	0	30.75	61.56
+12564089/Milan	FHL	12564089	Milan	Footwear	Running Shoes	Jet-Pak	10	0	0	30.75	61.56
+12564089/Paris	FHL	12564089	Paris	Footwear	Running Shoes	Jet-Pak	5	0	0	30.75	61.56
+12569093/Berlin	Office First	12569093	Berlin	Footwear	Running Shoes	Multimedia	8	0	0	22.38	38.4
+12569093/Milan	Office First	12569093	Milan	Footwear	Running Shoes	Multimedia	10	1	0	22.38	38.4
+12569093/Paris	Office First	12569093	Paris	Footwear	Running Shoes	Multimedia	10	0	0	22.38	38.4
+12572098/Berlin	TalonCotex	12572098	Berlin	Footwear	Running Shoes	Staples	20	0	0	39.62	42.77
+12572098/Milan	TalonCotex	12572098	Milan	Footwear	Running Shoes	Staples	22	0	0	39.62	42.77
+12572098/Paris	TalonCotex	12572098	Paris	Footwear	Running Shoes	Staples	8	0	0	39.62	42.77
+12572752/Berlin	FHL	12572752	Berlin	Footwear	Running Shoes	Avery	12	0	0	52.91	83.79
+12572752/Milan	FHL	12572752	Milan	Footwear	Running Shoes	Avery	3	0	0	52.91	83.79
+12572752/Paris	FHL	12572752	Paris	Footwear	Running Shoes	Avery	1	0	0	52.91	83.79
+12703703/Berlin	FHL	12703703	Berlin	Footwear	Running Shoes	Avery	6	5	0	15.35	31.71
+12703703/Milan	FHL	12703703	Milan	Footwear	Running Shoes	Avery	2	0	0	15.35	31.71
+12703703/Paris	FHL	12703703	Paris	Footwear	Running Shoes	Avery	7	2	0	15.35	31.71
+12753764/Berlin	FHL	12753764	Berlin	Footwear	Running Shoes	Avery	8	0	0	11.48	23.36
+12753764/Milan	FHL	12753764	Milan	Footwear	Running Shoes	Avery	15	0	0	11.48	23.36
+12753764/Paris	FHL	12753764	Paris	Footwear	Running Shoes	Avery	11	0	0	11.48	23.36
+12768029/Berlin	FHL	12768029	Berlin	Footwear	Running Shoes	Avery	5	0	0	18.2	35.85
+12768029/Milan	FHL	12768029	Milan	Footwear	Running Shoes	Avery	0	8	2	18.2	35.85
+12768029/Paris	FHL	12768029	Paris	Footwear	Running Shoes	Avery	13	0	0	18.2	35.85
+12787016/Berlin	FHL	12787016	Berlin	Footwear	Running Shoes	Avery	8	1	0	39.77	109.23
+12787016/Milan	FHL	12787016	Milan	Footwear	Running Shoes	Avery	10	3	0	39.77	109.23
+12787016/Paris	FHL	12787016	Paris	Footwear	Running Shoes	Avery	3	7	0	39.77	109.23
+12918171/Berlin	Thundra	12918171	Berlin	Climbing	Helmets	DAX	55	0	0	4.84	10.9135
+12918171/Milan	Thundra	12918171	Milan	Climbing	Helmets	DAX	41	0	0	4.84	10.9135
+12918171/Paris	Thundra	12918171	Paris	Climbing	Helmets	DAX	42	20	0	4.84	10.9135
+12956674/Berlin	TalonCotex	12956674	Berlin	Climbing	Helmets	Deflect-O	1	0	0	64.38	62.673
+12956674/Milan	TalonCotex	12956674	Milan	Climbing	Helmets	Deflect-O	1	0	0	64.38	62.673
+12956674/Paris	TalonCotex	12956674	Paris	Climbing	Helmets	Deflect-O	3	0	0	64.38	62.673
+13060917/Berlin	RRD	13060917	Berlin	Climbing	Helmets	Electrix	5	0	0	34.92	62.61
+13060917/Milan	RRD	13060917	Milan	Climbing	Helmets	Electrix	6	2	0	34.92	62.61
+13060917/Paris	RRD	13060917	Paris	Climbing	Helmets	Electrix	0	1	1	34.92	62.61
+13107618/Berlin	TalonCotex	13107618	Berlin	Climbing	Helmets	Master	11	0	0	34.419	47.2095
+13107618/Milan	TalonCotex	13107618	Milan	Climbing	Helmets	Master	1	0	0	34.419	47.2095
+13107618/Paris	TalonCotex	13107618	Paris	Climbing	Helmets	Master	1	0	0	34.419	47.2095
+13336372/Berlin	Office First	13336372	Berlin	Jackets	Synthetic	AT&T	2	0	0	24.448	56.51
+13336372/Milan	Office First	13336372	Milan	Jackets	Synthetic	AT&T	10	0	0	24.448	56.51
+13336372/Paris	Office First	13336372	Paris	Jackets	Synthetic	AT&T	2	0	0	24.448	56.51
+13336895/Berlin	Lokad	13336895	Berlin	Jackets	Synthetic	Hewlett-Packard	0	0	0	31.16	100
+13336895/Milan	Lokad	13336895	Milan	Jackets	Synthetic	Hewlett-Packard	4	0	0	31.16	100
+13336895/Paris	Lokad	13336895	Paris	Jackets	Synthetic	Hewlett-Packard	0	0	0	31.16	100
+13452029/Berlin	RRD	13452029	Berlin	Jackets	Synthetic	Hewlett-Packard	11	0	0	49.85	85.85
+13452029/Milan	RRD	13452029	Milan	Jackets	Synthetic	Hewlett-Packard	13	0	0	49.85	85.85
+13452029/Paris	RRD	13452029	Paris	Jackets	Synthetic	Hewlett-Packard	0	0	0	49.85	85.85
+13474623/Berlin	Thundra	13474623	Berlin	Jackets	Synthetic	Panasonic	73	0	0	64.02	61.464
+13474623/Milan	Thundra	13474623	Milan	Jackets	Synthetic	Panasonic	47	0	0	64.02	61.464
+13474623/Paris	Thundra	13474623	Paris	Jackets	Synthetic	Panasonic	110	0	0	64.02	61.464
+13498766/Berlin	TalonCotex	13498766	Berlin	Jackets	Synthetic	Soundgear	136	0	0	18.5	22.0805
+13498766/Milan	TalonCotex	13498766	Milan	Jackets	Synthetic	Soundgear	46	0	0	18.5	22.0805
+13498766/Paris	TalonCotex	13498766	Paris	Jackets	Synthetic	Soundgear	27	0	0	18.5	22.0805
+13532626/Berlin	SuperSupply	13532626	Berlin	Footwear	Climbing Shoes	Tenaya	0	7	6	59.65	223.05
+13532626/Milan	SuperSupply	13532626	Milan	Footwear	Climbing Shoes	Tenaya	5	0	0	59.65	223.05
+13532626/Paris	SuperSupply	13532626	Paris	Footwear	Climbing Shoes	Tenaya	0	12	10	59.65	223.05
+13594853/Berlin	Thundra	13594853	Berlin	Footwear	Climbing Shoes	Scarpa	6	0	0	24.4	27.235
+13594853/Milan	Thundra	13594853	Milan	Footwear	Climbing Shoes	Scarpa	0	13	4	24.4	27.235
+13594853/Paris	Thundra	13594853	Paris	Footwear	Climbing Shoes	Scarpa	5	7	0	24.4	27.235
+13693084/Berlin	TalonCotex	13693084	Berlin	Footwear	Climbing Shoes	Red Chili	10	0	0	0.92	1.5535
+13693084/Milan	TalonCotex	13693084	Milan	Footwear	Climbing Shoes	Red Chili	10	0	0	0.92	1.5535
+13693084/Paris	TalonCotex	13693084	Paris	Footwear	Climbing Shoes	Red Chili	39	0	0	0.92	1.5535
+13751180/Berlin	TalonCotex	13751180	Berlin	Footwear	Climbing Shoes	Five.ten	236	0	0	0.8	1.3715
+13751180/Milan	TalonCotex	13751180	Milan	Footwear	Climbing Shoes	Five.ten	118	0	0	0.8	1.3715
+13751180/Paris	TalonCotex	13751180	Paris	Footwear	Climbing Shoes	Five.ten	129	0	0	0.8	1.3715
+13856231/Berlin	SuperSupply	13856231	Berlin	Footwear	Climbing Shoes	Boreal	0	0	0	44.24	106.995
+13856231/Milan	SuperSupply	13856231	Milan	Footwear	Climbing Shoes	Boreal	5	0	0	44.24	106.995
+13856231/Paris	SuperSupply	13856231	Paris	Footwear	Climbing Shoes	Boreal	0	0	0	44.24	106.995
+13908259/Berlin	Thundra	13908259	Berlin	Footwear	Climbing Shoes	La Sportiva	0	5	0	34	44.3755
+13908259/Milan	Thundra	13908259	Milan	Footwear	Climbing Shoes	La Sportiva	13	0	0	34	44.3755
+13908259/Paris	Thundra	13908259	Paris	Footwear	Climbing Shoes	La Sportiva	30	0	0	34	44.3755
+13934616/Berlin	Thundra	13934616	Berlin	Footwear	Climbing Shoes	La Sportiva	4	0	0	9.35	15.9445
+13934616/Milan	Thundra	13934616	Milan	Footwear	Climbing Shoes	La Sportiva	8	1	0	9.35	15.9445
+13934616/Paris	Thundra	13934616	Paris	Footwear	Climbing Shoes	La Sportiva	9	0	0	9.35	15.9445
+13944445/Berlin	Lokad	13944445	Berlin	Footwear	Climbing Shoes	La Sportiva	5	3	0	43.35	80
+13944445/Milan	Lokad	13944445	Milan	Footwear	Climbing Shoes	La Sportiva	0	3	1	43.35	80
+13944445/Paris	Lokad	13944445	Paris	Footwear	Climbing Shoes	La Sportiva	2	0	0	43.35	80
+13985896/Berlin	Thundra	13985896	Berlin	Footwear	Climbing Shoes	La Sportiva	0	6	4	45.56	43.966
+13985896/Milan	Thundra	13985896	Milan	Footwear	Climbing Shoes	La Sportiva	0	3	3	45.56	43.966
+13985896/Paris	Thundra	13985896	Paris	Footwear	Climbing Shoes	La Sportiva	0	3	0	45.56	43.966
+14095459/Berlin	Thundra	14095459	Berlin	Footwear	Climbing Shoes	La Sportiva	0	32	31	46.55	74.893
+14095459/Milan	Thundra	14095459	Milan	Footwear	Climbing Shoes	La Sportiva	41	0	0	46.55	74.893
+14095459/Paris	Thundra	14095459	Paris	Footwear	Climbing Shoes	La Sportiva	17	0	0	46.55	74.893
+14099484/Berlin	Thundra	14099484	Berlin	Footwear	Climbing Shoes	La Sportiva	4	1	0	31.74	35.503
+14099484/Milan	Thundra	14099484	Milan	Footwear	Climbing Shoes	La Sportiva	1	0	0	31.74	35.503
+14099484/Paris	Thundra	14099484	Paris	Footwear	Climbing Shoes	La Sportiva	0	3	1	31.74	35.503
+14113811/Berlin	Thundra	14113811	Berlin	Footwear	Climbing Shoes	La Sportiva	9	0	0	23.72	27.157
+14113811/Milan	Thundra	14113811	Milan	Footwear	Climbing Shoes	La Sportiva	4	1	0	23.72	27.157
+14113811/Paris	Thundra	14113811	Paris	Footwear	Climbing Shoes	La Sportiva	0	6	3	23.72	27.157
+14245992/Berlin	Thundra	14245992	Berlin	Footwear	Climbing Shoes	La Sportiva	2	0	0	12.13	23.569
+14245992/Milan	Thundra	14245992	Milan	Footwear	Climbing Shoes	La Sportiva	5	2	0	12.13	23.569
+14245992/Paris	Thundra	14245992	Paris	Footwear	Climbing Shoes	La Sportiva	3	0	0	12.13	23.569
+14262733/Berlin	Thundra	14262733	Berlin	Footwear	Climbing Shoes	La Sportiva	0	0	0	21.64	23.6925
+14262733/Milan	Thundra	14262733	Milan	Footwear	Climbing Shoes	La Sportiva	0	0	0	21.64	23.6925
+14262733/Paris	Thundra	14262733	Paris	Footwear	Climbing Shoes	La Sportiva	0	0	0	21.64	23.6925
+14289423/Berlin	Thundra	14289423	Berlin	Footwear	Climbing Shoes	La Sportiva	5	0	0	58.25	65.962
+14289423/Milan	Thundra	14289423	Milan	Footwear	Climbing Shoes	La Sportiva	0	2	1	58.25	65.962
+14289423/Paris	Thundra	14289423	Paris	Footwear	Climbing Shoes	La Sportiva	1	0	0	58.25	65.962
+14339722/Berlin	Thundra	14339722	Berlin	Footwear	Climbing Shoes	La Sportiva	7	2	0	44.07	44.2325
+14339722/Milan	Thundra	14339722	Milan	Footwear	Climbing Shoes	La Sportiva	10	0	0	44.07	44.2325
+14339722/Paris	Thundra	14339722	Paris	Footwear	Climbing Shoes	La Sportiva	1	1	0	44.07	44.2325
+14343336/Berlin	Thundra	14343336	Berlin	Footwear	Climbing Shoes	La Sportiva	12	0	0	49.4	56.5565
+14343336/Milan	Thundra	14343336	Milan	Footwear	Climbing Shoes	La Sportiva	43	0	0	49.4	56.5565
+14343336/Paris	Thundra	14343336	Paris	Footwear	Climbing Shoes	La Sportiva	5	0	0	49.4	56.5565
+14367353/Berlin	Thundra	14367353	Berlin	Footwear	Climbing Shoes	La Sportiva	84	0	0	42.2	55.601
+14367353/Milan	Thundra	14367353	Milan	Footwear	Climbing Shoes	La Sportiva	49	0	0	42.2	55.601
+14367353/Paris	Thundra	14367353	Paris	Footwear	Climbing Shoes	La Sportiva	0	95	93	42.2	55.601
+14404386/Berlin	Thundra	14404386	Berlin	Footwear	Climbing Shoes	La Sportiva	4	0	0	63.31	61.009
+14404386/Milan	Thundra	14404386	Milan	Footwear	Climbing Shoes	La Sportiva	2	1	0	63.31	61.009
+14404386/Paris	Thundra	14404386	Paris	Footwear	Climbing Shoes	La Sportiva	0	1	3	63.31	61.009
+14411646/Berlin	Thundra	14411646	Berlin	Footwear	Climbing Shoes	La Sportiva	2	0	0	18.47	23.309
+14411646/Milan	Thundra	14411646	Milan	Footwear	Climbing Shoes	La Sportiva	0	8	1	18.47	23.309
+14411646/Paris	Thundra	14411646	Paris	Footwear	Climbing Shoes	La Sportiva	7	3	0	18.47	23.309
+14523293/Berlin	Thundra	14523293	Berlin	Footwear	Climbing Shoes	La Sportiva	1	1	0	19.24	25.142
+14523293/Milan	Thundra	14523293	Milan	Footwear	Climbing Shoes	La Sportiva	0	2	0	19.24	25.142
+14523293/Paris	Thundra	14523293	Paris	Footwear	Climbing Shoes	La Sportiva	5	0	0	19.24	25.142
+14548487/Berlin	Thundra	14548487	Berlin	Footwear	Climbing Shoes	La Sportiva	0	3	2	26.95	30.277
+14548487/Milan	Thundra	14548487	Milan	Footwear	Climbing Shoes	La Sportiva	3	0	0	26.95	30.277
+14548487/Paris	Thundra	14548487	Paris	Footwear	Climbing Shoes	La Sportiva	3	0	0	26.95	30.277
+14693335/Berlin	Thundra	14693335	Berlin	Footwear	Climbing Shoes	La Sportiva	5	0	0	35.21	40.6965
+14693335/Milan	Thundra	14693335	Milan	Footwear	Climbing Shoes	La Sportiva	4	1	0	35.21	40.6965
+14693335/Paris	Thundra	14693335	Paris	Footwear	Climbing Shoes	La Sportiva	2	2	0	35.21	40.6965
+14759689/Berlin	Thundra	14759689	Berlin	Footwear	Climbing Shoes	La Sportiva	397	0	0	3.27	10.2635
+14759689/Milan	Thundra	14759689	Milan	Footwear	Climbing Shoes	La Sportiva	277	0	0	3.27	10.2635
+14759689/Paris	Thundra	14759689	Paris	Footwear	Climbing Shoes	La Sportiva	284	0	0	3.27	10.2635
+14789055/Berlin	FHL	14789055	Berlin	Footwear	Canyoning Boots	Boston	14	6	0	23	40.2
+14789055/Milan	FHL	14789055	Milan	Footwear	Canyoning Boots	Boston	0	17	0	23	40.2
+14789055/Paris	FHL	14789055	Paris	Footwear	Canyoning Boots	Boston	16	8	0	23	40.2
+14802650/Berlin	Lokad	14802650	Berlin	Footwear	Canyoning Boots	Boston	23	0	0	43.43	70
+14802650/Milan	Lokad	14802650	Milan	Footwear	Canyoning Boots	Boston	0	5	1	43.43	70
+14802650/Paris	Lokad	14802650	Paris	Footwear	Canyoning Boots	Boston	8	9	0	43.43	70
+14820865/Berlin	Thundra	14820865	Berlin	Footwear	Canyoning Boots	Eldon	21	0	0	17.88	24.0305
+14820865/Milan	Thundra	14820865	Milan	Footwear	Canyoning Boots	Eldon	19	0	0	17.88	24.0305
+14820865/Paris	Thundra	14820865	Paris	Footwear	Canyoning Boots	Eldon	28	0	0	17.88	24.0305
+14895172/Berlin	TalonCotex	14895172	Berlin	Footwear	Canyoning Boots	Newell	0	2	4	29.1	26.0195
+14895172/Milan	TalonCotex	14895172	Milan	Footwear	Canyoning Boots	Newell	5	0	0	29.1	26.0195
+14895172/Paris	TalonCotex	14895172	Paris	Footwear	Canyoning Boots	Newell	0	1	2	29.1	26.0195
+14901389/Berlin	TalonCotex	14901389	Berlin	Footwear	Canyoning Boots	Newell	119	0	0	31.23	35.503
+14901389/Milan	TalonCotex	14901389	Milan	Footwear	Canyoning Boots	Newell	201	0	0	31.23	35.503
+14901389/Paris	TalonCotex	14901389	Paris	Footwear	Canyoning Boots	Newell	169	0	0	31.23	35.503
+14993287/Berlin	Lokad	14993287	Berlin	Footwear	Canyoning Boots	Newell	0	2	4	110.18	150
+14993287/Milan	Lokad	14993287	Milan	Footwear	Canyoning Boots	Newell	0	1	9	110.18	150
+14993287/Paris	Lokad	14993287	Paris	Footwear	Canyoning Boots	Newell	0	0	2	110.18	150
+15034737/Berlin	TalonCotex	15034737	Berlin	Footwear	Canyoning Boots	Newell	11	0	0	49.85	54.873
+15034737/Milan	TalonCotex	15034737	Milan	Footwear	Canyoning Boots	Newell	6	0	0	49.85	54.873
+15034737/Paris	TalonCotex	15034737	Paris	Footwear	Canyoning Boots	Newell	7	0	0	49.85	54.873
+15063964/Berlin	TalonCotex	15063964	Berlin	Footwear	Canyoning Boots	Newell	95	100	0	0.92	1.521
+15063964/Milan	TalonCotex	15063964	Milan	Footwear	Canyoning Boots	Newell	231	0	0	0.92	1.521
+15063964/Paris	TalonCotex	15063964	Paris	Footwear	Canyoning Boots	Newell	115	0	0	0.92	1.521
+15092233/Berlin	Thundra	15092233	Berlin	Footwear	Canyoning Boots	Prang	7	6	0	5	6.5
+15092233/Milan	Thundra	15092233	Milan	Footwear	Canyoning Boots	Prang	9	2	0	5	6.5
+15092233/Paris	Thundra	15092233	Paris	Footwear	Canyoning Boots	Prang	13	0	0	5	6.5
+15149291/Berlin	TalonCotex	15149291	Berlin	Footwear	Canyoning Boots	Sanford	197	40	0	24.96	31.9865
+15149291/Milan	TalonCotex	15149291	Milan	Footwear	Canyoning Boots	Sanford	48	0	0	24.96	31.9865
+15149291/Paris	TalonCotex	15149291	Paris	Footwear	Canyoning Boots	Sanford	212	0	0	24.96	31.9865
+15343952/Berlin	TalonCotex	15343952	Berlin	Footwear	Canyoning Boots	Staples	15	0	0	22.86	24.089
+15343952/Milan	TalonCotex	15343952	Milan	Footwear	Canyoning Boots	Staples	28	0	0	22.86	24.089
+15343952/Paris	TalonCotex	15343952	Paris	Footwear	Canyoning Boots	Staples	10	0	0	22.86	24.089
+15410849/Berlin	RRD	15410849	Berlin	Footwear	High-Mountaineering Boots	OIC	1	1	0	58.64	83.57
+15410849/Milan	RRD	15410849	Milan	Footwear	High-Mountaineering Boots	OIC	0	1	1	58.64	83.57
+15410849/Paris	RRD	15410849	Paris	Footwear	High-Mountaineering Boots	OIC	0	7	0	58.64	83.57
+15416092/Berlin	RRD	15416092	Berlin	Footwear	High-Mountaineering Boots	OIC	3	4	0	22.15	37.88
+15416092/Milan	RRD	15416092	Milan	Footwear	High-Mountaineering Boots	OIC	2	7	0	22.15	37.88
+15416092/Paris	RRD	15416092	Paris	Footwear	High-Mountaineering Boots	OIC	5	9	0	22.15	37.88
+15431986/Berlin	TalonCotex	15431986	Berlin	Footwear	High-Mountaineering Boots	Staples	9	0	0	12.13	14.1895
+15431986/Milan	TalonCotex	15431986	Milan	Footwear	High-Mountaineering Boots	Staples	9	0	0	12.13	14.1895
+15431986/Paris	TalonCotex	15431986	Paris	Footwear	High-Mountaineering Boots	Staples	8	2	0	12.13	14.1895
+15519926/Berlin	TalonCotex	15519926	Berlin	Footwear	High-Mountaineering Boots	Staples	8	0	0	52.91	55.0485
+15519926/Milan	TalonCotex	15519926	Milan	Footwear	High-Mountaineering Boots	Staples	7	0	0	52.91	55.0485
+15519926/Paris	TalonCotex	15519926	Paris	Footwear	High-Mountaineering Boots	Staples	7	0	0	52.91	55.0485
+15586718/Berlin	Thundra	15586718	Berlin	Footwear	Running Shoes	Acme	0	0	0	57	71.9485
+15586718/Milan	Thundra	15586718	Milan	Footwear	Running Shoes	Acme	0	0	0	57	71.9485
+15586718/Paris	Thundra	15586718	Paris	Footwear	Running Shoes	Acme	0	0	0	57	71.9485
+15641711/Berlin	FHL	15641711	Berlin	Footwear	Running Shoes	Elite	41	0	0	3.3	18.66
+15641711/Milan	FHL	15641711	Milan	Footwear	Running Shoes	Elite	454	0	0	3.3	18.66
+15641711/Paris	FHL	15641711	Paris	Footwear	Running Shoes	Elite	40	0	0	3.3	18.66
+15808622/Berlin	Thundra	15808622	Berlin	Footwear	Lifestyle	Acco	22	0	0	42.79	47.671
+15808622/Milan	Thundra	15808622	Milan	Footwear	Lifestyle	Acco	1	3	0	42.79	47.671
+15808622/Paris	Thundra	15808622	Paris	Footwear	Lifestyle	Acco	6	15	0	42.79	47.671
+15880950/Berlin	RRD	15880950	Berlin	Footwear	Lifestyle	Fellowes	18	20	0	26.95	46.62
+15880950/Milan	RRD	15880950	Milan	Footwear	Lifestyle	Fellowes	43	0	0	26.95	46.62
+15880950/Paris	RRD	15880950	Paris	Footwear	Lifestyle	Fellowes	0	41	3	26.95	46.62
+15963625/Berlin	Thundra	15963625	Berlin	Footwear	Lifestyle	Fellowes	36	25	0	29.45	32.461
+15963625/Milan	Thundra	15963625	Milan	Footwear	Lifestyle	Fellowes	0	74	26	29.45	32.461
+15963625/Paris	Thundra	15963625	Paris	Footwear	Lifestyle	Fellowes	7	21	0	29.45	32.461
+16018733/Berlin	RRD	16018733	Berlin	Footwear	Lifestyle	Fellowes	9	45	0	20.36	40.42
+16018733/Milan	RRD	16018733	Milan	Footwear	Lifestyle	Fellowes	24	11	0	20.36	40.42
+16018733/Paris	RRD	16018733	Paris	Footwear	Lifestyle	Fellowes	18	0	0	20.36	40.42
+16075571/Berlin	TalonCotex	16075571	Berlin	Footwear	Lifestyle	Iris	45	9	0	9	18.59
+16075571/Milan	TalonCotex	16075571	Milan	Footwear	Lifestyle	Iris	37	0	0	9	18.59
+16075571/Paris	TalonCotex	16075571	Paris	Footwear	Lifestyle	Iris	32	0	0	9	18.59
+16089695/Berlin	TalonCotex	16089695	Berlin	Footwear	Lifestyle	Tennsco	467	0	0	3.44	4.6735
+16089695/Milan	TalonCotex	16089695	Milan	Footwear	Lifestyle	Tennsco	842	60	0	3.44	4.6735
+16089695/Paris	TalonCotex	16089695	Paris	Footwear	Lifestyle	Tennsco	693	0	0	3.44	4.6735
+16187687/Berlin	TalonCotex	16187687	Berlin	Footwear	Lifestyle	Tennsco	26	0	0	13.97	21.97
+16187687/Milan	TalonCotex	16187687	Milan	Footwear	Lifestyle	Tennsco	46	0	0	13.97	21.97
+16187687/Paris	TalonCotex	16187687	Paris	Footwear	Lifestyle	Tennsco	33	2	0	13.97	21.97
+16188573/Berlin	FHL	16188573	Berlin	Climbing	Climbing Shoes	Anderson	30	14	0	18.47	36.28
+16188573/Milan	FHL	16188573	Milan	Climbing	Climbing Shoes	Anderson	22	12	0	18.47	36.28
+16188573/Paris	FHL	16188573	Paris	Climbing	Climbing Shoes	Anderson	22	0	0	18.47	36.28
+16239251/Berlin	Thundra	16239251	Berlin	Climbing	Climbing Shoes	Chromcraft	3	12	0	22.91	25.5385
+16239251/Milan	Thundra	16239251	Milan	Climbing	Climbing Shoes	Chromcraft	43	0	0	22.91	25.5385
+16239251/Paris	Thundra	16239251	Paris	Climbing	Climbing Shoes	Chromcraft	24	11	0	22.91	25.5385
+16277400/Berlin	SuperSupply	16277400	Berlin	Climbing	Climbing Shoes	SAFCO	26	0	0	22.54	66.63
+16277400/Milan	SuperSupply	16277400	Milan	Climbing	Climbing Shoes	SAFCO	25	4	0	22.54	66.63
+16277400/Paris	SuperSupply	16277400	Paris	Climbing	Climbing Shoes	SAFCO	10	11	0	22.54	66.63
+16363786/Berlin	Thundra	16363786	Berlin	Jackets	Softshell	MicroTAC	5	4	0	23.4	33.8585
+16363786/Milan	Thundra	16363786	Milan	Jackets	Softshell	MicroTAC	27	0	0	23.4	33.8585
+16363786/Paris	Thundra	16363786	Paris	Jackets	Softshell	MicroTAC	17	0	0	23.4	33.8585
+16401974/Berlin	Office First	16401974	Berlin	Jackets	Softshell	StarTAC	17	0	0	38.99	62.58
+16401974/Milan	Office First	16401974	Milan	Jackets	Softshell	StarTAC	24	0	0	38.99	62.58
+16401974/Paris	Office First	16401974	Paris	Jackets	Softshell	StarTAC	35	0	0	38.99	62.58
+16412231/Berlin	Office First	16412231	Berlin	Jackets	Softshell	StarTAC	57	0	0	23.28	42.04
+16412231/Milan	Office First	16412231	Milan	Jackets	Softshell	StarTAC	32	0	0	23.28	42.04
+16412231/Paris	Office First	16412231	Paris	Jackets	Softshell	StarTAC	35	0	0	23.28	42.04
+16430058/Berlin	Office First	16430058	Berlin	Jackets	Softshell	StarTAC	33	0	0	10	25.58
+16430058/Milan	Office First	16430058	Milan	Jackets	Softshell	StarTAC	14	14	0	10	25.58
+16430058/Paris	Office First	16430058	Paris	Jackets	Softshell	StarTAC	19	0	0	10	25.58
+16595101/Berlin	FHL	16595101	Berlin	Jackets	Softshell	V3682	16	15	0	19.63	42.03
+16595101/Milan	FHL	16595101	Milan	Jackets	Softshell	V3682	22	15	0	19.63	42.03
+16595101/Paris	FHL	16595101	Paris	Jackets	Softshell	V3682	30	8	0	19.63	42.03
+17595101/Berlin	SuperSupply	17595101	Berlin	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595101/Milan	SuperSupply	17595101	Milan	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595101/Paris	SuperSupply	17595101	Paris	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595121/Berlin	SuperSupply	17595121	Berlin	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595121/Milan	SuperSupply	17595121	Milan	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595121/Paris	SuperSupply	17595121	Paris	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595122/Berlin	SuperSupply	17595122	Berlin	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595122/Milan	SuperSupply	17595122	Milan	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595122/Paris	SuperSupply	17595122	Paris	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595124/Berlin	SuperSupply	17595124	Berlin	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595124/Milan	SuperSupply	17595124	Milan	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595124/Paris	SuperSupply	17595124	Paris	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595144/Berlin	SuperSupply	17595144	Berlin	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595144/Milan	SuperSupply	17595144	Milan	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595144/Paris	SuperSupply	17595144	Paris	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595155/Berlin	SuperSupply	17595155	Berlin	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595155/Milan	SuperSupply	17595155	Milan	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+17595155/Paris	SuperSupply	17595155	Paris	Climbing	Via Ferrata Equipment	Adi	0	0	0	30.42	107.355
+18595151/Berlin	RRD	18595151	Berlin	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595151/Milan	RRD	18595151	Milan	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595151/Paris	RRD	18595151	Paris	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595153/Berlin	RRD	18595153	Berlin	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595153/Milan	RRD	18595153	Milan	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595153/Paris	RRD	18595153	Paris	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595154/Berlin	RRD	18595154	Berlin	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595154/Milan	RRD	18595154	Milan	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595154/Paris	RRD	18595154	Paris	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595155/Berlin	RRD	18595155	Berlin	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595155/Milan	RRD	18595155	Milan	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595155/Paris	RRD	18595155	Paris	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595156/Berlin	RRD	18595156	Berlin	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595156/Milan	RRD	18595156	Milan	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595156/Paris	RRD	18595156	Paris	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595158/Berlin	RRD	18595158	Berlin	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595158/Milan	RRD	18595158	Milan	Jackets	Synthetic	Grfone	0	0	0	54	112
+18595158/Paris	RRD	18595158	Paris	Jackets	Synthetic	Grfone	0	0	0	54	112
+18596152/Berlin	RRD	18596152	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596152/Milan	RRD	18596152	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596152/Paris	RRD	18596152	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596154/Berlin	RRD	18596154	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596154/Milan	RRD	18596154	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596154/Paris	RRD	18596154	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596155/Berlin	RRD	18596155	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596155/Milan	RRD	18596155	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596155/Paris	RRD	18596155	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596158/Berlin	RRD	18596158	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596158/Milan	RRD	18596158	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596158/Paris	RRD	18596158	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596159/Berlin	RRD	18596159	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596159/Milan	RRD	18596159	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596159/Paris	RRD	18596159	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596251/Berlin	RRD	18596251	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596251/Milan	RRD	18596251	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596251/Paris	RRD	18596251	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596252/Berlin	RRD	18596252	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596252/Milan	RRD	18596252	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596252/Paris	RRD	18596252	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596254/Berlin	RRD	18596254	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596254/Milan	RRD	18596254	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596254/Paris	RRD	18596254	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596256/Berlin	RRD	18596256	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596256/Milan	RRD	18596256	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596256/Paris	RRD	18596256	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596258/Berlin	RRD	18596258	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596258/Milan	RRD	18596258	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596258/Paris	RRD	18596258	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596259/Berlin	RRD	18596259	Berlin	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596259/Milan	RRD	18596259	Milan	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596259/Paris	RRD	18596259	Paris	Jackets	Softshell	Arcterx	0	0	0	81	174.5
+18596351/Berlin	RRD	18596351	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596351/Milan	RRD	18596351	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596351/Paris	RRD	18596351	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596353/Berlin	RRD	18596353	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596353/Milan	RRD	18596353	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596353/Paris	RRD	18596353	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596354/Berlin	RRD	18596354	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596354/Milan	RRD	18596354	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596354/Paris	RRD	18596354	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596356/Berlin	RRD	18596356	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596356/Milan	RRD	18596356	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596356/Paris	RRD	18596356	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596357/Berlin	RRD	18596357	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596357/Milan	RRD	18596357	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596357/Paris	RRD	18596357	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596359/Berlin	RRD	18596359	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596359/Milan	RRD	18596359	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596359/Paris	RRD	18596359	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596451/Berlin	RRD	18596451	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596451/Milan	RRD	18596451	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596451/Paris	RRD	18596451	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596452/Berlin	RRD	18596452	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596452/Milan	RRD	18596452	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596452/Paris	RRD	18596452	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596454/Berlin	RRD	18596454	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596454/Milan	RRD	18596454	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596454/Paris	RRD	18596454	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596455/Berlin	RRD	18596455	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596455/Milan	RRD	18596455	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596455/Paris	RRD	18596455	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596456/Berlin	RRD	18596456	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596456/Milan	RRD	18596456	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596456/Paris	RRD	18596456	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596457/Berlin	RRD	18596457	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596457/Milan	RRD	18596457	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596457/Paris	RRD	18596457	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596551/Berlin	RRD	18596551	Berlin	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596551/Milan	RRD	18596551	Milan	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596551/Paris	RRD	18596551	Paris	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596552/Berlin	RRD	18596552	Berlin	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596552/Milan	RRD	18596552	Milan	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596552/Paris	RRD	18596552	Paris	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596555/Berlin	RRD	18596555	Berlin	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596555/Milan	RRD	18596555	Milan	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596555/Paris	RRD	18596555	Paris	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596557/Berlin	RRD	18596557	Berlin	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596557/Milan	RRD	18596557	Milan	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596557/Paris	RRD	18596557	Paris	Jackets	Polar Fleece	TNF	0	0	0	81	174.5
+18596558/Berlin	RRD	18596558	Berlin	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596558/Milan	RRD	18596558	Milan	Jackets	Polar Fleece	TNF	0	0	0	85	180
+18596558/Paris	RRD	18596558	Paris	Jackets	Polar Fleece	TNF	0	0	0	85	180
+28511580/Berlin	SuperSupply	28511580	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511580/Milan	SuperSupply	28511580	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511580/Paris	SuperSupply	28511580	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511581/Berlin	SuperSupply	28511581	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511581/Milan	SuperSupply	28511581	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511581/Paris	SuperSupply	28511581	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511582/Berlin	SuperSupply	28511582	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511582/Milan	SuperSupply	28511582	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511582/Paris	SuperSupply	28511582	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511583/Berlin	SuperSupply	28511583	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511583/Milan	SuperSupply	28511583	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511583/Paris	SuperSupply	28511583	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511584/Berlin	SuperSupply	28511584	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511584/Milan	SuperSupply	28511584	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511584/Paris	SuperSupply	28511584	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511585/Berlin	SuperSupply	28511585	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511585/Milan	SuperSupply	28511585	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511585/Paris	SuperSupply	28511585	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511586/Berlin	SuperSupply	28511586	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511586/Milan	SuperSupply	28511586	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511586/Paris	SuperSupply	28511586	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511587/Berlin	SuperSupply	28511587	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511587/Milan	SuperSupply	28511587	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511587/Paris	SuperSupply	28511587	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511588/Berlin	SuperSupply	28511588	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511588/Milan	SuperSupply	28511588	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511588/Paris	SuperSupply	28511588	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511589/Berlin	SuperSupply	28511589	Berlin	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511589/Milan	SuperSupply	28511589	Milan	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511589/Paris	SuperSupply	28511589	Paris	Jackets	Thermo	Rab	0	0	0	65.81	211.5
+28511680/Berlin	SuperSupply	28511680	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511680/Milan	SuperSupply	28511680	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511680/Paris	SuperSupply	28511680	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511681/Berlin	SuperSupply	28511681	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511681/Milan	SuperSupply	28511681	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511681/Paris	SuperSupply	28511681	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511682/Berlin	SuperSupply	28511682	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511682/Milan	SuperSupply	28511682	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511682/Paris	SuperSupply	28511682	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511683/Berlin	SuperSupply	28511683	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511683/Milan	SuperSupply	28511683	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511683/Paris	SuperSupply	28511683	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511684/Berlin	SuperSupply	28511684	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511684/Milan	SuperSupply	28511684	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511684/Paris	SuperSupply	28511684	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511685/Berlin	SuperSupply	28511685	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511685/Milan	SuperSupply	28511685	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511685/Paris	SuperSupply	28511685	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511686/Berlin	SuperSupply	28511686	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511686/Milan	SuperSupply	28511686	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511686/Paris	SuperSupply	28511686	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511687/Berlin	SuperSupply	28511687	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511687/Milan	SuperSupply	28511687	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511687/Paris	SuperSupply	28511687	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511688/Berlin	SuperSupply	28511688	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511688/Milan	SuperSupply	28511688	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511688/Paris	SuperSupply	28511688	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511689/Berlin	SuperSupply	28511689	Berlin	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511689/Milan	SuperSupply	28511689	Milan	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28511689/Paris	SuperSupply	28511689	Paris	Jackets	Thermo	Rab	0	0	0	47.25	106.5
+28570184/Berlin	SuperSupply	28570184	Berlin	Climbing	Carabiners	Lots	0	0	0	10.52	27.6
+28570184/Milan	SuperSupply	28570184	Milan	Climbing	Carabiners	Lots	0	0	0	10.52	27.6
+28570184/Paris	SuperSupply	28570184	Paris	Climbing	Carabiners	Lots	0	0	0	10.52	27.6
+28570580/Berlin	SuperSupply	28570580	Berlin	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570580/Milan	SuperSupply	28570580	Milan	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570580/Paris	SuperSupply	28570580	Paris	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570581/Berlin	SuperSupply	28570581	Berlin	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570581/Milan	SuperSupply	28570581	Milan	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570581/Paris	SuperSupply	28570581	Paris	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570582/Berlin	SuperSupply	28570582	Berlin	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570582/Milan	SuperSupply	28570582	Milan	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570582/Paris	SuperSupply	28570582	Paris	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570583/Berlin	SuperSupply	28570583	Berlin	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570583/Milan	SuperSupply	28570583	Milan	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570583/Paris	SuperSupply	28570583	Paris	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570584/Berlin	SuperSupply	28570584	Berlin	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570584/Milan	SuperSupply	28570584	Milan	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570584/Paris	SuperSupply	28570584	Paris	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570585/Berlin	SuperSupply	28570585	Berlin	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570585/Milan	SuperSupply	28570585	Milan	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570585/Paris	SuperSupply	28570585	Paris	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570586/Berlin	SuperSupply	28570586	Berlin	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570586/Milan	SuperSupply	28570586	Milan	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570586/Paris	SuperSupply	28570586	Paris	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570587/Berlin	SuperSupply	28570587	Berlin	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570587/Milan	SuperSupply	28570587	Milan	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28570587/Paris	SuperSupply	28570587	Paris	Jackets	Thermo	LSPortiv	0	0	0	100.14	230.985
+28571580/Berlin	SuperSupply	28571580	Berlin	Jackets	Thermo	Devold	0	0	0	110	330
+28571580/Milan	SuperSupply	28571580	Milan	Jackets	Thermo	Devold	0	0	0	110	330
+28571580/Paris	SuperSupply	28571580	Paris	Jackets	Thermo	Devold	0	0	0	110	330
+28571582/Berlin	SuperSupply	28571582	Berlin	Jackets	Thermo	Devold	0	0	0	110	330
+28571582/Milan	SuperSupply	28571582	Milan	Jackets	Thermo	Devold	0	0	0	110	330
+28571582/Paris	SuperSupply	28571582	Paris	Jackets	Thermo	Devold	0	0	0	110	330
+28571583/Berlin	SuperSupply	28571583	Berlin	Jackets	Thermo	Devold	0	0	0	110	330
+28571583/Milan	SuperSupply	28571583	Milan	Jackets	Thermo	Devold	0	0	0	110	330
+28571583/Paris	SuperSupply	28571583	Paris	Jackets	Thermo	Devold	0	0	0	110	330
+28571584/Berlin	SuperSupply	28571584	Berlin	Jackets	Thermo	Devold	0	0	0	110	330
+28571584/Milan	SuperSupply	28571584	Milan	Jackets	Thermo	Devold	0	0	0	110	330
+28571584/Paris	SuperSupply	28571584	Paris	Jackets	Thermo	Devold	0	0	0	110	330
+28571586/Berlin	SuperSupply	28571586	Berlin	Jackets	Thermo	Devold	0	0	0	110	330
+28571586/Milan	SuperSupply	28571586	Milan	Jackets	Thermo	Devold	0	0	0	110	330
+28571586/Paris	SuperSupply	28571586	Paris	Jackets	Thermo	Devold	0	0	0	110	330
+28571587/Berlin	SuperSupply	28571587	Berlin	Jackets	Thermo	Devold	0	0	0	110	330
+28571587/Milan	SuperSupply	28571587	Milan	Jackets	Thermo	Devold	0	0	0	110	330
+28571587/Paris	SuperSupply	28571587	Paris	Jackets	Thermo	Devold	0	0	0	110	330
+28571588/Berlin	SuperSupply	28571588	Berlin	Jackets	Thermo	Devold	0	0	0	110	330
+28571588/Milan	SuperSupply	28571588	Milan	Jackets	Thermo	Devold	0	0	0	110	330
+28571588/Paris	SuperSupply	28571588	Paris	Jackets	Thermo	Devold	0	0	0	110	330
+28571589/Berlin	SuperSupply	28571589	Berlin	Jackets	Thermo	Devold	0	0	0	110	330
+28571589/Milan	SuperSupply	28571589	Milan	Jackets	Thermo	Devold	0	0	0	110	330
+28571589/Paris	SuperSupply	28571589	Paris	Jackets	Thermo	Devold	0	0	0	110	330
+28595372/Berlin	SuperSupply	28595372	Berlin	Climbing	Ropes	RockEmperor	0	0	0	8.54	18.525
+28595372/Milan	SuperSupply	28595372	Milan	Climbing	Ropes	RockEmperor	0	0	0	8.54	18.525
+28595372/Paris	SuperSupply	28595372	Paris	Climbing	Ropes	RockEmperor	0	0	0	8.54	18.525
+28595374/Berlin	SuperSupply	28595374	Berlin	Climbing	Ropes	RockEmperor	0	0	0	8.54	18.525
+28595374/Milan	SuperSupply	28595374	Milan	Climbing	Ropes	RockEmperor	0	0	0	8.54	18.525
+28595374/Paris	SuperSupply	28595374	Paris	Climbing	Ropes	RockEmperor	0	0	0	8.54	18.525
+28595382/Berlin	SuperSupply	28595382	Berlin	Climbing	Ropes	RockEmperor	0	0	0	6.42	14.67
+28595382/Milan	SuperSupply	28595382	Milan	Climbing	Ropes	RockEmperor	0	0	0	6.42	14.67
+28595382/Paris	SuperSupply	28595382	Paris	Climbing	Ropes	RockEmperor	0	0	0	6.42	14.67
+28595384/Berlin	SuperSupply	28595384	Berlin	Climbing	Ropes	RockEmperor	0	0	0	6.42	14.67
+28595384/Milan	SuperSupply	28595384	Milan	Climbing	Ropes	RockEmperor	0	0	0	6.42	14.67
+28595384/Paris	SuperSupply	28595384	Paris	Climbing	Ropes	RockEmperor	0	0	0	6.42	14.67
+28596342/Berlin	SuperSupply	28596342	Berlin	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596342/Milan	SuperSupply	28596342	Milan	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596342/Paris	SuperSupply	28596342	Paris	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596344/Berlin	SuperSupply	28596344	Berlin	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596344/Milan	SuperSupply	28596344	Milan	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596344/Paris	SuperSupply	28596344	Paris	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596345/Berlin	SuperSupply	28596345	Berlin	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596345/Milan	SuperSupply	28596345	Milan	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596345/Paris	SuperSupply	28596345	Paris	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596346/Berlin	SuperSupply	28596346	Berlin	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596346/Milan	SuperSupply	28596346	Milan	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596346/Paris	SuperSupply	28596346	Paris	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596347/Berlin	SuperSupply	28596347	Berlin	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596347/Milan	SuperSupply	28596347	Milan	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596347/Paris	SuperSupply	28596347	Paris	Climbing	Ropes	Beatstone	0	0	0	61.74	158.25
+28596352/Berlin	SuperSupply	28596352	Berlin	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596352/Milan	SuperSupply	28596352	Milan	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596352/Paris	SuperSupply	28596352	Paris	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596354/Berlin	SuperSupply	28596354	Berlin	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596354/Milan	SuperSupply	28596354	Milan	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596354/Paris	SuperSupply	28596354	Paris	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596355/Berlin	SuperSupply	28596355	Berlin	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596355/Milan	SuperSupply	28596355	Milan	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596355/Paris	SuperSupply	28596355	Paris	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596356/Berlin	SuperSupply	28596356	Berlin	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596356/Milan	SuperSupply	28596356	Milan	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596356/Paris	SuperSupply	28596356	Paris	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596357/Berlin	SuperSupply	28596357	Berlin	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596357/Milan	SuperSupply	28596357	Milan	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596357/Paris	SuperSupply	28596357	Paris	Climbing	Ropes	Beatstone	0	0	0	80.74	242.13
+28596372/Berlin	SuperSupply	28596372	Berlin	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596372/Milan	SuperSupply	28596372	Milan	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596372/Paris	SuperSupply	28596372	Paris	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596374/Berlin	SuperSupply	28596374	Berlin	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596374/Milan	SuperSupply	28596374	Milan	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596374/Paris	SuperSupply	28596374	Paris	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596375/Berlin	SuperSupply	28596375	Berlin	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596375/Milan	SuperSupply	28596375	Milan	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596375/Paris	SuperSupply	28596375	Paris	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596376/Berlin	SuperSupply	28596376	Berlin	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596376/Milan	SuperSupply	28596376	Milan	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596376/Paris	SuperSupply	28596376	Paris	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596377/Berlin	SuperSupply	28596377	Berlin	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596377/Milan	SuperSupply	28596377	Milan	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596377/Paris	SuperSupply	28596377	Paris	Climbing	Ropes	Beatstone	0	0	0	92.34	261.39
+28596552/Berlin	SuperSupply	28596552	Berlin	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596552/Milan	SuperSupply	28596552	Milan	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596552/Paris	SuperSupply	28596552	Paris	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596554/Berlin	SuperSupply	28596554	Berlin	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596554/Milan	SuperSupply	28596554	Milan	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596554/Paris	SuperSupply	28596554	Paris	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596555/Berlin	SuperSupply	28596555	Berlin	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596555/Milan	SuperSupply	28596555	Milan	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596555/Paris	SuperSupply	28596555	Paris	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596556/Berlin	SuperSupply	28596556	Berlin	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596556/Milan	SuperSupply	28596556	Milan	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596556/Paris	SuperSupply	28596556	Paris	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596557/Berlin	SuperSupply	28596557	Berlin	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596557/Milan	SuperSupply	28596557	Milan	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596557/Paris	SuperSupply	28596557	Paris	Climbing	Ropes	StoneLigt	0	0	0	61.5	193.5
+28596572/Berlin	SuperSupply	28596572	Berlin	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596572/Milan	SuperSupply	28596572	Milan	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596572/Paris	SuperSupply	28596572	Paris	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596574/Berlin	SuperSupply	28596574	Berlin	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596574/Milan	SuperSupply	28596574	Milan	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596574/Paris	SuperSupply	28596574	Paris	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596575/Berlin	SuperSupply	28596575	Berlin	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596575/Milan	SuperSupply	28596575	Milan	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596575/Paris	SuperSupply	28596575	Paris	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596576/Berlin	SuperSupply	28596576	Berlin	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596576/Milan	SuperSupply	28596576	Milan	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596576/Paris	SuperSupply	28596576	Paris	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596577/Berlin	SuperSupply	28596577	Berlin	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596577/Milan	SuperSupply	28596577	Milan	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+28596577/Paris	SuperSupply	28596577	Paris	Climbing	Ropes	StoneLigt	0	0	0	52.5	171
+29586777/Berlin	Thundra	29586777	Berlin	Footwear	Climbing Shoes	La Sportiva	76	0	0	2.35	4.2
+29586777/Milan	Thundra	29586777	Milan	Footwear	Climbing Shoes	La Sportiva	32	0	0	2.35	4.2
+29586777/Paris	Thundra	29586777	Paris	Footwear	Climbing Shoes	La Sportiva	42	0	0	2.35	4.2
+9952426/Berlin	FHL	9952426	Berlin	Footwear	Running Shoes	Belkin	2	0	0	64.38	93.1
+9952426/Milan	FHL	9952426	Milan	Footwear	Running Shoes	Belkin	7	3	0	64.38	93.1
+9952426/Paris	FHL	9952426	Paris	Footwear	Running Shoes	Belkin	5	0	0	64.38	93.1
