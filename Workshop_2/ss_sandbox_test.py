@@ -1,7 +1,7 @@
 import pandas as pd
 from dataclasses import dataclass
 from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
-from forecast_service import get_sku_time_series, simple_mean_forecast
+from forecast_service import get_sku_time_series, simple_mean_forecast, get_sku_forecast
 
 @dataclass
 class DataBundle:
@@ -46,3 +46,10 @@ ts1 = hist_sku1.set_index("period")["total_units"]
 print("TS SKU1:", ts1.to_dict())
 print("---------------------------------")
 print("Forecast SKU1:", simple_mean_forecast(ts1, horizon=4, k=3).tolist())
+print("---------------------------------")
+print("---------------------------------")
+print(get_sku_forecast(data, "SKU1", horizon=4, freq="W"))
+print("---------------------------------")
+print(get_sku_forecast(data, "SKU2", horizon=3, freq="W"))
+print("---------------------------------")
+print(get_sku_forecast(data, "SKU_DOES_NOT_EXIST", horizon=3, freq="W"))

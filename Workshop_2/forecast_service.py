@@ -36,3 +36,34 @@ def simple_mean_forecast(ts: pd.Series, horizon: int, k: int = 3) -> pd.Series:
         mean_value = float(ts_clean.tail(k).mean())
     
     return pd.Series([mean_value] * horizon)
+
+
+def get_sku_forecast(data: DataBundle, sku: str, horizon: int = 4, freq: str = "W") -> pd.DataFrame:
+    hist = get_sku_time_series(data, sku, freq=freq)
+
+    if hist is None or len(hist) == 0:
+        return pd.DataFrame(columns=["period", "total_units", "kind"])
+
+    hist = hist.copy()
+    hist["kind"] = "historical"
+
+    ts = hist.set_index("period")["total_units"]
+    fc_values = simple_mean_forecast(ts, horizon=horizon, k=3)
+
+    last_period = hist["period"].max()
+
+    if freq == "W": future_freq = "W-MON"
+    elif freq == "M": future_freq = "MS"
+    else: raise ValueError("freq must be 'W' (week) or 'M' (month).")
+
+    future_periods = pd.date_range(start=last_period, periods=horizon + 1, freq=future_freq)[1:]
+
+    forecast_df = pd.DataFrame({"period": future_periods, "total_units": fc_values.values, "kind": ["forecast"] * horizon,})
+
+    out = pd.concat(
+        [hist[["period", "total_units", "kind"]], forecast_df[["period", "total_units", "kind"]],],
+        ignore_index=True,
+    )
+
+    out = out.sort_values("period")
+    return out.reset_index(drop=True)
