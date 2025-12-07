@@ -1,7 +1,0 @@
-Loc1	Loc2	TransfertLeadtime	UnitCost
-Paris	Milan	1	2.5
-Berlin	Milan	1	1.75
-Berlin	Paris	1	1.75
-DistributionCenter	Paris	1	1.1
-DistributionCenter	Berlin	1	1.1
-DistributionCenter	Milan	1	1.1
