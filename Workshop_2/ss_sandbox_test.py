@@ -1,6 +1,6 @@
 import pandas as pd
 from dataclasses import dataclass
-from analysis_service import compute_global_kpis, get_top_items_by_revenue
+from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
 
 @dataclass
 class DataBundle:
@@ -31,3 +31,5 @@ data = DataBundle(catalog=catalog, skus=skus, orders=orders, stockouts=stockouts
 
 print(compute_global_kpis(data))
 print(get_top_items_by_revenue(data, n=10))
+print(get_global_sales_time_series(data, freq="W"))
+print(get_global_sales_time_series(data, freq="M"))
