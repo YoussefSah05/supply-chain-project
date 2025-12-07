@@ -115,9 +115,9 @@ elif page == "Prévisions SKU":
 
         # 1. & 2. Liste des SKUs pour le selectbox
         # (Bonus : on peut joindre avec SKU pour avoir plus d'infos)
-        sku_details = data.skus[["Sku", "Brand", "Loc"]].copy()
+        sku_details = data.sku[["SKU", "Brand", "Loc"]].copy()
         sku_details["display"] = (
-            sku_details["Sku"] + " | " + 
+            sku_details["SKU"] + " | " + 
             sku_details["Brand"] + " | " + 
             sku_details["Loc"]
         )
@@ -132,7 +132,7 @@ elif page == "Prévisions SKU":
             # Retrouver le Sku
             selected_sku = sku_details[
                 sku_details["display"] == selected_display
-            ]["Sku"].values[0]
+            ]["SKU"].values[0]
 
             try:
                 forecast_df = get_sku_forecast(

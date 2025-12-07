@@ -6,7 +6,7 @@ def compute_global_kpis(data: DataBundle) -> dict:
 
     orders["LokadNetAmount"] = pd.to_numeric(orders["LokadNetAmount"], errors = 'coerce').fillna(0)
     orders["DeliveryQty"] = pd.to_numeric(orders["DeliveryQty"], errors = 'coerce').fillna(0)
-    orders["Date"] = pd.to_datetime(orders["Date"], errors="coerce")
+    orders["date"] = pd.to_datetime(orders["date"], errors="coerce")
 
     total_revenue = float(orders["LokadNetAmount"].sum())
     total_units_sold = float(orders["DeliveryQty"].sum())
@@ -14,15 +14,15 @@ def compute_global_kpis(data: DataBundle) -> dict:
     nb_orders = int(orders["OrderId"].nunique())
 
     nb_skus = 0
-    if data.skus is not None :
-        nb_skus = int(data.skus["Sku"].nunique())
+    if data.sku is not None :
+        nb_skus = int(data.sku["SKU"].nunique())
     
     nb_items = 0
     if data.catalog is not None :
         nb_items = int(data.catalog["Ref"].nunique())
     
-    date_min = orders["Date"].min()
-    date_max = orders["Date"].max()
+    date_min = orders["date"].min()
+    date_max = orders["date"].max()
 
     return {
     "total_revenue": total_revenue,
@@ -56,15 +56,15 @@ def get_top_items_by_revenue(data: DataBundle, n: int = 10) -> pd.DataFrame:
 def get_global_sales_time_series(data: DataBundle, freq: str = "W") -> pd.DataFrame :   #"W" for weekly and "M" for monthly
     orders = data.orders.copy()
     
-    orders["Date"] = pd.to_datetime(orders["Date"], errors="coerce")
+    orders["date"] = pd.to_datetime(orders["date"], errors="coerce")
     orders["DeliveryQty"] = pd.to_numeric(orders["DeliveryQty"], errors="coerce").fillna(0)
     orders["LokadNetAmount"] = pd.to_numeric(orders["LokadNetAmount"], errors="coerce").fillna(0)
 
     if freq not in ["W", "M"]:
         raise ValueError("freq must be 'W' (week) or 'M' (month).")
     
-    orders = orders.dropna(subset=["Date"])
-    orders["period"] = orders["Date"].dt.to_period(freq).dt.start_time
+    orders = orders.dropna(subset=["date"])
+    orders["period"] = orders["date"].dt.to_period(freq).dt.start_time
 
     orders_grouped = orders.groupby("period", as_index=False).agg(
         total_units = ("DeliveryQty", "sum"),
