@@ -2,8 +2,8 @@ import streamlit as st
 import pandas as pd
 import altair as alt
 #Phase 1
-from Partie_youssef_1 import load_all_data
-from Partie_soufiane import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series, get_sku_forecast
+from data_loader import load_all_data
+from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series, get_sku_forecast
 
 st.set_page_config(layout = "wide")
 st.sidebar.title("Navigation")
