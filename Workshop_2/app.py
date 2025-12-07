@@ -3,7 +3,8 @@ import pandas as pd
 import altair as alt
 #Phase 1
 from data_loader import load_all_data
-from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series, get_sku_forecast
+from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
+from forecast_service import get_sku_forecast
 
 st.set_page_config(layout = "wide")
 st.sidebar.title("Navigation")
@@ -15,6 +16,43 @@ page = st.sidebar.radio("Aller à la page :", pages)
 if "data" not in st.session_state:
     st.session_state["data"] = None 
 #Phase 3
+# navigation = st.sidebar.selectbox("Navigation", ["Import des données", "Autre page"])
+
+if page == "Import des données":
+    st.title("Import des données")
+    
+    # Les 4 file uploaders
+    catalog_file = st.file_uploader("Catalog.tsv", type=['tsv'])
+    sku_file = st.file_uploader("SKU.tsv", type=['tsv'])
+    orders_file = st.file_uploader("Orders.tsv", type=['tsv'])
+    stockouts_file = st.file_uploader("StockOuts.tsv", type=['tsv'])
+    
+    # Bouton pour charger les données
+    if st.button("Charger les données"):
+        # Vérifier que tous les fichiers sont uploadés
+        if all([catalog_file is not None, sku_file is not None, 
+                orders_file is not None, stockouts_file is not None]):
+        
+            try:
+                # Appeler la fonction load_all_data
+                data = load_all_data(catalog_file, sku_file, orders_file, stockouts_file)
+                
+                # Stocker le DataBundle dans session_state
+                st.session_state["data"] = data
+                
+                # Afficher le message de succès
+                st.success("Données chargées avec succès !")
+                
+                # Afficher le résumé
+                st.write(data.summary())
+                
+            except ValueError as e:
+                # Afficher l'erreur en cas de ValueError
+                st.error(str(e))
+    
+        else:
+            st.error("Veuillez uploader tous les fichiers avant de charger.")
+
 elif page =="Dashboard":
     st.title("2. Dashboard Global")
     
