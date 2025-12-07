@@ -9,7 +9,7 @@ def compute_global_kpis(data: DataBundle) -> dict:
     orders["Date"] = pd.to_datetime(orders["Date"], errors="coerce")
 
     total_revenue = float(orders["LokadNetAmount"].sum())
-    total_units_sold = float(orders["DeliveryQt"])
+    total_units_sold = float(orders["DeliveryQty"].sum())
 
     nb_orders = int(orders["OrderId"].nunique())
 

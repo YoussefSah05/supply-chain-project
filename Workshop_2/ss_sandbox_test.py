@@ -4,10 +4,10 @@ from analysis_service import compute_global_kpis
 
 @dataclass
 class DataBundle:
-catalog: pd.DataFrame
-skus: pd.DataFrame
-orders: pd.DataFrame
-stockouts: pd.DataFrame
+    catalog: pd.DataFrame
+    skus: pd.DataFrame
+    orders: pd.DataFrame
+    stockouts: pd.DataFrame
 
 catalog = pd.DataFrame([
 {"Ref": "R1", "Category": "C1", "Brand": "B1", "Supplier": "S1"},
