@@ -32,3 +32,22 @@ def compute_global_kpis(data: DataBundle) -> dict:
     "nb_items": nb_items,
     "date_min": date_min,
     "date_max": date_max }
+
+
+def get_top_items_by_revenue(data: DataBundle, n: int = 10)-> pd.DataFrame:
+    orders = data.orders.copy()
+
+    orders["DeliveryQty"] = pd.to_numeric(orders["DeliveryQty"], errors="coerce").fillna(0)
+    orders["LokadNetAmount"] = pd.to_numeric(orders["LokadNetAmount"], errors="coerce").fillna(0)
+
+    orders_grouped = orders.groupby("Ref", as_index=False).agg(
+        total_units = ("DeliveryQty", "sum"),
+        total_revenue = ("LokadNetAmount", "sum")
+    )
+
+    catalog = data.catalog.copy()
+    orders_merged = orders_grouped.merge(catalog, on="Ref", how="left")
+    orders_merged = orders_merged[["Ref", "Category", "Brand", "Supplier", "total_units", "total_revenue"]]
+    
+    orders_merged = orders_merged.sort_values("total_revenue", ascending=False)
+    return orders_merged.head(n).reset_index(drop=True)
