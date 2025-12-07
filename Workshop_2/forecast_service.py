@@ -26,3 +26,13 @@ def get_sku_time_series(data: DataBundle, sku: str, freq: str = "W") -> pd.DataF
 
     orders_grouped = orders_grouped.sort_values("period")
     return orders_grouped.reset_index(drop=True)
+
+
+def simple_mean_forecast(ts: pd.Series, horizon: int, k: int = 3) -> pd.Series:
+    ts_clean = ts.dropna()
+    
+    if len(ts_clean) == 0: mean_value = 0.0
+    else:
+        mean_value = float(ts_clean.tail(k).mean())
+    
+    return pd.Series([mean_value] * horizon)
