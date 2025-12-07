@@ -1,6 +1,7 @@
 import pandas as pd
 from dataclasses import dataclass
 from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
+from forecast_service import get_sku_time_series
 
 @dataclass
 class DataBundle:
@@ -33,3 +34,9 @@ print(compute_global_kpis(data))
 print(get_top_items_by_revenue(data, n=10))
 print(get_global_sales_time_series(data, freq="W"))
 print(get_global_sales_time_series(data, freq="M"))
+print("---------------------------------")
+print(get_sku_time_series(data, "SKU1", freq="W"))
+print("---------------------------------")
+print(get_sku_time_series(data, "SKU2", freq="W"))
+print("---------------------------------")
+print(get_sku_time_series(data, "SKU_DOES_NOT_EXIST", freq="W"))

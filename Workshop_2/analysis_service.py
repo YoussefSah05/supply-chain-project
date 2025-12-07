@@ -64,12 +64,12 @@ def get_global_sales_time_series(data: DataBundle, freq: str = "W") -> pd.DataFr
         raise ValueError("freq must be 'W' (week) or 'M' (month).")
     
     orders = orders.dropna(subset=["Date"])
-    orders["start_period"] = orders["Date"].dt.to_period(freq).dt.start_time
+    orders["period"] = orders["Date"].dt.to_period(freq).dt.start_time
 
-    orders_grouped = orders.groupby("start_period", as_index=False).agg(
+    orders_grouped = orders.groupby("period", as_index=False).agg(
         total_units = ("DeliveryQty", "sum"),
         total_revenue = ("LokadNetAmount", "sum")
     )
 
-    orders_grouped = orders_grouped.sort_values("start_period")
+    orders_grouped = orders_grouped.sort_values("period")
     return orders_grouped.reset_index(drop=True)
