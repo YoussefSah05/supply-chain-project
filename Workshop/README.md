@@ -72,7 +72,7 @@ Ce projet a pour objectif de créer un dashboard interactif permettant d'analyse
   │ └── StockOuts.tsv
   ├── README.md
   └── requirements.txt
-
+  ```
 ## Lancement de l'application
 
 ### Depuis le dossier src/ avec le chemin complet
