@@ -1,0 +1,77 @@
+# SUPPLY CHAIN PROJECT - Dashboard d'Analyse et Prévision de Ventes
+
+Pour notre projet, nous avons pris contact avec un ingénieur en supply chain quantitative chez Lokad. Il nous a proposé de travailler sur deux workshops illustrant de manière fidèle la démarche suivie par un supply chain planner au sein de Lokad pour répondre aux besoins des clients en conseil.
+
+Il nous a également mis à disposition des fichiers Excel contenant des données réelles issues d'une entreprise partenaire (probablement Celio, que nous préférons toutefois laisser anonyme par souci de confidentialité).
+
+Vous trouverez ci-dessous la liste des workshops sur lesquels nous nous appuyons pour ce projet :
+
+- **Workshop #2: Sales Analysis** (https://docs.lokad.com/gallery/workshop-sales-analysis/)
+- **Workshop #4: Demand Forecasting** (https://docs.lokad.com/gallery/workshop-demand-forecasting/)
+
+---
+
+## Objectif du Projet
+
+Ce projet a pour objectif de créer un dashboard interactif permettant d'analyser les performances de vente et de générer des prévisions de demande pour une entreprise de retail. L'application combine l'analyse descriptive (workshop #2) et la prévision quantitative (workshop #4) dans une interface unique et intuitive.
+
+## Fonctionnalités Principales
+
+### 1. **Import et Validation des Données**
+- Chargement de 4 fichiers TSV essentiels : Catalogue, SKU, Commandes et Ruptures de stock
+- Validation automatique des colonnes requises
+- Stockage sécurisé des données en session
+
+### 2. **Dashboard Global (Workshop #2)**
+- **KPI Clés** :
+  - Chiffre d'affaires total
+  - Nombre d'unités vendues
+  - Nombre de commandes
+  - Nombre de SKUs uniques
+- **Analyse Temporelle** :
+  - Visualisation des ventes par semaine ou par mois
+  - Graphique interactif des tendances
+
+### 3. **Classement des Articles**
+- Top N des articles par chiffre d'affaires (configurable de 5 à 50)
+- Détails complets : Référence, Catégorie, Marque, Fournisseur
+- Mise en évidence de l'article n°1 avec ses caractéristiques
+
+### 4. **Prévisions par SKU (Workshop #4)**
+- Sélection intuitive de SKU avec informations détaillées
+- Configuration de l'horizon de prévision (1 à 12 semaines)
+- Visualisation claire avec distinction historique/prévision
+- Algorithme de prévision basé sur moyenne mobile
+
+## 🛠️ Installation et Configuration
+
+### Prérequis
+- Python 3.8>=
+- pip
+
+### Étapes d'installation
+
+1. **Cloner le dépôt**
+   ```bash
+   git clone https://github.com/votre-username/supply-chain-dashboard.git
+   cd supply-chain-dashboard
+
+###  Structure du Projet
+supply_chain/
+└── workshop/
+├── src/
+│ ├── app.py
+│ ├── data_loader.py
+│ ├── analysis_service.py
+│ └── forecast_service.py
+├── files/
+│ ├── Catalog.tsv
+│ ├── SKU.tsv
+│ ├── Orders.tsv
+│ └── StockOuts.tsv
+├── README.md
+└── requirements.txt
+
+### Lancement de l'application
+# Depuis le dossier workshop/ avec le chemin complet
+streamlit run src/app.py
