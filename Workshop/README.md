@@ -43,35 +43,38 @@ Ce projet a pour objectif de créer un dashboard interactif permettant d'analyse
 - Visualisation claire avec distinction historique/prévision
 - Algorithme de prévision basé sur moyenne mobile
 
-## 🛠️ Installation et Configuration
+## Installation et Configuration
 
 ### Prérequis
-- Python 3.8>=
+- Python >=3.8
 - pip
 
-### Étapes d'installation
+## Étapes d'installation
 
 1. **Cloner le dépôt**
    ```bash
-   git clone https://github.com/votre-username/supply-chain-dashboard.git
-   cd supply-chain-dashboard
+   git clone https://github.com/YoussefSah05/supply-chain-project.git
+   cd supply-chain-project
 
 ###  Structure du Projet
-supply_chain/
-└── workshop/
-├── src/
-│ ├── app.py
-│ ├── data_loader.py
-│ ├── analysis_service.py
-│ └── forecast_service.py
-├── files/
-│ ├── Catalog.tsv
-│ ├── SKU.tsv
-│ ├── Orders.tsv
-│ └── StockOuts.tsv
-├── README.md
-└── requirements.txt
+  '''
+  supply-chain-project/
+  └── workshop/
+  ├── src/
+  │ ├── app.py
+  │ ├── data_loader.py
+  │ ├── analysis_service.py
+  │ └── forecast_service.py
+  ├── files/
+  │ ├── Catalog.tsv
+  │ ├── SKU.tsv
+  │ ├── Orders.tsv
+  │ └── StockOuts.tsv
+  ├── README.md
+  └── requirements.txt
 
-### Lancement de l'application
-# Depuis le dossier workshop/ avec le chemin complet
-streamlit run src/app.py
+## Lancement de l'application
+
+### Depuis le dossier src/ avec le chemin complet
+  '''
+  streamlit run app.py
