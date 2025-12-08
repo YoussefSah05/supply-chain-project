@@ -57,7 +57,7 @@ Ce projet a pour objectif de créer un dashboard interactif permettant d'analyse
    cd supply-chain-project
 
 ###  Structure du Projet
-  '''
+  '''bash
   supply-chain-project/
   └── workshop/
   ├── src/
@@ -76,5 +76,5 @@ Ce projet a pour objectif de créer un dashboard interactif permettant d'analyse
 ## Lancement de l'application
 
 ### Depuis le dossier src/ avec le chemin complet
-  '''
+  '''bash
   streamlit run app.py
