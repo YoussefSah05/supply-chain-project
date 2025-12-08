@@ -75,7 +75,7 @@ elif page =="Dashboard":
         # Selecteur de fréquence
         st.header("Ventes Globales dans le temps")
         freq_map = {"Semaine": "W", "Mois": "M"}
-        choix_freq = st.selectbox("Agréger par:", freq_map.keys())
+        choix_freq = st.selectbox("Agrégées par:", freq_map.keys())
         freq_code = freq_map[choix_freq]      
 
         # Time Series
