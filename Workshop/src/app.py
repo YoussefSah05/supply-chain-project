@@ -5,7 +5,7 @@ import altair as alt
 from data_loader import load_all_data
 from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
 from forecast_service import get_sku_forecast
-
+from forecast_service import probabilistic_forecast
 st.set_page_config(layout = "wide")
 st.sidebar.title("Navigation")
 
@@ -113,32 +113,55 @@ elif page == "Prévisions SKU":
     else:
         data = st.session_state["data"]
 
-        # 1. & 2. Liste des SKUs pour le selectbox
-        # (Bonus : on peut joindre avec SKU pour avoir plus d'infos)
-        sku_details = data.sku[["SKU", "Brand", "Loc"]].copy()
-        sku_details["display"] = (
-            sku_details["SKU"] + " | " + 
-            sku_details["Brand"] + " | " + 
-            sku_details["Loc"]
-        )
-        sku_list = sku_details["display"].unique()
+        # Configuration de la prévision
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            # Liste des SKUs
+            sku_details = data.sku[["SKU", "Brand", "Loc"]].copy()
+            sku_details["display"] = (
+                sku_details["SKU"] + " | " + 
+                sku_details["Brand"] + " | " + 
+                sku_details["Loc"]
+            )
+            sku_list = sku_details["display"].unique()
+            selected_display = st.selectbox("Choisir un SKU à analyser :", sku_list)
 
-        selected_display = st.selectbox("Choisir un SKU à analyser :", sku_list)
+        with col2:
+            horizon = st.number_input(
+                "Horizon de prévision (en semaines) :", 
+                min_value=1, max_value=12, value=4
+            )
 
-        horizon = st.number_input("Horizon de prévision (en semaines) :", 
-                                  min_value=1, max_value=12, value=4)
+        # Options de visualisation
+        st.subheader("Options de visualisation")
+        col3, col4, col5 = st.columns(3)
+        
+        with col3:
+            show_samples = st.checkbox("Afficher le nuage de probabilités", value=True)
+            n_samples_display = st.slider("Nombre de trajectoires", 10, 100, 50)
+        
+        with col4:
+            show_intervals = st.checkbox("Afficher les intervalles de confiance", value=True)
+        
+        with col5:
+            use_seasonal = st.checkbox("Utiliser la saisonnalité", value=True)
 
         if selected_display:
-            # Retrouver le Sku
+            # Retrouver le SKU
             selected_sku = sku_details[
                 sku_details["display"] == selected_display
             ]["SKU"].values[0]
 
             try:
-                forecast_df = get_sku_forecast(
+                # Génération du forecast probabiliste
+                forecast_df = probabilistic_forecast(
                     data, 
                     sku=selected_sku, 
-                    horizon=horizon
+                    horizon=horizon,
+                    freq="W",
+                    n_samples=1000,
+                    use_seasonal=use_seasonal
                 )
 
                 if forecast_df.empty or forecast_df[forecast_df['kind']=='historical'].empty:
@@ -146,16 +169,138 @@ elif page == "Prévisions SKU":
                 else:
                     st.subheader(f"Historique et Prévision pour {selected_sku}")
 
-                    chart = alt.Chart(forecast_df).mark_line(point=True).encode(
-                        x=alt.X('period', title='Période'),
-                        y=alt.Y('total_units', title='Unités Vendues'),
-                        color=alt.Color('kind', title='Type', 
-                                        scale={"domain": ["historical", "forecast"],
-                                               "range": ["blue", "red"]}),
-                        tooltip=['period', 'total_units', 'kind']
+                    # Séparation historique / forecast
+                    hist_df = forecast_df[forecast_df['kind'] == 'historical'].copy()
+                    pred_df = forecast_df[forecast_df['kind'] == 'forecast'].copy()
+
+                    # === CRÉATION DU GRAPHIQUE AVEC ALTAIR ===
+                    
+                    # 1. Ligne historique (noir)
+                    hist_chart = alt.Chart(hist_df).mark_line(
+                        point=True, 
+                        color='black',
+                        strokeWidth=2
+                    ).encode(
+                        x=alt.X('period:T', title='Période'),
+                        y=alt.Y('mean:Q', title='Unités Vendues', scale=alt.Scale(domain=[0, hist_df['mean'].max() * 1.3])),
+                        tooltip=[
+                            alt.Tooltip('period:T', title='Date', format='%Y-%m-%d'),
+                            alt.Tooltip('mean:Q', title='Unités', format='.1f')
+                        ]
+                    )
+
+                    # 2. Ligne de prévision moyenne (rouge)
+                    pred_mean_chart = alt.Chart(pred_df).mark_line(
+                        strokeDash=[5, 5],
+                        color='red',
+                        strokeWidth=2
+                    ).encode(
+                        x='period:T',
+                        y='mean:Q',
+                        tooltip=[
+                            alt.Tooltip('period:T', title='Date', format='%Y-%m-%d'),
+                            alt.Tooltip('mean:Q', title='Prévision moyenne', format='.1f')
+                        ]
+                    )
+
+                    layers = [hist_chart, pred_mean_chart]
+
+                    # 3. Intervalles de confiance (zones colorées)
+                    if show_intervals and not pred_df.empty:
+                        # Intervalle 80% (p10-p90)
+                        interval_80 = alt.Chart(pred_df).mark_area(
+                            opacity=0.2,
+                            color='blue'
+                        ).encode(
+                            x='period:T',
+                            y='p10:Q',
+                            y2='p90:Q',
+                            tooltip=[
+                                alt.Tooltip('period:T', title='Date', format='%Y-%m-%d'),
+                                alt.Tooltip('p10:Q', title='P10', format='.1f'),
+                                alt.Tooltip('p90:Q', title='P90', format='.1f')
+                            ]
+                        )
+                        
+                        # Intervalle 50% (p25-p75)
+                        interval_50 = alt.Chart(pred_df).mark_area(
+                            opacity=0.3,
+                            color='blue'
+                        ).encode(
+                            x='period:T',
+                            y='p25:Q',
+                            y2='p75:Q',
+                            tooltip=[
+                                alt.Tooltip('period:T', title='Date', format='%Y-%m-%d'),
+                                alt.Tooltip('p25:Q', title='P25', format='.1f'),
+                                alt.Tooltip('p75:Q', title='P75', format='.1f')
+                            ]
+                        )
+                        
+                        layers = [interval_80, interval_50] + layers
+
+                    # 4. Nuage de probabilités (échantillons Monte Carlo)
+                    if show_samples and not pred_df.empty:
+                        sample_cols = [col for col in pred_df.columns if col.startswith("sample_")]
+                        
+                        # Préparer les données pour les échantillons
+                        sample_data = []
+                        for col in sample_cols[:n_samples_display]:
+                            for idx, row in pred_df.iterrows():
+                                sample_data.append({
+                                    'period': row['period'],
+                                    'value': row[col],
+                                    'sample_id': col
+                                })
+                        
+                        if sample_data:
+                            samples_df = pd.DataFrame(sample_data)
+                            
+                            samples_chart = alt.Chart(samples_df).mark_line(
+                                opacity=0.05,
+                                color='steelblue',
+                                strokeWidth=1
+                            ).encode(
+                                x='period:T',
+                                y='value:Q',
+                                detail='sample_id:N'
+                            )
+                            
+                            layers.insert(0, samples_chart)
+
+                    # Assemblage final
+                    final_chart = alt.layer(*layers).properties(
+                        width=800,
+                        height=400,
+                        title=f"Prévision probabiliste pour {selected_sku}"
                     ).interactive()
 
-                    st.altair_chart(chart, use_container_width=True)
+                    st.altair_chart(final_chart, use_container_width=True)
+
+                    # === STATISTIQUES RÉSUMÉES ===
+                    st.subheader("Résumé des prévisions")
+                    
+                    if not pred_df.empty:
+                        stats_cols = st.columns(5)
+                        with stats_cols[0]:
+                            st.metric("Moyenne prévue", f"{pred_df['mean'].mean():.1f}")
+                        with stats_cols[1]:
+                            st.metric("P10 (pessimiste)", f"{pred_df['p10'].mean():.1f}")
+                        with stats_cols[2]:
+                            st.metric("P50 (médiane)", f"{pred_df['p50'].mean():.1f}")
+                        with stats_cols[3]:
+                            st.metric("P90 (optimiste)", f"{pred_df['p90'].mean():.1f}")
+                        with stats_cols[4]:
+                            st.metric("Écart-type moyen", f"{(pred_df['p75'] - pred_df['p25']).mean() / 1.35:.1f}")
+
+                        # Table détaillée
+                        with st.expander("📊 Voir les prévisions détaillées"):
+                            display_df = pred_df[['period', 'mean', 'p10', 'p25', 'p50', 'p75', 'p90']].copy()
+                            display_df['period'] = display_df['period'].dt.strftime('%Y-%m-%d')
+                            display_df.columns = ['Date', 'Moyenne', 'P10', 'P25', 'Médiane', 'P75', 'P90']
+                            st.dataframe(display_df, use_container_width=True)
 
             except Exception as e:
                 st.error(f"Une erreur est survenue lors de la prévision : {e}")
+                import traceback
+                st.code(traceback.format_exc())
