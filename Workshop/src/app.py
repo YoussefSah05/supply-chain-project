@@ -1,15 +1,20 @@
 import streamlit as st
 import pandas as pd
 import altair as alt
+import pydeck as pdk
+import numpy as np
 #Phase 1
 from data_loader import load_all_data
 from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
 from forecast_service import get_sku_forecast
 from forecast_service import probabilistic_forecast
+from location_helper import *
+
+
 st.set_page_config(layout = "wide")
 st.sidebar.title("Navigation")
 
-pages = ["Import des données", "Dashboard", "Top Items", "Prévisions SKU"]
+pages = ["Import des données", "Dashboard", "Top Items", "Prévisions SKU", "Carte des Flux"]
 
 page = st.sidebar.radio("Aller à la page :", pages)
 
@@ -294,7 +299,7 @@ elif page == "Prévisions SKU":
                             st.metric("Écart-type moyen", f"{(pred_df['p75'] - pred_df['p25']).mean() / 1.35:.1f}")
 
                         # Table détaillée
-                        with st.expander("📊 Voir les prévisions détaillées"):
+                        with st.expander("Voir les prévisions détaillées"):
                             display_df = pred_df[['period', 'mean', 'p10', 'p25', 'p50', 'p75', 'p90']].copy()
                             display_df['period'] = display_df['period'].dt.strftime('%Y-%m-%d')
                             display_df.columns = ['Date', 'Moyenne', 'P10', 'P25', 'Médiane', 'P75', 'P90']
@@ -304,3 +309,178 @@ elif page == "Prévisions SKU":
                 st.error(f"Une erreur est survenue lors de la prévision : {e}")
                 import traceback
                 st.code(traceback.format_exc())
+
+# Page: Carte des Flux  - coordonées hors-ligne
+elif page == "Carte des Flux":
+    st.title("Flux des Produits entre Fournisseurs et Magasins")
+
+    data = st.session_state["data"]
+    if data is None:
+        st.warning("Chargez d'abord les données.")
+        st.stop()
+
+    orders = data.orders.copy()
+    catalog = data.catalog.copy()
+    sku = data.sku.copy()
+
+    # 1) Period filter:
+    orders["date"] = pd.to_datetime(orders["date"], errors="coerce")
+    orders = orders.dropna(subset=["date"])
+
+    min_d, max_d = orders["date"].min(), orders["date"].max()
+    c1, c2 = st.columns(2)
+    with c1:
+        start = st.date_input("Start", value=min_d.date())
+    with c2:
+        end = st.date_input("End", value=max_d.date())
+
+    start = pd.Timestamp(start)
+    end = pd.Timestamp(end) + pd.Timedelta(days=1) - pd.Timedelta(seconds=1)
+
+    orders_p = orders[(orders["date"] >= start) & (orders["date"] <= end)].copy()
+    if orders_p.empty:
+        st.warning("Aucune commande sur cette période.")
+        st.stop()
+
+    # 2) Offline coordinates
+    locations = load_locations()
+    shops_map = locations.get("shops", {})
+    suppliers_map = locations.get("suppliers", {})
+
+    # 3) Stock aggregation
+    for col in ["StockOnHand", "StockOnOrder"]:
+        sku[col] = pd.to_numeric(sku[col], errors="coerce").fillna(0)
+
+    shop_stock = (
+        sku.groupby("Loc", as_index=False)["StockOnHand"].sum()
+        .rename(columns={"StockOnHand": "ShopStock"})
+    )
+
+    supplier_stock = (
+        sku.groupby("Supplier", as_index=False)["StockOnOrder"].sum()
+        .rename(columns={"StockOnOrder": "SupplierStock"})
+    )
+
+    # Build node tables with lat/lon
+    shop_nodes = shop_stock.copy()
+    shop_nodes["lat"] = shop_nodes["Loc"].map(lambda x: shops_map.get(x, {}).get("lat"))
+    shop_nodes["lon"] = shop_nodes["Loc"].map(lambda x: shops_map.get(x, {}).get("lon"))
+    shop_nodes = shop_nodes.dropna(subset=["lat", "lon"])
+    shop_nodes["height"] = shop_nodes["ShopStock"].apply(scale_height_m)
+
+    supplier_nodes = supplier_stock.copy()
+    supplier_nodes["lat"] = supplier_nodes["Supplier"].map(lambda x: suppliers_map.get(x, {}).get("lat"))
+    supplier_nodes["lon"] = supplier_nodes["Supplier"].map(lambda x: suppliers_map.get(x, {}).get("lon"))
+    supplier_nodes = supplier_nodes.dropna(subset=["lat", "lon"])
+    supplier_nodes["height"] = supplier_nodes["SupplierStock"].apply(scale_height_m)
+
+    # -------------------------
+    # 4) Flow aggregation Supplier -> Loc
+    # -------------------------
+    for col in ["DeliveryQty", "LokadNetAmount"]:
+        orders_p[col] = pd.to_numeric(orders_p[col], errors="coerce").fillna(0)
+
+    flows = (
+        orders_p
+        .merge(catalog[["Ref", "Supplier"]], on="Ref", how="left")
+        .dropna(subset=["Supplier", "Loc"])
+        .groupby(["Supplier", "Loc"], as_index=False)
+        .agg(
+            DeliveryQty=("DeliveryQty", "sum"),
+            Revenue=("LokadNetAmount", "sum"),
+            Lines=("OrderId", "count"),
+        )
+    )
+    flows["arc_width"] = np.log1p(flows["DeliveryQty"])
+    flows["arc_width"] = flows["arc_width"].clip(lower=1, upper=8)
+
+    # Text labels
+    flows["qty_label"] = flows["DeliveryQty"].round(0).astype(int).astype(str)
+
+    # Attach coords to flows
+    flows["src_lat"] = flows["Supplier"].map(lambda x: suppliers_map.get(x, {}).get("lat"))
+    flows["src_lon"] = flows["Supplier"].map(lambda x: suppliers_map.get(x, {}).get("lon"))
+    flows["dst_lat"] = flows["Loc"].map(lambda x: shops_map.get(x, {}).get("lat"))
+    flows["dst_lon"] = flows["Loc"].map(lambda x: shops_map.get(x, {}).get("lon"))
+    flows = flows.dropna(subset=["src_lat", "src_lon", "dst_lat", "dst_lon"])
+
+    # Midpoints for TextLayer labels
+    flows["mid_lat"] = (flows["src_lat"] + flows["dst_lat"]) / 2.0
+    flows["mid_lon"] = (flows["src_lon"] + flows["dst_lon"]) / 2.0
+
+    # Optional: keep only top N lanes for readability
+    top_n = st.slider("Max lanes shown", 10, 300, 80, step=10)
+    flows = flows.sort_values("DeliveryQty", ascending=False).head(top_n)
+
+    # 5) Layers
+    arc_layer = pdk.Layer(
+        "ArcLayer",
+        data=flows,
+        get_source_position=["src_lon", "src_lat"],
+        get_target_position=["dst_lon", "dst_lat"],
+        get_width="arc_width", 
+        pickable=True,
+        auto_highlight=True,
+        get_source_color=[255, 165, 0, 170],
+        get_target_color=[30, 144, 255, 170],
+    )
+
+    text_layer = pdk.Layer(
+        "TextLayer",
+        data=flows,
+        get_position=["mid_lon", "mid_lat"],
+        get_text="qty_label", 
+        get_size=12,
+        size_units="pixels",
+        billboard=True,
+    )
+    shops_layer = pdk.Layer(
+        "ColumnLayer",
+        data=shop_nodes,
+        get_position=["lon", "lat"],
+        get_elevation="height",
+        elevation_scale=1,
+        radius=40000,
+        pickable=True,
+        auto_highlight=True,
+        get_fill_color=[30, 144, 255, 180],
+    )
+
+    suppliers_layer = pdk.Layer(
+        "ColumnLayer",
+        data=supplier_nodes,
+        get_position=["lon", "lat"],
+        get_elevation="height",
+        elevation_scale=1,
+        radius=45000,
+        pickable=True,
+        auto_highlight=True,
+        get_fill_color=[255, 165, 0, 180],
+    )
+    # 6) View + tooltip + render
+    view_state = pdk.ViewState(latitude=30, longitude=10, zoom=0.7, pitch=55, bearing=0, min_zoom=0)
+
+    tooltip = {
+        "html": """
+        <b>Supplier:</b> {Supplier} <br/>
+        <b>Shop:</b> {Loc} <br/>
+        <b>DeliveryQty:</b> {DeliveryQty} <br/>
+        <b>Revenue:</b> {Revenue} <br/>
+        <b>Lines:</b> {Lines}
+        """
+    }
+
+    deck = pdk.Deck(
+        layers=[arc_layer, text_layer, shops_layer, suppliers_layer],
+        initial_view_state=view_state,
+        views=[pdk.View(type="_GlobeView", controller=True)],
+        tooltip=tooltip,
+        map_style=None,
+    )
+
+    st.pydeck_chart(deck, use_container_width=True, height=800)
+
+    with st.expander("Debug tables"):
+        st.dataframe(flows.head(30), use_container_width=True)
+        st.dataframe(shop_nodes.head(20), use_container_width=True)
+        st.dataframe(supplier_nodes.head(20), use_container_width=True)
