@@ -1,62 +1,137 @@
 import streamlit as st
+import os
 import pandas as pd
 import altair as alt
 import pydeck as pdk
 import numpy as np
 #Phase 1
-from data_loader import load_all_data
+from data_loader import *
 from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
 from forecast_service import get_sku_forecast
 from forecast_service import probabilistic_forecast
 from location_helper import *
 
+# added functions 
+def load_css():
+    base_dir = os.path.dirname(os.path.dirname(__file__))  # project root
+    path = os.path.join(base_dir, "web", "style.css")
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+
+def init_data_state():
+    if "base_data" not in st.session_state:
+        st.session_state["base_data"] = load_embedded_data()
+
+    if "data_overrides" not in st.session_state:
+        st.session_state["data_overrides"] = None  # None = use embedded
+
+    if "data" not in st.session_state:
+        st.session_state["data"] = st.session_state["base_data"]
+
+def refresh_active_data():
+    if st.session_state["data_overrides"] is None:
+        st.session_state["data"] = st.session_state["base_data"]
+    else:
+        st.session_state["data"] = bundle_from_frames(st.session_state["data_overrides"])
+
+init_data_state()
+refresh_active_data()
+
+def parse_upload(file) -> pd.DataFrame:
+    if file.name.lower().endswith(".tsv"):
+        return pd.read_csv(file, sep="\t")
+    return pd.read_csv(file)
+
+def ensure_overrides_exist():
+    if st.session_state["data_overrides"] is None:
+        base = st.session_state["base_data"]
+        st.session_state["data_overrides"] = {
+            "Orders": base.orders.copy(),
+            "SKU": base.sku.copy(),
+            "Catalog": base.catalog.copy(),
+            "StockOuts": base.stockouts.copy(),
+        }
 
 st.set_page_config(layout = "wide")
+load_css() # added line to load custom CSS
 st.sidebar.title("Navigation")
 
-pages = ["Import des données", "Dashboard", "Top Items", "Prévisions SKU", "Carte des Flux"]
+pages = ["Import des données", "Data", "Dashboard", "Top Items", "Prévisions SKU", "Carte des Flux"]
 
 page = st.sidebar.radio("Aller à la page :", pages)
 
-if "data" not in st.session_state:
-    st.session_state["data"] = None 
-#Phase 3
-# navigation = st.sidebar.selectbox("Navigation", ["Import des données", "Autre page"])
-
+# Page: Data Import and Management
 if page == "Import des données":
     st.title("Import des données")
-    
-    # Les 4 file uploaders
-    catalog_file = st.file_uploader("Catalog.tsv", type=['tsv'])
-    sku_file = st.file_uploader("SKU.tsv", type=['tsv'])
-    orders_file = st.file_uploader("Orders.tsv", type=['tsv'])
-    stockouts_file = st.file_uploader("StockOuts.tsv", type=['tsv'])
-    
-    # Bouton pour charger les données
-    if st.button("Charger les données"):
-        # Vérifier que tous les fichiers sont uploadés
-        if all([catalog_file is not None, sku_file is not None, 
-                orders_file is not None, stockouts_file is not None]):
-        
+
+    if st.session_state.get("data_overrides") is not None:
+        st.success("🟡 Overrides actifs : l'app utilise des données uploadées / éditées.")
+    else:
+        st.info("🔵 Données internes actives : l'app utilise les TSV du dossier 'files/'.")
+
+    if st.button("🔎 Inspecter les données internes (TSV intégrés)"):
+        base = st.session_state["base_data"]
+
+        def _summary(df: pd.DataFrame) -> str:
+            missing = int(df.isna().sum().sum())
+            return f"{len(df)} lignes • {df.shape[1]} colonnes • {missing} cellules vides"
+
+        tabs = st.tabs(["Orders", "SKU", "Catalog", "StockOuts"])
+        with tabs[0]:
+            st.caption(_summary(base.orders))
+            st.dataframe(base.orders.head(50), use_container_width=True)
+        with tabs[1]:
+            st.caption(_summary(base.sku))
+            st.dataframe(base.sku.head(50), use_container_width=True)
+        with tabs[2]:
+            st.caption(_summary(base.catalog))
+            st.dataframe(base.catalog.head(50), use_container_width=True)
+        with tabs[3]:
+            st.caption(_summary(base.stockouts))
+            st.dataframe(base.stockouts.head(50), use_container_width=True)
+
+    st.divider()
+
+    st.subheader("Charger un jeu de données complet (override)")
+
+    # Les 4 file uploaders (bulk import)
+    catalog_file = st.file_uploader("Catalog.tsv", type=["tsv", "csv"], key="bulk_catalog")
+    sku_file = st.file_uploader("SKU.tsv", type=["tsv", "csv"], key="bulk_sku")
+    orders_file = st.file_uploader("Orders.tsv", type=["tsv", "csv"], key="bulk_orders")
+    stockouts_file = st.file_uploader("StockOuts.tsv", type=["tsv", "csv"], key="bulk_stockouts")
+
+    if st.button("Activer ces fichiers (override)", key="bulk_activate"):
+        if all([catalog_file, sku_file, orders_file, stockouts_file]):
             try:
-                # Appeler la fonction load_all_data
-                data = load_all_data(catalog_file, sku_file, orders_file, stockouts_file)
-                
-                # Stocker le DataBundle dans session_state
-                st.session_state["data"] = data
-                
-                # Afficher le message de succès
-                st.success("Données chargées avec succès !")
-                
-                # Afficher le résumé
-                st.write(data.summary())
-                
-            except ValueError as e:
-                # Afficher l'erreur en cas de ValueError
-                st.error(str(e))
-    
+                # Parse files into dataframes
+                catalog_df = parse_upload(catalog_file)
+                sku_df = parse_upload(sku_file)
+                orders_df = parse_upload(orders_file)
+                stockouts_df = parse_upload(stockouts_file)
+
+                st.session_state["data_overrides"] = {
+                    "Orders": orders_df,
+                    "SKU": sku_df,
+                    "Catalog": catalog_df,
+                    "StockOuts": stockouts_df,
+                }
+                refresh_active_data()
+                st.success("Override activé : toutes les pages utilisent maintenant ces données.")
+            except Exception as e:
+                st.error(f"Erreur pendant le chargement : {e}")
         else:
-            st.error("Veuillez uploader tous les fichiers avant de charger.")
+            st.error("Veuillez uploader les 4 fichiers avant d'activer l'override.")
+
+    cols = st.columns(2)
+    with cols[0]:
+        if st.button("🧹 Revenir aux données internes (reset override)", key="reset_override_import"):
+            st.session_state["data_overrides"] = None
+            refresh_active_data()
+            st.warning("Override désactivé : retour aux TSV internes.")
+
+    with cols[1]:
+        st.caption("Astuce : pour ajouter/modifier des lignes manuellement, utilisez la page **Data**.")
 
 elif page =="Dashboard":
     st.title("2. Dashboard Global")
@@ -374,9 +449,7 @@ elif page == "Carte des Flux":
     supplier_nodes = supplier_nodes.dropna(subset=["lat", "lon"])
     supplier_nodes["height"] = supplier_nodes["SupplierStock"].apply(scale_height_m)
 
-    # -------------------------
     # 4) Flow aggregation Supplier -> Loc
-    # -------------------------
     for col in ["DeliveryQty", "LokadNetAmount"]:
         orders_p[col] = pd.to_numeric(orders_p[col], errors="coerce").fillna(0)
 
@@ -484,3 +557,42 @@ elif page == "Carte des Flux":
         st.dataframe(flows.head(30), use_container_width=True)
         st.dataframe(shop_nodes.head(20), use_container_width=True)
         st.dataframe(supplier_nodes.head(20), use_container_width=True)
+
+elif page == "Data":
+    st.title("Data Management")
+
+    st.info("Default = embedded TSVs. Upload/edit here to override data used by all pages.")
+
+    dataset = st.selectbox("Dataset", ["Orders", "SKU", "Catalog", "StockOuts"])
+
+    st.subheader("1) Upload TSV/CSV to replace this dataset")
+    uploaded = st.file_uploader("Upload file", type=["tsv", "csv"], key=f"upload_{dataset}")
+    if uploaded is not None:
+        ensure_overrides_exist()
+        st.session_state["data_overrides"][dataset] = parse_upload(uploaded)
+        refresh_active_data()
+        st.success(f"{dataset} replaced from upload")
+
+    st.subheader("2) Edit / add rows manually")
+    ensure_overrides_exist()
+    df = st.session_state["data_overrides"][dataset]
+
+    edited = st.data_editor(
+        df,
+        num_rows="dynamic",
+        use_container_width=True,
+        key=f"edit_{dataset}",
+    )
+
+    c1, c2 = st.columns(2)
+    with c1:
+        if st.button("Save edits", key=f"save_{dataset}"):
+            st.session_state["data_overrides"][dataset] = edited
+            refresh_active_data()
+            st.success("Saved. Overrides are now active.")
+
+    with c2:
+        if st.button("Reset to embedded TSVs", key="reset_embedded"):
+            st.session_state["data_overrides"] = None
+            refresh_active_data()
+            st.warning("Back to embedded TSVs.")

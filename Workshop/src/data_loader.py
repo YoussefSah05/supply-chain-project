@@ -1,11 +1,17 @@
+from dataclasses import dataclass   
 import pandas as pd
+import os
 
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))  # project root
+DATA_DIR = os.path.join(BASE_DIR, "files")
+
+@dataclass
 class DataBundle:
-    def __init__(self, catalog: pd.DataFrame, sku: pd.DataFrame, orders: pd.DataFrame, stockouts: pd.DataFrame) -> None:
-        self.catalog = catalog
-        self.sku = sku
-        self.orders = orders
-        self.stockouts = stockouts
+    orders: pd.DataFrame
+    sku: pd.DataFrame
+    catalog: pd.DataFrame
+    stockouts: pd.DataFrame
+
     def summary(self) -> dict:
         nb_items = self.catalog['Ref'].nunique()
         nb_skus = self.sku['SKU'].nunique()
@@ -50,4 +56,31 @@ def load_all_data(catalog_file: str, sku_file: str, orders_file: str, stockouts_
     sku = load_sku_tsv(sku_file)
     orders = load_orders_tsv_(orders_file)
     stockouts = load_stockouts_tsv_(stockouts_file)
-    return DataBundle(catalog, sku, orders, stockouts)
+    return DataBundle(catalog=catalog, sku=sku, orders=orders, stockouts=stockouts)
+
+# -------- Embedded/Internal TSVs (from files/) --------
+def _read_tsv(filename: str) -> pd.DataFrame:
+    path = os.path.join(DATA_DIR, filename)
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"Missing data file: {path}")
+    return pd.read_csv(path, sep="\t")
+
+
+def load_embedded_data() -> DataBundle:
+    """Loads TSVs shipped with the app (default data source)."""
+    return DataBundle(
+        orders=_read_tsv("Orders.tsv"),
+        sku=_read_tsv("SKU.tsv"),
+        catalog=_read_tsv("Catalog.tsv"),
+        stockouts=_read_tsv("StockOuts.tsv"),
+    )
+
+
+def bundle_from_frames(frames: dict) -> DataBundle:
+    """Build a DataBundle from overridden dataframes."""
+    return DataBundle(
+        orders=frames["Orders"],
+        sku=frames["SKU"],
+        catalog=frames["Catalog"],
+        stockouts=frames["StockOuts"],
+    )
