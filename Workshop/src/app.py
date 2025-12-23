@@ -1,17 +1,19 @@
+# Imports :
+
 import streamlit as st
 import os
 import pandas as pd
 import altair as alt
 import pydeck as pdk
 import numpy as np
-#Phase 1
 from data_loader import *
 from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
 from forecast_service import get_sku_forecast
 from forecast_service import probabilistic_forecast
 from location_helper import *
+from layout import *
 
-# added functions 
+# Functions 
 def load_css():
     base_dir = os.path.dirname(os.path.dirname(__file__))  # project root
     path = os.path.join(base_dir, "web", "style.css")
@@ -24,7 +26,7 @@ def init_data_state():
         st.session_state["base_data"] = load_embedded_data()
 
     if "data_overrides" not in st.session_state:
-        st.session_state["data_overrides"] = None  # None = use embedded
+        st.session_state["data_overrides"] = None  
 
     if "data" not in st.session_state:
         st.session_state["data"] = st.session_state["base_data"]
@@ -54,12 +56,19 @@ def ensure_overrides_exist():
         }
 
 st.set_page_config(layout = "wide")
-load_css() # added line to load custom CSS
+load_css() # added this line to load a custom CSS
 st.sidebar.title("Navigation")
+st.
 
 pages = ["Import des données", "Data", "Dashboard", "Top Items", "Prévisions SKU", "Carte des Flux"]
 
 page = st.sidebar.radio("Aller à la page :", pages)
+# --- Show which data source is active ---
+if st.session_state.get("data_overrides") is not None:
+    st.sidebar.success("🟡 Overrides actifs (Data/Uploads)")
+else:
+    st.sidebar.info("🔵 Données internes")
+
 
 # Page: Data Import and Management
 if page == "Import des données":
@@ -68,9 +77,9 @@ if page == "Import des données":
     if st.session_state.get("data_overrides") is not None:
         st.success("🟡 Overrides actifs : l'app utilise des données uploadées / éditées.")
     else:
-        st.info("🔵 Données internes actives : l'app utilise les TSV du dossier 'files/'.")
+        st.info("🔵 Données internes actives : l'app utilise les TSV internes")
 
-    if st.button("🔎 Inspecter les données internes (TSV intégrés)"):
+    if st.button("Inspecter les données internes"):
         base = st.session_state["base_data"]
 
         def _summary(df: pd.DataFrame) -> str:
@@ -93,7 +102,7 @@ if page == "Import des données":
 
     st.divider()
 
-    st.subheader("Charger un jeu de données complet (override)")
+    st.subheader("Charger un nouveau jeu de données complet")
 
     # Les 4 file uploaders (bulk import)
     catalog_file = st.file_uploader("Catalog.tsv", type=["tsv", "csv"], key="bulk_catalog")
@@ -101,7 +110,7 @@ if page == "Import des données":
     orders_file = st.file_uploader("Orders.tsv", type=["tsv", "csv"], key="bulk_orders")
     stockouts_file = st.file_uploader("StockOuts.tsv", type=["tsv", "csv"], key="bulk_stockouts")
 
-    if st.button("Activer ces fichiers (override)", key="bulk_activate"):
+    if st.button("Activer ces fichiers - override", key="bulk_activate"):
         if all([catalog_file, sku_file, orders_file, stockouts_file]):
             try:
                 # Parse files into dataframes
@@ -118,6 +127,7 @@ if page == "Import des données":
                 }
                 refresh_active_data()
                 st.success("Override activé : toutes les pages utilisent maintenant ces données.")
+                st.rerun()
             except Exception as e:
                 st.error(f"Erreur pendant le chargement : {e}")
         else:
@@ -125,15 +135,17 @@ if page == "Import des données":
 
     cols = st.columns(2)
     with cols[0]:
-        if st.button("🧹 Revenir aux données internes (reset override)", key="reset_override_import"):
+        if st.button("Revenir aux données internes", key="reset_override_import"):
             st.session_state["data_overrides"] = None
             refresh_active_data()
             st.warning("Override désactivé : retour aux TSV internes.")
+            st.rerun()
 
     with cols[1]:
         st.caption("Astuce : pour ajouter/modifier des lignes manuellement, utilisez la page **Data**.")
 
-elif page =="Dashboard":
+elif page == "Dashboard":
+    render_shell("Dashboard", "Global KPIs & overview")
     st.title("2. Dashboard Global")
     
     if st.session_state["data"] is None:
@@ -387,6 +399,7 @@ elif page == "Prévisions SKU":
 
 # Page: Carte des Flux  - coordonées hors-ligne
 elif page == "Carte des Flux":
+    render_shell("Carte des Flux", "Stocks & arcs on Globe")
     st.title("Flux des Produits entre Fournisseurs et Magasins")
 
     data = st.session_state["data"]
@@ -558,41 +571,76 @@ elif page == "Carte des Flux":
         st.dataframe(shop_nodes.head(20), width="stretch")
         st.dataframe(supplier_nodes.head(20), width="stretch")
 
+
 elif page == "Data":
     st.title("Data Management")
 
-    st.info("Default = embedded TSVs. Upload/edit here to override data used by all pages.")
+    base = st.session_state["base_data"]
+    overrides = st.session_state.get("data_overrides")  # None means internal mode
 
     dataset = st.selectbox("Dataset", ["Orders", "SKU", "Catalog", "StockOuts"])
 
-    st.subheader("1) Upload TSV/CSV to replace this dataset")
+    # ---- choose what to display WITHOUT creating overrides ----
+    display_frames = {
+        "Orders": base.orders,
+        "SKU": base.sku,
+        "Catalog": base.catalog,
+        "StockOuts": base.stockouts,
+    }
+    if overrides is not None:
+        display_frames = overrides
+
+    st.subheader("1) Upload TSV/CSV")
     uploaded = st.file_uploader("Upload file", type=["tsv", "csv"], key=f"upload_{dataset}")
+
     if uploaded is not None:
-        ensure_overrides_exist()
+        # Create overrides only when user uploads
+        if st.session_state["data_overrides"] is None:
+            st.session_state["data_overrides"] = {
+                "Orders": base.orders.copy(),
+                "SKU": base.sku.copy(),
+                "Catalog": base.catalog.copy(),
+                "StockOuts": base.stockouts.copy(),
+            }
+
         st.session_state["data_overrides"][dataset] = parse_upload(uploaded)
         refresh_active_data()
-        st.success(f"{dataset} replaced from upload")
+        st.success(f"{dataset} replacé avec succès.")
+        st.rerun()
 
-    st.subheader("2) Edit / add rows manually")
-    ensure_overrides_exist()
-    df = st.session_state["data_overrides"][dataset]
+    st.subheader("2) Ajouter / modifier des lignes manuellement")
+    df = display_frames[dataset]
 
     edited = st.data_editor(
         df,
         num_rows="dynamic",
-        width="stretch",
+        width="stretch",          # if your Streamlit is new; otherwise use use_container_width=True
         key=f"edit_{dataset}",
     )
 
     c1, c2 = st.columns(2)
+
     with c1:
-        if st.button("Save edits", key=f"save_{dataset}"):
+        if st.button("Enregistrer les modifications", key=f"save_{dataset}"):
+            # Create overrides only when user saves
+            if st.session_state["data_overrides"] is None:
+                st.session_state["data_overrides"] = {
+                    "Orders": base.orders.copy(),
+                    "SKU": base.sku.copy(),
+                    "Catalog": base.catalog.copy(),
+                    "StockOuts": base.stockouts.copy(),
+                }
+
             st.session_state["data_overrides"][dataset] = edited
             refresh_active_data()
-            st.success("Saved. Overrides are now active.")
+            st.success("Saved. Overrides are now active for the whole app.")
+            st.rerun()
 
     with c2:
-        if st.button("Reset to embedded TSVs", key="reset_embedded"):
+        if st.button("Réinitialiser", key="reset_embedded"):
             st.session_state["data_overrides"] = None
             refresh_active_data()
-            st.warning("Back to embedded TSVs.")
+            st.warning("Retour aux TSV internes.")
+            st.rerun()
+
+
