@@ -80,16 +80,16 @@ if page == "Import des données":
         tabs = st.tabs(["Orders", "SKU", "Catalog", "StockOuts"])
         with tabs[0]:
             st.caption(_summary(base.orders))
-            st.dataframe(base.orders.head(50), use_container_width=True)
+            st.dataframe(base.orders.head(50), width="stretch")
         with tabs[1]:
             st.caption(_summary(base.sku))
-            st.dataframe(base.sku.head(50), use_container_width=True)
+            st.dataframe(base.sku.head(50), width="stretch")
         with tabs[2]:
             st.caption(_summary(base.catalog))
-            st.dataframe(base.catalog.head(50), use_container_width=True)
+            st.dataframe(base.catalog.head(50), width="stretch")
         with tabs[3]:
             st.caption(_summary(base.stockouts))
-            st.dataframe(base.stockouts.head(50), use_container_width=True)
+            st.dataframe(base.stockouts.head(50), width="stretch")
 
     st.divider()
 
@@ -355,7 +355,7 @@ elif page == "Prévisions SKU":
                         title=f"Prévision probabiliste pour {selected_sku}"
                     ).interactive()
 
-                    st.altair_chart(final_chart, use_container_width=True)
+                    st.altair_chart(final_chart, width="stretch")
 
                     # === STATISTIQUES RÉSUMÉES ===
                     st.subheader("Résumé des prévisions")
@@ -378,7 +378,7 @@ elif page == "Prévisions SKU":
                             display_df = pred_df[['period', 'mean', 'p10', 'p25', 'p50', 'p75', 'p90']].copy()
                             display_df['period'] = display_df['period'].dt.strftime('%Y-%m-%d')
                             display_df.columns = ['Date', 'Moyenne', 'P10', 'P25', 'Médiane', 'P75', 'P90']
-                            st.dataframe(display_df, use_container_width=True)
+                            st.dataframe(display_df, width="stretch")
 
             except Exception as e:
                 st.error(f"Une erreur est survenue lors de la prévision : {e}")
@@ -551,12 +551,12 @@ elif page == "Carte des Flux":
         map_style=None,
     )
 
-    st.pydeck_chart(deck, use_container_width=True, height=800)
+    st.pydeck_chart(deck, width="stretch", height=800)
 
     with st.expander("Debug tables"):
-        st.dataframe(flows.head(30), use_container_width=True)
-        st.dataframe(shop_nodes.head(20), use_container_width=True)
-        st.dataframe(supplier_nodes.head(20), use_container_width=True)
+        st.dataframe(flows.head(30), width="stretch")
+        st.dataframe(shop_nodes.head(20), width="stretch")
+        st.dataframe(supplier_nodes.head(20), width="stretch")
 
 elif page == "Data":
     st.title("Data Management")
@@ -580,7 +580,7 @@ elif page == "Data":
     edited = st.data_editor(
         df,
         num_rows="dynamic",
-        use_container_width=True,
+        width="stretch",
         key=f"edit_{dataset}",
     )
 

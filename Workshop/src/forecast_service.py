@@ -206,9 +206,18 @@ def probabilistic_forecast(
         "p90": np.percentile(samples, 90, axis=1),
     })
     
-    # Ajout des échantillons pour visualisation en nuage
-    for i in range(min(100, n_samples)):  # On garde 100 échantillons pour la viz
-        forecast_df[f"sample_{i}"] = samples[:, i]
+    # Ajout des échantillons pour visualisation en nuage (sans fragmentation)
+    k = min(100, samples.shape[1])  # max 100 samples for viz
+    sample_cols = [f"sample_{i}" for i in range(k)]
+
+    samples_df = pd.DataFrame(
+        samples[:, :k],
+        columns=sample_cols
+    )
+
+    # Add all sample columns in one shot (fast, no fragmentation)
+    forecast_df = pd.concat([forecast_df, samples_df], axis=1)
+
     
     # Historique
     hist_df = hist[["period", "total_units"]].copy()
