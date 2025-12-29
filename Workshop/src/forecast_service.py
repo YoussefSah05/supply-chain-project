@@ -2,7 +2,7 @@ from data_loader import DataBundle
 import pandas as pd
 import numpy as np
 from scipy import stats
-from typing import Tuple, Optional
+from typing import Tuple, Optional, Union
 from analysis_service import _prepare_orders
 
 def get_sku_time_series(data: DataBundle, sku: str, freq: str = "W") -> pd.DataFrame:
@@ -131,7 +131,8 @@ def probabilistic_forecast(
     horizon: int = 4,
     freq: str = "W",
     n_samples: int = 1000,
-    use_seasonal: bool = True
+    use_seasonal: bool = True,
+    random_state: Optional[Union[int, np.random.Generator]] = None,
 ) -> pd.DataFrame:
     """
     Génère un forecast probabiliste avec intervalles de confiance.
@@ -147,6 +148,11 @@ def probabilistic_forecast(
     Returns:
         DataFrame avec période, moyenne, percentiles et échantillons
     """
+    if isinstance(random_state, np.random.Generator):
+        rng = random_state
+    else:
+        rng = np.random.default_rng(random_state)
+
     hist = get_sku_time_series(data, sku, freq=freq)
 
     if hist is None or len(hist) == 0:
@@ -168,7 +174,7 @@ def probabilistic_forecast(
     samples = []
     for h in range(horizon):
         # Distribution normale avec moyenne = prédiction et écart-type croissant
-        sample_values = np.random.normal(predictions[h], std_errors[h], n_samples)
+        sample_values = rng.normal(predictions[h], std_errors[h], n_samples)
         # Contrainte: pas de valeurs négatives
         sample_values = np.maximum(0, sample_values)
         samples.append(sample_values)
