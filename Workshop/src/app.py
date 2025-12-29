@@ -58,7 +58,6 @@ def ensure_overrides_exist():
 st.set_page_config(layout = "wide")
 load_css() # added this line to load a custom CSS
 st.sidebar.title("Navigation")
-st.
 
 pages = ["Import des données", "Data", "Dashboard", "Top Items", "Prévisions SKU", "Carte des Flux"]
 
