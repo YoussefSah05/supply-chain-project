@@ -3,19 +3,15 @@ import pandas as pd
 import numpy as np
 from scipy import stats
 from typing import Tuple, Optional
+from analysis_service import _prepare_orders
 
 def get_sku_time_series(data: DataBundle, sku: str, freq: str = "W") -> pd.DataFrame:
     """Récupère la série temporelle pour un SKU donné."""
-    orders = data.orders.copy()
-
-    orders["date"] = pd.to_datetime(orders["date"], errors="coerce")
-    orders["DeliveryQty"] = pd.to_numeric(orders["DeliveryQty"], errors="coerce").fillna(0)
-    orders["LokadNetAmount"] = pd.to_numeric(orders["LokadNetAmount"], errors="coerce").fillna(0)
+    orders = _prepare_orders(data.orders)
 
     if freq not in ["W", "M"]:
         raise ValueError("freq must be 'W' (week) or 'M' (month).")
 
-    orders = orders.dropna(subset=["date"])
     orders_sku = orders[orders["SKU"] == sku].copy()
 
     if len(orders_sku) == 0:

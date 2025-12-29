@@ -1,12 +1,16 @@
 from data_loader import DataBundle
 import pandas as pd
 
-def compute_global_kpis(data: DataBundle) -> dict:
-    orders = data.orders.copy()
-
+def _prepare_orders(orders: pd.DataFrame) -> pd.DataFrame:
+    orders = orders.copy()
     orders["LokadNetAmount"] = pd.to_numeric(orders["LokadNetAmount"], errors = 'coerce').fillna(0)
     orders["DeliveryQty"] = pd.to_numeric(orders["DeliveryQty"], errors = 'coerce').fillna(0)
     orders["date"] = pd.to_datetime(orders["date"], errors="coerce")
+    orders = orders.dropna(subset=["date"])
+    return orders
+
+def compute_global_kpis(data: DataBundle) -> dict:
+    orders = _prepare_orders(data.orders)
 
     total_revenue = float(orders["LokadNetAmount"].sum())
     total_units_sold = float(orders["DeliveryQty"].sum())
@@ -35,10 +39,7 @@ def compute_global_kpis(data: DataBundle) -> dict:
 
 
 def get_top_items_by_revenue(data: DataBundle, n: int = 10) -> pd.DataFrame:
-    orders = data.orders.copy()
-
-    orders["DeliveryQty"] = pd.to_numeric(orders["DeliveryQty"], errors="coerce").fillna(0)
-    orders["LokadNetAmount"] = pd.to_numeric(orders["LokadNetAmount"], errors="coerce").fillna(0)
+    orders = _prepare_orders(data.orders)
 
     orders_grouped = orders.groupby("Ref", as_index=False).agg(
         total_units = ("DeliveryQty", "sum"),
@@ -54,16 +55,11 @@ def get_top_items_by_revenue(data: DataBundle, n: int = 10) -> pd.DataFrame:
 
 
 def get_global_sales_time_series(data: DataBundle, freq: str = "W") -> pd.DataFrame :   #"W" for weekly and "M" for monthly
-    orders = data.orders.copy()
-    
-    orders["date"] = pd.to_datetime(orders["date"], errors="coerce")
-    orders["DeliveryQty"] = pd.to_numeric(orders["DeliveryQty"], errors="coerce").fillna(0)
-    orders["LokadNetAmount"] = pd.to_numeric(orders["LokadNetAmount"], errors="coerce").fillna(0)
+    orders = _prepare_orders(data.orders)
 
     if freq not in ["W", "M"]:
         raise ValueError("freq must be 'W' (week) or 'M' (month).")
     
-    orders = orders.dropna(subset=["date"])
     orders["period"] = orders["date"].dt.to_period(freq).dt.start_time
 
     orders_grouped = orders.groupby("period", as_index=False).agg(
