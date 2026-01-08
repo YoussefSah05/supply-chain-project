@@ -23,8 +23,8 @@ from typing import Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
-from data_loader import DataBundle
-from analysis_service import _prepare_orders
+from src.data_loader import DataBundle
+from src.analysis_service import _prepare_orders
 
 
 # Validation helpers

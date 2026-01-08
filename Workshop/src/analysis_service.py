@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from data_loader import DataBundle
+from src.data_loader import DataBundle
 
 
 
