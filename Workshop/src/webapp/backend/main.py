@@ -1,0 +1,31 @@
+from __future__ import annotations
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from ..backend.state import get_active_bundle, has_overrides
+from ..backend.routes import data, kpis, items, forecast, flows, meta
+
+app = FastAPI(title="Supply Chain API", version="1.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(data.router, prefix="/api/data", tags=["data"])
+app.include_router(kpis.router, prefix="/api/kpis", tags=["kpis"])
+app.include_router(items.router, prefix="/api/items", tags=["items"])
+app.include_router(forecast.router, prefix="/api/forecast", tags=["forecast"])
+app.include_router(flows.router, prefix="/api/flows", tags=["flows"])
+app.include_router(meta.router, prefix="/api/meta", tags=["meta"])
+
+@app.get("/api/health")
+def health():
+    bundle = get_active_bundle()
+    nb_orders = int(bundle.orders["OrderId"].nunique()) if "OrderId" in bundle.orders.columns else 0
+    mode = "overrides" if has_overrides() else "embedded"
+    return {"status": "ok", "mode": mode, "nb_orders": nb_orders}

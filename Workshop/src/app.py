@@ -6,12 +6,12 @@ import pandas as pd
 import altair as alt
 import pydeck as pdk
 import numpy as np
-from data_loader import *
-from analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
-from forecast_service import get_sku_forecast
-from forecast_service import probabilistic_forecast
-from location_helper import *
-from layout import *
+from src.data_loader import *
+from src.analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
+from src.forecast_service import get_sku_forecast
+from src.forecast_service import probabilistic_forecast
+from src.location_helper import *
+from src.layout import *
 
 # Functions 
 def load_css():
