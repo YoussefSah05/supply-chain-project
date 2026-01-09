@@ -1,0 +1,9 @@
+# Frontend
+Workshop/src/webapp/frontend/node_modules/
+Workshop/src/webapp/frontend/dist/
+Workshop/src/webapp/frontend/build/
+
+# Node
+node_modules/
+dist/
+build/
