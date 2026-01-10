@@ -20,31 +20,31 @@ def _sanitize(obj: Any) -> Any:
     - numpy floats -> python float
     - pandas timestamps -> ISO strings
     """
-    # None stays None
+    # helper used right before returning JSON (keeps FastAPI/JSON encoder happy)
     if obj is None:
         return None
 
-    # numpy scalar -> python scalar
+    # numpy scalar -> plain python scalar
     if isinstance(obj, (np.floating, np.integer)):
         obj = obj.item()
 
-    # floats: remove NaN/Inf
+    # floats: strip NaN/Inf because they aren't valid JSON
     if isinstance(obj, float):
         if math.isnan(obj) or math.isinf(obj):
             return None
         return obj
 
-    # pandas Timestamp / NaT
+    # pandas Timestamp / NaT -> ISO string / None
     if isinstance(obj, pd.Timestamp):
         if pd.isna(obj):
             return None
         return obj.isoformat()
 
-    # dict
+    # dict: sanitize values recursively
     if isinstance(obj, dict):
         return {k: _sanitize(v) for k, v in obj.items()}
 
-    # list/tuple
+    # list/tuple: sanitize items recursively
     if isinstance(obj, (list, tuple)):
         return [_sanitize(v) for v in obj]
 
@@ -60,6 +60,7 @@ def forecast_sku(
     use_seasonal: bool = True,
     seed: int = 0,
 ):
+    # run forecast on the currently active dataset bundle
     bundle = get_active_bundle()
 
     df = probabilistic_forecast(
@@ -72,15 +73,17 @@ def forecast_sku(
         random_state=seed,
     )
 
+    # empty history / unknown sku etc.
     if len(df) == 0:
         return []
 
     out = df.copy()
 
+    # frontend expects a simple YYYY-MM-DD period string
     if "period" in out.columns:
         out["period"] = out["period"].astype("datetime64[ns]").dt.strftime("%Y-%m-%d")
 
-    # Convert to python objects first
+    # convert dataframe to python objects, then make it JSON-safe
     records = out.to_dict(orient="records")
 
     return _sanitize(records)

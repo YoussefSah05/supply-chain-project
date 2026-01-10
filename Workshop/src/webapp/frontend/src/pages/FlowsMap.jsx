@@ -27,9 +27,8 @@ export default function FlowsMap() {
     bearing: -15,
   });
 
-  // Hover state
-  const [hoverInfo, setHoverInfo] = useState(null); // {x, y, layerId, object}
-  const [selected, setSelected] = useState(null);   // click selection
+  const [hoverInfo, setHoverInfo] = useState(null); // latest hover target (for tooltip)
+  const [selected, setSelected] = useState(null);   // pinned selection on click
 
   function toNum(x) {
     const v = Number(x);
@@ -41,7 +40,7 @@ export default function FlowsMap() {
       setErr("");
       const r = await api.flows(start, end, topN);
 
-      // Normalize numeric fields for safety
+      // sanitize inputs coming from backend (coords/widths must be real numbers for deck.gl)
       const clean = {
         shop_nodes: (r.shop_nodes ?? [])
           .map((n) => ({
@@ -82,7 +81,7 @@ export default function FlowsMap() {
 
       setPayload(clean);
 
-      // Recenter view to data
+      // quick recenter based on bounding box of all nodes
       const all = [...clean.shop_nodes, ...clean.supplier_nodes];
       if (all.length) {
         const lats = all.map((n) => n.lat);
@@ -97,22 +96,22 @@ export default function FlowsMap() {
   }
 
   useEffect(() => {
-  (async () => {
-    try {
-      const r = await api.getDateRange();
-      if (r?.min && r?.max) {
-        setStart(r.min);
-        setEnd(r.max);
+    (async () => {
+      try {
+        const r = await api.getDateRange();
+        if (r?.min && r?.max) {
+          setStart(r.min);
+          setEnd(r.max);
+        }
+      } catch {
+      } finally {
+        run();
       }
-    } catch {
-    } finally {
-      run();
-    }
-  })();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-}, []);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  // Helper to decide if object is hovered/selected
+  // keys used to "highlight" hovered/selected objects consistently across layers
   const hoveredKey = useMemo(() => {
     if (!hoverInfo?.object) return null;
     return `${hoverInfo.layerId}:${hoverInfo.object.id ?? hoverInfo.object.supplier ?? ""}:${hoverInfo.object.shop ?? ""}`;
@@ -197,7 +196,6 @@ export default function FlowsMap() {
     return [arcs, supplierColumns, shopColumns];
   }, [payload, hoveredKey, selectedKey]);
 
-  // Tooltip content differs by layer type
   function renderTooltip(info) {
     if (!info?.object) return null;
 
@@ -263,16 +261,11 @@ export default function FlowsMap() {
     );
   }
 
-  // Optional: keep a pinned “selection panel”
   const pinned = selected?.object ? (
     <div className="card" style={{ marginTop: 14 }}>
       <div className="cardTitle">Selected</div>
       <pre style={{ margin: 0, whiteSpace: "pre-wrap", color: "rgba(255,255,255,0.82)" }}>
-        {JSON.stringify(
-          { layer: selected.layerId, ...selected.object },
-          null,
-          2
-        )}
+        {JSON.stringify({ layer: selected.layerId, ...selected.object }, null, 2)}
       </pre>
     </div>
   ) : null;
@@ -321,7 +314,6 @@ export default function FlowsMap() {
           </DeckGL>
         </div>
 
-        {/* Hover tooltip */}
         {renderTooltip(hoverInfo)}
       </div>
 

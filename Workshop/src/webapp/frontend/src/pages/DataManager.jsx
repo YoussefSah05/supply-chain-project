@@ -16,7 +16,7 @@ export default function DataManager() {
   const [requiredCols, setRequiredCols] = useState([]);
   const [rows, setRows] = useState([]);
 
-  const [selected, setSelected] = useState(new Set()); // selected row indexes
+  const [selected, setSelected] = useState(new Set()); // holds row indexes currently checked
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
 
@@ -27,12 +27,18 @@ export default function DataManager() {
 
   async function loadTable() {
     try {
-      setErr(""); setMsg("");
+      setErr("");
+      setMsg("");
+
+      // backend returns { columns, required_columns, rows }
       const t = await api.getTable(active, limit);
       setColumns(t.columns);
       setRequiredCols(t.required_columns);
       setRows(t.rows);
+
+      // selection is index-based, so reset it whenever the dataset changes
       setSelected(new Set());
+
       await refreshMode();
     } catch (e) {
       setErr(String(e));
@@ -45,6 +51,7 @@ export default function DataManager() {
   }, [active, limit]);
 
   function updateCell(rowIdx, col, value) {
+    // do a shallow copy so React sees the row as changed
     setRows((prev) => {
       const next = [...prev];
       next[rowIdx] = { ...next[rowIdx], [col]: value };
@@ -53,6 +60,7 @@ export default function DataManager() {
   }
 
   function addRow() {
+    // build a blank row with the current table schema
     const blank = {};
     columns.forEach((c) => (blank[c] = ""));
     setRows((prev) => [blank, ...prev]);
@@ -60,6 +68,8 @@ export default function DataManager() {
 
   function removeSelected() {
     if (selected.size === 0) return;
+
+    // selected stores indexes, so filter by index
     setRows((prev) => prev.filter((_, i) => !selected.has(i)));
     setSelected(new Set());
   }
@@ -75,9 +85,10 @@ export default function DataManager() {
 
   async function save() {
     try {
-      setErr(""); setMsg("Saving…");
+      setErr("");
+      setMsg("Saving…");
 
-      // Ensure required columns exist (frontend safety)
+      // frontend guard: make sure required keys exist before sending
       const fixed = rows.map((r) => {
         const obj = { ...r };
         requiredCols.forEach((c) => {
@@ -97,9 +108,12 @@ export default function DataManager() {
 
   async function reset() {
     try {
-      setErr(""); setMsg("Resetting…");
+      setErr("");
+      setMsg("Resetting…");
+
       await api.resetData();
       await loadTable();
+
       setMsg("Reset done. Using embedded dataset.");
     } catch (e) {
       setErr(String(e));
@@ -107,7 +121,7 @@ export default function DataManager() {
   }
 
   const requiredWarning = useMemo(() => {
-    // warn if required cols missing from current column list
+    // mostly helpful if someone uploads a CSV missing expected fields
     const missing = requiredCols.filter((c) => !columns.includes(c));
     return missing.length ? `Missing required columns: ${missing.join(", ")}` : "";
   }, [columns, requiredCols]);
@@ -117,10 +131,14 @@ export default function DataManager() {
       <div className="headerRow">
         <div>
           <h2 style={{ margin: 0 }}>Data Manager</h2>
-          <div className="pill">Mode: <b>{mode}</b> • Edit + Add/Remove rows • Save becomes active dataset</div>
+          <div className="pill">
+            Mode: <b>{mode}</b> • Edit + Add/Remove rows • Save becomes active dataset
+          </div>
         </div>
         <div className="row">
-          <button className="button danger" onClick={reset}>Reset to Embedded</button>
+          <button className="button danger" onClick={reset}>
+            Reset to Embedded
+          </button>
         </div>
       </div>
 
@@ -142,7 +160,15 @@ export default function DataManager() {
           <div style={{ flex: 1 }} />
 
           <span className="pill">Rows shown</span>
-          <input className="input" style={{ width: 110 }} type="number" min={50} max={2000} value={limit} onChange={(e) => setLimit(Number(e.target.value))} />
+          <input
+            className="input"
+            style={{ width: 110 }}
+            type="number"
+            min={50}
+            max={2000}
+            value={limit}
+            onChange={(e) => setLimit(Number(e.target.value))}
+          />
           <button className="button" onClick={loadTable}>Reload</button>
         </div>
 
@@ -195,7 +221,11 @@ export default function DataManager() {
                 </tr>
               ))}
               {rows.length === 0 ? (
-                <tr><td colSpan={columns.length + 1} style={{ color: "rgba(255,255,255,0.65)" }}>No rows.</td></tr>
+                <tr>
+                  <td colSpan={columns.length + 1} style={{ color: "rgba(255,255,255,0.65)" }}>
+                    No rows.
+                  </td>
+                </tr>
               ) : null}
             </tbody>
           </table>

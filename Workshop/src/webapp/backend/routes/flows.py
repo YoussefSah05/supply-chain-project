@@ -14,6 +14,7 @@ router = APIRouter()
 
 def _scale_height(v: float, min_h: float = 3000.0, max_h: float = 120000.0) -> float:
     """Simple log scaling for 3D column height (no helper dependency)."""
+    # keep heights readable on the map (log scale + clamped range)
     v = float(v) if v is not None else 0.0
     if not np.isfinite(v) or v < 0:
         v = 0.0
@@ -31,6 +32,7 @@ def flow_lanes(start: str, end: str, top_n: int = 80):
     """
     bundle = get_active_bundle()
 
+    # grab the active datasets (embedded or overrides)
     orders = bundle.orders.copy()
     sku = bundle.sku.copy()
     catalog = bundle.catalog.copy()
@@ -39,14 +41,16 @@ def flow_lanes(start: str, end: str, top_n: int = 80):
     orders["date"] = pd.to_datetime(orders["date"], errors="coerce")
     orders = orders.dropna(subset=["date"])
 
+    # inclusive end date (end of day)
     start_ts = pd.Timestamp(start)
     end_ts = pd.Timestamp(end) + pd.Timedelta(days=1) - pd.Timedelta(seconds=1)
     orders = orders[(orders["date"] >= start_ts) & (orders["date"] <= end_ts)].copy()
 
+    # nothing in range -> nothing to draw
     if len(orders) == 0:
         return {"shop_nodes": [], "supplier_nodes": [], "flows": []}
 
-    # Load locations.json
+    # Load locations.json (shops + suppliers lat/lon)
     project_root = Path(__file__).resolve().parents[4]  # Workshop/
     loc_path = project_root / "web" / "locations.json"
     if not loc_path.exists():
@@ -65,7 +69,7 @@ def flow_lanes(start: str, end: str, top_n: int = 80):
         if col in sku.columns:
             sku[col] = pd.to_numeric(sku[col], errors="coerce").fillna(0.0)
 
-    # Build nodes (stocks)
+    # Build nodes (stocks at shops)
     shop_stock = (
         sku.groupby("Loc", as_index=False)["StockOnHand"]
         .sum()
@@ -77,6 +81,7 @@ def flow_lanes(start: str, end: str, top_n: int = 80):
     shop_nodes["height"] = shop_nodes["stock"].map(_scale_height)
     shop_nodes = shop_nodes.rename(columns={"Loc": "id"})[["id", "lat", "lon", "stock", "height"]]
 
+    # Build nodes (stock on order at suppliers)
     supplier_stock = (
         sku.groupby("Supplier", as_index=False)["StockOnOrder"]
         .sum()
@@ -88,7 +93,7 @@ def flow_lanes(start: str, end: str, top_n: int = 80):
     supplier_nodes["height"] = supplier_nodes["stock"].map(_scale_height)
     supplier_nodes = supplier_nodes.rename(columns={"Supplier": "id"})[["id", "lat", "lon", "stock", "height"]]
 
-    # Build flows (Supplier -> Loc)
+    # Build flows (Supplier -> Loc) from orders + catalog mapping
     if "Supplier" not in catalog.columns:
         raise HTTPException(status_code=400, detail="Catalog.tsv must contain Supplier column.")
 
@@ -102,6 +107,7 @@ def flow_lanes(start: str, end: str, top_n: int = 80):
             lines=("OrderId", "count"),
         )
     )
+    # add coords for arc endpoints
     flows["supplier"] = flows["Supplier"].astype(str)
     flows["shop"] = flows["Loc"].astype(str)
     flows["src_lat"] = flows["Supplier"].astype(str).map(lambda x: suppliers_map.get(x, {}).get("lat"))
@@ -110,9 +116,10 @@ def flow_lanes(start: str, end: str, top_n: int = 80):
     flows["dst_lon"] = flows["Loc"].astype(str).map(lambda x: shops_map.get(x, {}).get("lon"))
     flows = flows.dropna(subset=["src_lat", "src_lon", "dst_lat", "dst_lon"]).copy()
 
-    # Arc width scaling
+    # Arc width scaling (kept in a small range for visuals)
     flows["arc_width"] = np.clip(np.log1p(flows["delivery_qty"]), 1.0, 8.0)
 
+    # keep only the strongest lanes to avoid overplotting
     flows = flows.sort_values("delivery_qty", ascending=False).head(int(top_n)).reset_index(drop=True)
 
     return {

@@ -7,11 +7,15 @@ import pandas as pd
 from fastapi import APIRouter, File, UploadFile, HTTPException
 from pydantic import BaseModel
 
+# required schemas for each dataset table
 from src.data_loader import CATALOG_REQUIRED, SKU_REQUIRED, ORDERS_REQUIRED, STOCKOUTS_REQUIRED
+
+# helpers to manage embedded vs override datasets
 from ..state import get_active_bundle, clear_overrides, set_override_table, has_overrides
 
 router = APIRouter()
 
+# map table names to required columns
 REQUIRED_MAP = {
     "Catalog": CATALOG_REQUIRED,
     "SKU": SKU_REQUIRED,
@@ -23,12 +27,14 @@ VALID_TABLES = set(REQUIRED_MAP.keys())
 
 
 def _read_upload_tsv(upload: UploadFile) -> pd.DataFrame:
+    # read TSV upload into a dataframe
     raw = upload.file.read()
     text = raw.decode("utf-8", errors="replace")
     return pd.read_csv(io.StringIO(text), sep="\t")
 
 
 def _validate_schema(df: pd.DataFrame, name: str) -> None:
+    # check required columns for a given table
     required = REQUIRED_MAP[name]
     missing = [c for c in required if c not in df.columns]
     if missing:
@@ -37,17 +43,20 @@ def _validate_schema(df: pd.DataFrame, name: str) -> None:
 
 @router.get("/mode")
 def mode():
+    # expose current data mode for frontend
     return {"mode": "overrides" if has_overrides() else "embedded"}
 
 
 @router.post("/reset")
 def reset_data():
+    # drop overrides and revert to embedded data
     clear_overrides()
     return {"ok": True, "mode": "embedded"}
 
 
 @router.get("/summary")
 def summary():
+    # dataset-level summary for UI
     bundle = get_active_bundle()
     return bundle.summary()
 
@@ -78,7 +87,7 @@ async def upload_all(
     _validate_schema(df_stockouts, "StockOuts")
     frames["StockOuts"] = df_stockouts
 
-    # Save each table override
+    # persist each table as an override
     for k, df in frames.items():
         set_override_table(k, df)
 
@@ -86,6 +95,7 @@ async def upload_all(
 
 
 class TableResponse(BaseModel):
+    # response used by table editor
     name: str
     columns: list[str]
     rows: list[dict]
@@ -121,6 +131,7 @@ def get_table(name: str, limit: int = 500):
 
 
 class SaveTableRequest(BaseModel):
+    # payload for saving edited tables
     name: str
     rows: list[dict]
 
@@ -129,14 +140,13 @@ class SaveTableRequest(BaseModel):
 def save_table(req: SaveTableRequest):
     """
     Replace one dataset table with edited rows.
-    This becomes an override used by forecast/kpis/flows automatically.
     """
     if req.name not in VALID_TABLES:
         raise HTTPException(status_code=400, detail=f"Invalid table name '{req.name}'")
 
     df = pd.DataFrame(req.rows)
 
-    # Ensure required columns exist (even if blank)
+    # make sure required columns always exist
     for col in REQUIRED_MAP[req.name]:
         if col not in df.columns:
             df[col] = None

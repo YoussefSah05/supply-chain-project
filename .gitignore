@@ -1,9 +1,16 @@
-# Frontend
-Workshop/src/webapp/frontend/node_modules/
-Workshop/src/webapp/frontend/dist/
-Workshop/src/webapp/frontend/build/
+# OS
+.DS_Store
 
-# Node
+# Python
+__pycache__/
+*.pyc
+
+# Node / Frontend
 node_modules/
 dist/
 build/
+.vite/
+
+# Virtual environments
+.venv/
+venv/
