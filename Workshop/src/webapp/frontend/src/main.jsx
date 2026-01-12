@@ -8,6 +8,9 @@ import DataManager from "./pages/DataManager.jsx";
 import TopItems from "./pages/TopItems.jsx";
 import Forecast from "./pages/Forecast.jsx";
 import FlowsMap from "./pages/FlowsMap.jsx";
+import Stockouts from "./pages/Stockouts.jsx";
+import Inventory from "./pages/Inventory.jsx";
+import Suppliers from "./pages/Suppliers.jsx";
 
 // shared SKU state so the selection survives when switching pages
 export const SkuContext = createContext({
@@ -53,6 +56,15 @@ function Layout() {
                 <NavLink to="/flows" className={({ isActive }) => (isActive ? "active" : "")}>
                   Flows Map
                 </NavLink>
+                <NavLink to="/stockouts" className={({ isActive }) => (isActive ? "active" : "")}>
+                  Stockouts
+                </NavLink>
+                <NavLink to="/inventory" className={({ isActive }) => (isActive ? "active" : "")}>
+                  Inventory
+                </NavLink>
+                <NavLink to="/suppliers" className={({ isActive }) => (isActive ? "active" : "")}>
+                  Suppliers
+                </NavLink>
               </nav>
             </div>
           </div>
@@ -94,6 +106,9 @@ function Layout() {
               <Route path="/top-items" element={<TopItems />} />
               <Route path="/forecast" element={<Forecast />} />
               <Route path="/flows" element={<FlowsMap />} />
+              <Route path="/stockouts" element={<Stockouts />} />
+              <Route path="/inventory" element={<Inventory />} />
+              <Route path="/suppliers" element={<Suppliers />} />
             </Routes>
           </div>
         </main>

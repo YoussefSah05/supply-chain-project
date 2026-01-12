@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from ..backend.state import get_active_bundle, has_overrides
-from ..backend.routes import data, kpis, items, forecast, flows, meta
+from ..backend.routes import data, kpis, items, forecast, flows, meta, stockouts, inventory, suppliers
 
 # main FastAPI application
 app = FastAPI(title="Supply Chain API", version="1.0")
@@ -25,6 +25,9 @@ app.include_router(items.router, prefix="/api/items", tags=["items"])
 app.include_router(forecast.router, prefix="/api/forecast", tags=["forecast"])
 app.include_router(flows.router, prefix="/api/flows", tags=["flows"])
 app.include_router(meta.router, prefix="/api/meta", tags=["meta"])
+app.include_router(stockouts.router, prefix="/api/stockouts", tags=["stockouts"])
+app.include_router(inventory.router, prefix="/api/inventory", tags=["inventory"])
+app.include_router(suppliers.router, prefix="/api/suppliers", tags=["suppliers"])
 
 
 @app.get("/api/health")

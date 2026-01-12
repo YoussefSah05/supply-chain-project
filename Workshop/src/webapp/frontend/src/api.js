@@ -57,6 +57,8 @@ export const api = {
   // Data manager endpoints
   resetData: () => apiPost("/data/reset"),
   uploadAll: (formData) => apiPost("/data/upload", formData),
+  uploadTableFile: (name, formData) => apiPost(`/data/table/upload?name=${encodeURIComponent(name)}`, formData),
+  getTableSchema: (name) => apiGet(`/data/table/schema/${encodeURIComponent(name)}`),
   mode: () => apiGet("/data/mode"),
   getDateRange: () => apiGet("/kpis/date-range"),
   getTable: (name, limit = 500) => apiGet(`/data/table?name=${encodeURIComponent(name)}&limit=${limit}`),
@@ -65,4 +67,24 @@ export const api = {
   // Flows map
   flows: (start, end, topN) =>
     apiGet(`/flows/lanes?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}&top_n=${topN}`),
+
+  // Stockouts
+  stockoutKpis: () => apiGet("/stockouts/kpis"),
+  stockoutTimeseries: (freq) => apiGet(`/stockouts/timeseries?freq=${encodeURIComponent(freq)}`),
+  topStockoutSkus: (n) => apiGet(`/stockouts/top-skus?n=${encodeURIComponent(n)}`),
+  stockoutRevenueImpact: () => apiGet("/stockouts/revenue-impact"),
+
+  // Inventory Optimization
+  inventoryAbcAnalysis: () => apiGet("/inventory/abc-analysis"),
+  inventoryDaysOfInventory: () => apiGet("/inventory/days-of-inventory"),
+  inventoryRecommendations: (leadTimeDays, serviceLevel) =>
+    apiGet(`/inventory/recommendations?lead_time_days=${leadTimeDays}&service_level=${serviceLevel}`),
+  inventorySummary: () => apiGet("/inventory/summary"),
+
+  // Supplier Performance
+  supplierPerformance: () => apiGet("/suppliers/performance"),
+  supplierLeadTimes: () => apiGet("/suppliers/lead-times"),
+  supplierRanking: () => apiGet("/suppliers/ranking"),
+  supplierRisk: () => apiGet("/suppliers/risk"),
+  supplierSummary: () => apiGet("/suppliers/summary"),
 };

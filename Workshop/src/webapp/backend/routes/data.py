@@ -26,19 +26,55 @@ REQUIRED_MAP = {
 VALID_TABLES = set(REQUIRED_MAP.keys())
 
 
-def _read_upload_tsv(upload: UploadFile) -> pd.DataFrame:
-    # read TSV upload into a dataframe
+def _read_upload_file(upload: UploadFile) -> pd.DataFrame:
+    """
+    Read uploaded file (CSV or TSV) into a dataframe.
+    Auto-detects separator based on file extension or content.
+    """
     raw = upload.file.read()
     text = raw.decode("utf-8", errors="replace")
-    return pd.read_csv(io.StringIO(text), sep="\t")
+    
+    # Detect separator based on filename
+    filename_lower = upload.filename.lower() if upload.filename else ""
+    if filename_lower.endswith('.tsv'):
+        sep = '\t'
+    elif filename_lower.endswith('.csv'):
+        sep = ','
+    else:
+        # Try to detect: if first line has tabs, use TSV, else CSV
+        first_line = text.split('\n')[0] if '\n' in text else text
+        sep = '\t' if '\t' in first_line else ','
+    
+    return pd.read_csv(io.StringIO(text), sep=sep)
 
 
-def _validate_schema(df: pd.DataFrame, name: str) -> None:
-    # check required columns for a given table
+def _validate_schema(df: pd.DataFrame, name: str) -> Dict[str, Any]:
+    """
+    Validate schema and return detailed validation results.
+    Returns dict with: valid (bool), missing (list), extra (list), message (str)
+    """
     required = REQUIRED_MAP[name]
     missing = [c for c in required if c not in df.columns]
+    extra = [c for c in df.columns if c not in required]
+    
+    valid = len(missing) == 0
+    
     if missing:
-        raise HTTPException(status_code=400, detail=f"{name} missing columns: {missing}")
+        message = f"{name} is missing required columns: {', '.join(missing)}. " \
+                 f"Required columns are: {', '.join(required)}"
+    else:
+        message = f"{name} schema is valid. Required columns present."
+        if extra:
+            message += f" Additional columns found: {', '.join(extra)}"
+    
+    return {
+        "valid": valid,
+        "missing": missing,
+        "extra": extra,
+        "message": message,
+        "required_columns": required,
+        "found_columns": df.columns.tolist(),
+    }
 
 
 @router.get("/mode")
@@ -71,20 +107,28 @@ async def upload_all(
 ):
     frames: Dict[str, pd.DataFrame] = {}
 
-    df_catalog = _read_upload_tsv(catalog)
-    _validate_schema(df_catalog, "Catalog")
+    df_catalog = _read_upload_file(catalog)
+    validation = _validate_schema(df_catalog, "Catalog")
+    if not validation["valid"]:
+        raise HTTPException(status_code=400, detail=validation["message"])
     frames["Catalog"] = df_catalog
 
-    df_sku = _read_upload_tsv(sku)
-    _validate_schema(df_sku, "SKU")
+    df_sku = _read_upload_file(sku)
+    validation = _validate_schema(df_sku, "SKU")
+    if not validation["valid"]:
+        raise HTTPException(status_code=400, detail=validation["message"])
     frames["SKU"] = df_sku
 
-    df_orders = _read_upload_tsv(orders)
-    _validate_schema(df_orders, "Orders")
+    df_orders = _read_upload_file(orders)
+    validation = _validate_schema(df_orders, "Orders")
+    if not validation["valid"]:
+        raise HTTPException(status_code=400, detail=validation["message"])
     frames["Orders"] = df_orders
 
-    df_stockouts = _read_upload_tsv(stockouts)
-    _validate_schema(df_stockouts, "StockOuts")
+    df_stockouts = _read_upload_file(stockouts)
+    validation = _validate_schema(df_stockouts, "StockOuts")
+    if not validation["valid"]:
+        raise HTTPException(status_code=400, detail=validation["message"])
     frames["StockOuts"] = df_stockouts
 
     # persist each table as an override
@@ -151,7 +195,77 @@ def save_table(req: SaveTableRequest):
         if col not in df.columns:
             df[col] = None
 
-    _validate_schema(df, req.name)
+    validation = _validate_schema(df, req.name)
+    if not validation["valid"]:
+        raise HTTPException(status_code=400, detail=validation["message"])
 
     set_override_table(req.name, df)
     return {"ok": True, "mode": "overrides", "rows": int(len(df))}
+
+
+@router.post("/table/upload")
+async def upload_table_file(
+    name: str,
+    file: UploadFile = File(..., description="CSV or TSV file to upload"),
+):
+    """
+    Upload a single table file (CSV or TSV) with validation.
+    Returns validation details even if invalid (for user feedback).
+    """
+    if name not in VALID_TABLES:
+        raise HTTPException(status_code=400, detail=f"Invalid table name '{name}'. Valid: {', '.join(VALID_TABLES)}")
+    
+    try:
+        df = _read_upload_file(file)
+        validation = _validate_schema(df, name)
+        
+        if validation["valid"]:
+            # Only set override if validation passes
+            set_override_table(name, df)
+            return {
+                "ok": True,
+                "mode": "overrides",
+                "rows": int(len(df)),
+                "validation": validation,
+            }
+        else:
+            # Return validation details for user feedback
+            return {
+                "ok": False,
+                "validation": validation,
+                "error": validation["message"],
+            }
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Error reading file: {str(e)}")
+
+
+@router.get("/table/schema/{name}")
+def get_table_schema(name: str):
+    """
+    Get the expected schema (required columns) for a table.
+    Useful for showing users what format is expected.
+    """
+    if name not in VALID_TABLES:
+        raise HTTPException(status_code=400, detail=f"Invalid table name '{name}'")
+    
+    required = REQUIRED_MAP[name]
+    
+    # Get sample from current data to show data types
+    bundle = get_active_bundle()
+    df = {
+        "Catalog": bundle.catalog,
+        "SKU": bundle.sku,
+        "Orders": bundle.orders,
+        "StockOuts": bundle.stockouts,
+    }[name]
+    
+    # Get sample row
+    sample_row = df.iloc[0].to_dict() if len(df) > 0 else {}
+    
+    return {
+        "table": name,
+        "required_columns": required,
+        "all_columns": df.columns.tolist(),
+        "sample_row": sample_row,
+        "row_count": len(df),
+    }

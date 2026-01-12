@@ -15,6 +15,16 @@ Vous trouverez ci-dessous la liste des workshops sur lesquels nous nous appuyons
 
 Ce projet a pour objectif de créer un dashboard interactif permettant d'analyser les performances de vente et de générer des prévisions de demande pour une entreprise de retail. L'application combine l'analyse descriptive (workshop #2) et la prévision quantitative (workshop #4) dans une interface unique et intuitive.
 
+## Description du Projet
+
+Ce projet de supply chain management propose une solution complète d'analyse et d'optimisation pour les entreprises de retail. Le développement s'est fait en deux phases :
+
+**Phase 1 - Application Streamlit (Baseline)** : Nous avons d'abord développé une application Streamlit qui sert de prototype et de référence. Cette application permet de visualiser les données, analyser les performances de vente, générer des prévisions et explorer les flux logistiques de manière interactive.
+
+**Phase 2 - Webapp Moderne** : Ensuite, nous avons développé une webapp plus puissante utilisant une architecture moderne avec FastAPI pour le backend et React pour le frontend. Cette architecture offre de meilleures performances, une meilleure scalabilité et une expérience utilisateur améliorée, tout en conservant toutes les fonctionnalités de l'application Streamlit de base.
+
+L'application permet de gérer l'ensemble de la chaîne d'approvisionnement : de l'analyse des ventes à l'optimisation des stocks, en passant par la prévision de la demande, l'analyse des ruptures de stock et l'évaluation de la performance des fournisseurs.
+
 ## Fonctionnalités Principales
 
 ### 1. **Import et Validation des Données**
@@ -41,7 +51,33 @@ Ce projet a pour objectif de créer un dashboard interactif permettant d'analyse
 - Sélection intuitive de SKU avec informations détaillées
 - Configuration de l'horizon de prévision (1 à 12 semaines)
 - Visualisation claire avec distinction historique/prévision
-- Algorithme de prévision basé sur moyenne mobile
+- Prévision probabiliste avec intervalles de confiance (Monte Carlo)
+- Support de la saisonnalité et lissage exponentiel
+
+### 5. **Carte des Flux Logistiques**
+- Visualisation 3D des flux entre fournisseurs et magasins
+- Représentation des stocks en temps réel
+- Filtrage par période et top N des flux les plus importants
+
+### 6. **Analyse des Ruptures de Stock** 
+- Analyse complète des ruptures de stock (fréquence, durée, SKUs affectés)
+- Estimation de l'impact sur le revenu
+- Identification des SKUs à risque
+- Visualisation des tendances temporelles
+
+### 7. **Optimisation de l'Inventaire**
+- Calcul automatique du stock de sécurité basé sur l'incertitude des prévisions
+- Recommandations de points de réapprovisionnement (ROP)
+- Analyse ABC pour classifier les SKUs par valeur
+- Calcul des jours d'inventaire (DOI)
+- Alertes pour les stocks critiques
+
+### 8. **Performance des Fournisseurs**
+- Métriques de performance complètes (revenu, commandes, fiabilité)
+- Analyse des délais d'approvisionnement
+- Classement des fournisseurs par score global
+- Identification des risques fournisseurs
+- Indicateurs de fiabilité et de variabilité
 
 ## Installation et Configuration
 
@@ -59,13 +95,21 @@ Ce projet a pour objectif de créer un dashboard interactif permettant d'analyse
 ###  Structure du Projet
   ```text
   supply-chain-project/
-  └── workshop/
+  └── Workshop/
   ├── src/
-  │ ├── app.py
-  │ ├── data_loader.py
-  │ ├── analysis_service.py
-  │ └── forecast_service.py
-  ├── files/
+  │ ├── app.py                    # Application Streamlit (baseline)
+  │ ├── data_loader.py            # Chargement et validation des données
+  │ ├── analysis_service.py       # Services d'analyse (KPIs, ABC, etc.)
+  │ ├── forecast_service.py       # Services de prévision
+  │ └── webapp/                   # Webapp moderne (FastAPI + React)
+  │     ├── backend/              # API FastAPI
+  │     │   ├── main.py
+  │     │   └── routes/           # Routes API par domaine
+  │     └── frontend/              # Interface React
+  │         └── src/
+  │             ├── pages/        # Pages de l'application
+  │             └── components/  # Composants réutilisables
+  ├── files/                      # Données TSV
   │ ├── Catalog.tsv
   │ ├── SKU.tsv
   │ ├── Orders.tsv
@@ -73,8 +117,29 @@ Ce projet a pour objectif de créer un dashboard interactif permettant d'analyse
   ├── README.md
   └── requirements.txt
   ```
+
 ## Lancement de l'application
 
-### Depuis le dossier src/ avec le chemin complet
+### Application Streamlit (Baseline)
+
+Depuis le dossier `Workshop/src/` :
   ```bash
   streamlit run app.py
+  ```
+
+### Webapp Moderne (FastAPI + React)
+
+**Backend (FastAPI)** :
+  ```bash
+  cd Workshop/src/webapp/backend
+  uvicorn main:app --reload --port 8000
+  ```
+
+**Frontend (React)** :
+  ```bash
+  cd Workshop/src/webapp/frontend
+  npm install
+  npm run dev
+  ```
+
+L'application sera accessible sur `http://localhost:5173` (frontend) et l'API sur `http://localhost:8000`.

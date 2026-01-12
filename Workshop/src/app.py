@@ -7,7 +7,22 @@ import altair as alt
 import pydeck as pdk
 import numpy as np
 from src.data_loader import *
-from src.analysis_service import compute_global_kpis, get_top_items_by_revenue, get_global_sales_time_series
+from src.analysis_service import (
+    compute_global_kpis, 
+    get_top_items_by_revenue, 
+    get_global_sales_time_series,
+    compute_stockout_kpis,
+    get_stockout_time_series,
+    get_top_stockout_skus,
+    estimate_stockout_revenue_impact,
+    compute_abc_analysis,
+    calculate_days_of_inventory,
+    get_inventory_optimization_recommendations,
+    analyze_supplier_performance,
+    calculate_supplier_lead_times,
+    get_supplier_ranking,
+    get_supplier_risk_indicators,
+)
 from src.forecast_service import get_sku_forecast
 from src.forecast_service import probabilistic_forecast
 from src.location_helper import *
@@ -59,7 +74,7 @@ st.set_page_config(layout = "wide")
 load_css() # added this line to load a custom CSS
 st.sidebar.title("Navigation")
 
-pages = ["Import des données", "Data", "Dashboard", "Top Items", "Prévisions SKU", "Carte des Flux"]
+pages = ["Import des données", "Data", "Dashboard", "Top Items", "Prévisions SKU", "Carte des Flux", "Analyse des Ruptures", "Optimisation Inventaire", "Performance Fournisseurs"]
 
 page = st.sidebar.radio("Aller à la page :", pages)
 # --- Show which data source is active ---
@@ -641,5 +656,193 @@ elif page == "Data":
             refresh_active_data()
             st.warning("Retour aux TSV internes.")
             st.rerun()
+
+elif page == "Analyse des Ruptures":
+    render_shell("Analyse des Ruptures", "Stockout Analysis & Impact")
+    st.title("Analyse des Ruptures de Stock")
+
+    if st.session_state["data"] is None:
+        st.warning("Veuillez d'abord charger les données sur la page 'Import des données'.")
+    else:
+        data = st.session_state["data"]
+
+        # KPIs
+        stockout_kpis = compute_stockout_kpis(data)
+        
+        st.header("Indicateurs Clés")
+        cols = st.columns(6)
+        cols[0].metric("Jours de Rupture Total", f"{stockout_kpis['total_stockout_days']}")
+        cols[1].metric("SKUs Affectés", f"{stockout_kpis['unique_skus_with_stockouts']}")
+        cols[2].metric("Durée Moyenne", f"{stockout_kpis['avg_stockout_duration']:.1f} jours")
+        cols[3].metric("Durée Max", f"{stockout_kpis['max_stockout_duration']} jours")
+        cols[4].metric("Événements de Rupture", f"{stockout_kpis['stockout_frequency']}")
+
+        # Revenue impact
+        revenue_impact = estimate_stockout_revenue_impact(data)
+        total_lost = revenue_impact["estimated_lost_revenue"].sum() if len(revenue_impact) > 0 else 0
+        cols[5].metric("Revenu Perdu Estimé", f"{total_lost:.2f} €", delta=None)
+
+        st.divider()
+
+        # Time series
+        st.header("Tendances des Ruptures dans le Temps")
+        freq_map = {"Semaine": "W", "Mois": "M"}
+        choix_freq = st.selectbox("Agrégées par:", freq_map.keys(), key="stockout_freq")
+        freq_code = freq_map[choix_freq]
+
+        ts_data = get_stockout_time_series(data, freq=freq_code)
+        
+        if not ts_data.empty:
+            col1, col2 = st.columns(2)
+            with col1:
+                st.subheader("Jours de Rupture")
+                st.line_chart(ts_data.set_index("period")["stockout_days"])
+            with col2:
+                st.subheader("SKUs Uniques en Rupture")
+                st.line_chart(ts_data.set_index("period")["unique_skus"])
+
+        st.divider()
+
+        # Top stockout SKUs
+        st.header("Top SKUs par Fréquence de Rupture")
+        top_n_stockout = st.slider("Afficher le Top N :", min_value=5, max_value=50, value=10, key="top_stockout_n")
+        
+        top_stockout_df = get_top_stockout_skus(data, n=top_n_stockout)
+        st.dataframe(top_stockout_df, width="stretch")
+
+        st.divider()
+
+        # Revenue impact
+        st.header("Impact sur le Revenu")
+        st.info("💰 Estimation du revenu perdu basée sur les ventes moyennes quotidiennes pendant les périodes sans rupture.")
+        
+        if len(revenue_impact) > 0:
+            top_impact = revenue_impact.head(20)
+            st.dataframe(top_impact, width="stretch")
+            
+            st.subheader("Résumé")
+            col1, col2, col3 = st.columns(3)
+            col1.metric("SKUs avec Impact", len(revenue_impact))
+            col2.metric("Revenu Perdu Total", f"{total_lost:.2f} €")
+            col3.metric("Revenu Perdu Moyen par SKU", f"{total_lost / len(revenue_impact):.2f} €" if len(revenue_impact) > 0 else "0 €")
+        else:
+            st.info("Aucune donnée d'impact sur le revenu disponible.")
+
+elif page == "Optimisation Inventaire":
+    render_shell("Optimisation Inventaire", "Safety Stock & Reorder Points")
+    st.title("Optimisation de l'Inventaire")
+
+    if st.session_state["data"] is None:
+        st.warning("Veuillez d'abord charger les données sur la page 'Import des données'.")
+    else:
+        data = st.session_state["data"]
+
+        # Parameters
+        col1, col2 = st.columns(2)
+        with col1:
+            lead_time = st.number_input("Délai d'approvisionnement (jours):", min_value=1, max_value=90, value=7)
+        with col2:
+            service_level = st.selectbox("Niveau de service:", [0.90, 0.95, 0.99], index=1, format_func=lambda x: f"{int(x*100)}%")
+
+        st.divider()
+
+        # ABC Analysis
+        st.header("Analyse ABC")
+        abc_df = compute_abc_analysis(data)
+        abc_counts = abc_df["abc_class"].value_counts()
+        
+        cols = st.columns(3)
+        cols[0].metric("Classe A (80% CA)", f"{abc_counts.get('A', 0)} SKUs")
+        cols[1].metric("Classe B (15% CA)", f"{abc_counts.get('B', 0)} SKUs")
+        cols[2].metric("Classe C (5% CA)", f"{abc_counts.get('C', 0)} SKUs")
+        
+        st.dataframe(abc_df.head(20), width="stretch")
+
+        st.divider()
+
+        # Days of Inventory
+        st.header("Jours d'Inventaire (DOI)")
+        doi_df = calculate_days_of_inventory(data)
+        status_counts = doi_df["status"].value_counts()
+        
+        cols = st.columns(len(status_counts))
+        for idx, (status, count) in enumerate(status_counts.items()):
+            cols[idx].metric(status, f"{count} SKUs")
+        
+        st.dataframe(doi_df.head(30), width="stretch")
+
+        st.divider()
+
+        # Recommendations
+        st.header("Recommandations d'Optimisation")
+        st.info(f"💡 Calculs basés sur un délai de {lead_time} jours et un niveau de service de {int(service_level*100)}%")
+        
+        recommendations = get_inventory_optimization_recommendations(data, lead_time_days=lead_time, service_level=service_level)
+        
+        # Filter urgent items
+        urgent = recommendations[recommendations["current_status"].isin(["Out of Stock", "Below ROP"])]
+        
+        if len(urgent) > 0:
+            st.warning(f"⚠️ {len(urgent)} articles nécessitent une action urgente!")
+            st.dataframe(urgent[["SKU", "Ref", "Brand", "Loc", "StockOnHand", "reorder_point", "current_status", "recommendation"]], width="stretch")
+        
+        st.subheader("Toutes les Recommandations")
+        st.dataframe(recommendations[["SKU", "Ref", "Brand", "Loc", "StockOnHand", "safety_stock", "reorder_point", "current_status", "abc_class", "recommendation"]], width="stretch")
+
+elif page == "Performance Fournisseurs":
+    render_shell("Performance Fournisseurs", "Supplier Performance & Risk")
+    st.title("Performance des Fournisseurs")
+
+    if st.session_state["data"] is None:
+        st.warning("Veuillez d'abord charger les données sur la page 'Import des données'.")
+    else:
+        data = st.session_state["data"]
+
+        # Performance metrics
+        perf_df = analyze_supplier_performance(data)
+        ranking_df = get_supplier_ranking(data)
+        risk_df = get_supplier_risk_indicators(data)
+        lead_times_df = calculate_supplier_lead_times(data)
+
+        st.header("Indicateurs Clés")
+        cols = st.columns(4)
+        cols[0].metric("Nombre de Fournisseurs", len(perf_df))
+        cols[1].metric("Revenu Total", f"{perf_df['total_revenue'].sum():.2f} €")
+        if len(ranking_df) > 0:
+            top = ranking_df.iloc[0]
+            cols[2].metric("Meilleur Fournisseur", top["Supplier"])
+            cols[3].metric("Score Global", f"{top['overall_score']*100:.1f}%")
+
+        st.divider()
+
+        # Risk alerts
+        high_risk = risk_df[risk_df["risk_level"].isin(["High", "Medium"])]
+        if len(high_risk) > 0:
+            st.warning(f"⚠️ {len(high_risk)} fournisseurs à risque élevé/moyen")
+            st.dataframe(high_risk[["Supplier", "risk_level", "risk_score", "risk_factors"]], width="stretch")
+
+        st.divider()
+
+        # Ranking
+        st.header("Classement des Fournisseurs")
+        st.dataframe(ranking_df, width="stretch")
+
+        st.divider()
+
+        # Performance details
+        st.header("Détails de Performance")
+        st.dataframe(perf_df, width="stretch")
+
+        st.divider()
+
+        # Lead times
+        st.header("Analyse des Délais d'Approvisionnement")
+        st.dataframe(lead_times_df, width="stretch")
+
+        st.divider()
+
+        # Risk analysis
+        st.header("Analyse des Risques")
+        st.dataframe(risk_df, width="stretch")
 
 
