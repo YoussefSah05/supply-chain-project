@@ -10,6 +10,7 @@ const AuthContext = createContext({
   addUser: () => {},
   updateUser: () => {},
   removeUser: () => {},
+  getIdentity: () => null,
 });
 
 const STORAGE_KEYS = {
@@ -20,36 +21,11 @@ const STORAGE_KEYS = {
 const DEFAULT_PASSWORD = "SupplyChain2024!";
 
 const DEFAULT_USERS = [
-  {
-    id: "user-admin",
-    name: "Alex Admin",
-    email: "admin@supplychain.io",
-    role: "admin",
-  },
-  {
-    id: "user-manager",
-    name: "Maya Manager",
-    email: "manager@supplychain.io",
-    role: "manager",
-  },
-  {
-    id: "user-employee",
-    name: "Eli Employee",
-    email: "employee@supplychain.io",
-    role: "employee",
-  },
-  {
-    id: "user-intern",
-    name: "Ivy Intern",
-    email: "intern@supplychain.io",
-    role: "intern",
-  },
-  {
-    id: "user-visitor",
-    name: "Victor Visitor",
-    email: "visitor@supplychain.io",
-    role: "visitor",
-  },
+  { id: "user-admin", name: "Alex Admin", email: "admin@supplychain.io", role: "admin" },
+  { id: "user-manager", name: "Maya Manager", email: "manager@supplychain.io", role: "manager" },
+  { id: "user-employee", name: "Eli Employee", email: "employee@supplychain.io", role: "employee" },
+  { id: "user-intern", name: "Ivy Intern", email: "intern@supplychain.io", role: "intern" },
+  { id: "user-visitor", name: "Victor Visitor", email: "visitor@supplychain.io", role: "visitor" },
 ];
 
 function bufferToBase64(buffer) {
@@ -77,23 +53,15 @@ async function hashPassword(password, saltBase64) {
 
   const encoder = new TextEncoder();
   const salt = saltBase64 ? base64ToBuffer(saltBase64) : crypto.getRandomValues(new Uint8Array(16));
-  const keyMaterial = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"]
-  );
+  const keyMaterial = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, [
+    "deriveBits",
+  ]);
   const derivedBits = await crypto.subtle.deriveBits(
-    {
-      name: "PBKDF2",
-      salt,
-      iterations: 100000,
-      hash: "SHA-256",
-    },
+    { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
     keyMaterial,
     256
   );
+
   return {
     hash: bufferToBase64(derivedBits),
     salt: bufferToBase64(salt),
@@ -142,6 +110,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // initial load
   useEffect(() => {
     let active = true;
     (async () => {
@@ -171,14 +140,19 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  // persist users + current user
   useEffect(() => {
     if (!users.length) return;
     localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
+
     if (user) {
       localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.currentUser);
     }
   }, [users, user]);
 
+  // if the current user was deleted, log out
   useEffect(() => {
     if (!user) return;
     const exists = users.some((u) => u.id === user.id);
@@ -190,23 +164,19 @@ export function AuthProvider({ children }) {
 
   const signIn = async (email, password) => {
     const found = users.find((u) => u.email.toLowerCase() === email.toLowerCase()) ?? null;
-    if (!found) {
-      return { ok: false, error: "No account found for that email." };
-    }
+    if (!found) return { ok: false, error: "No account found for that email." };
 
     const { hash } = await hashPassword(password, found.passwordSalt);
-    if (hash !== found.passwordHash) {
-      return { ok: false, error: "Incorrect password." };
-    }
+    if (hash !== found.passwordHash) return { ok: false, error: "Incorrect password." };
 
     setUser(found);
-    localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(found));
+    // localStorage will be updated by the effect
     return { ok: true };
   };
 
   const signOut = () => {
     setUser(null);
-    localStorage.removeItem(STORAGE_KEYS.currentUser);
+    // localStorage will be updated by the effect
   };
 
   const addUser = async (payload) => {
@@ -245,6 +215,7 @@ export function AuthProvider({ children }) {
         };
       })
     );
+
     if (user?.id === id) {
       setUser((prevUser) => (prevUser ? { ...prevUser, ...rest } : prevUser));
     }
@@ -252,6 +223,11 @@ export function AuthProvider({ children }) {
 
   const removeUser = (id) => {
     setUsers((prev) => prev.filter((u) => u.id !== id));
+  };
+
+  const getIdentity = () => {
+    if (!user) return null;
+    return { id: user.id, email: user.email, role: user.role, name: user.name };
   };
 
   const value = useMemo(
@@ -264,6 +240,7 @@ export function AuthProvider({ children }) {
       addUser,
       updateUser,
       removeUser,
+      getIdentity,
       roleDetails: ROLE_DETAILS,
     }),
     [user, users, loading]

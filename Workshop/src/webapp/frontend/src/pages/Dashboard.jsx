@@ -17,7 +17,6 @@ function useEChart(option, deps) {
     const chart = echarts.init(ref.current);
     chart.setOption(option);
 
-    // keep chart responsive
     const onResize = () => chart.resize();
     window.addEventListener("resize", onResize);
 
@@ -33,36 +32,97 @@ function useEChart(option, deps) {
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const roleDetails = getRoleDetails(user?.role);
-  const accessLevel = roleDetails.accessLevel;
+
+  // Safe fallback (prevents blank screen on missing mapping)
+  const roleDetails = getRoleDetails(user?.role) ?? getRoleDetails("visitor");
+  const accessLevel = roleDetails?.accessLevel ?? "kpi";
+
   const canSeeCharts = accessLevel === "full" || accessLevel === "limited";
   const canSeeRevenueMix = accessLevel === "full";
   const showNotice = accessLevel === "restricted" || accessLevel === "kpi";
-  const [mode, setMode] = useState("embedded"); // backend data mode
-  const [kpis, setKpis] = useState(null);       // global KPI numbers
-  const [freq, setFreq] = useState("W");        // weekly / monthly
-  const [ts, setTs] = useState([]);              // sales timeseries
-  const [topItems, setTopItems] = useState([]);  // top revenue items
+
+  const [mode, setMode] = useState("embedded");
+  const [kpis, setKpis] = useState(null);
+  const [freq, setFreq] = useState("W");
+  const [chartType, setChartType] = useState("line");
+  const [ts, setTs] = useState([]);
+  const [topItems, setTopItems] = useState([]);
   const [err, setErr] = useState("");
 
-  // Load dashboard data, refetch when aggregation frequency changes
   useEffect(() => {
-    (async () => {
-      try {
-        setErr("");
-        const m = await api.mode();
-        setMode(m.mode);
+    let active = true;
 
-        setKpis(await api.globalKpis());
-        setTs(await api.salesTimeseries(freq));
-        setTopItems(await api.topItems(6));
-      } catch (e) {
-        setErr(String(e));
+    (async () => {
+      setErr("");
+
+      const baseResults = await Promise.allSettled([api.mode(), api.globalKpis()]);
+      const [modeResult, kpisResult] = baseResults;
+
+      if (!active) return;
+
+      if (modeResult.status === "fulfilled") {
+        setMode(modeResult.value.mode);
+      } else {
+        console.warn("Dashboard mode load failed:", modeResult.reason);
+      }
+
+      if (kpisResult.status === "fulfilled") {
+        setKpis(kpisResult.value);
+      } else {
+        console.error("Dashboard KPI load failed:", kpisResult.reason);
+        setErr(kpisResult.reason?.message ? kpisResult.reason.message : String(kpisResult.reason));
+        return;
+      }
+
+      if (canSeeCharts) {
+        try {
+          const t = await api.salesTimeseries(freq);
+          if (!active) return;
+          const normalized = Array.isArray(t)
+            ? t
+                .map((row) => ({
+                  t: row?.t ?? row?.period ?? row?.date ?? row?.time ?? null,
+                  revenue: row?.revenue ?? row?.total_revenue ?? row?.totalRevenue ?? 0,
+                  units: row?.units ?? row?.total_units ?? row?.totalUnits ?? 0,
+                }))
+                .filter((row) => row.t)
+            : [];
+          setTs(normalized);
+        } catch (e) {
+          console.warn("Dashboard timeseries load failed:", e);
+          if (!active) return;
+          setTs([]);
+        }
+      } else {
+        setTs([]);
+      }
+
+      if (canSeeRevenueMix) {
+        try {
+          const top = await api.topItems(6);
+          if (!active) return;
+          const normalized = Array.isArray(top)
+            ? top.map((row) => ({
+                sku: row?.sku ?? row?.Ref ?? row?.ref ?? row?.SKU ?? "Unknown",
+                revenue: row?.revenue ?? row?.total_revenue ?? row?.totalRevenue ?? 0,
+              }))
+            : [];
+          setTopItems(normalized);
+        } catch (e) {
+          console.warn("Dashboard top items load failed:", e);
+          if (!active) return;
+          setTopItems([]);
+        }
+      } else {
+        setTopItems([]);
       }
     })();
-  }, [freq]);
 
-  // Sales over time chart (revenue + units)
+    return () => {
+      active = false;
+    };
+  }, [freq, canSeeCharts, canSeeRevenueMix]);
+
   const chartRef = useEChart(
     useMemo(
       () => ({
@@ -74,16 +134,15 @@ export default function Dashboard() {
           { type: "value", name: "Units" },
         ],
         series: [
-          { name: "Revenue", type: "line", data: ts.map((d) => d.revenue) },
-          { name: "Units", type: "line", yAxisIndex: 1, data: ts.map((d) => d.units) },
+          { name: "Revenue", type: chartType, data: ts.map((d) => d.revenue) },
+          { name: "Units", type: chartType, yAxisIndex: 1, data: ts.map((d) => d.units) },
         ],
       }),
-      [ts]
+      [ts, chartType]
     ),
-    [ts]
+    [ts, chartType]
   );
 
-  // Revenue mix chart
   const mixRef = useEChart(
     useMemo(
       () => ({
@@ -103,6 +162,13 @@ export default function Dashboard() {
 
   return (
     <>
+      {err ? (
+        <div className="card" style={{ marginBottom: 16 }}>
+          <div className="cardTitle">Dashboard error</div>
+          <div className="notice">{err}</div>
+        </div>
+      ) : null}
+
       <div className="grid stats">
         <div className="card statCard">
           <div className="cardTitle">Revenue</div>
@@ -149,6 +215,36 @@ export default function Dashboard() {
       {canSeeCharts ? (
         <div className="card" style={{ marginTop: 16 }}>
           <div className="cardTitle">Sales Over Time</div>
+          <div className="row" style={{ marginBottom: 12 }}>
+            <div className="formRow" style={{ minWidth: 180 }}>
+              <label className="formLabel" htmlFor="trend-frequency">
+                Trend Frequency
+              </label>
+              <select
+                id="trend-frequency"
+                className="select"
+                value={freq}
+                onChange={(event) => setFreq(event.target.value)}
+              >
+                <option value="W">Weekly</option>
+                <option value="M">Monthly</option>
+              </select>
+            </div>
+            <div className="formRow" style={{ minWidth: 180 }}>
+              <label className="formLabel" htmlFor="trend-chart">
+                Chart Style
+              </label>
+              <select
+                id="trend-chart"
+                className="select"
+                value={chartType}
+                onChange={(event) => setChartType(event.target.value)}
+              >
+                <option value="line">Line</option>
+                <option value="bar">Bar</option>
+              </select>
+            </div>
+          </div>
           <div style={{ height: 360 }} ref={chartRef} />
         </div>
       ) : null}
