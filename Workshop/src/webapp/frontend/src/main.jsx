@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import "./styles/app.css";
 
+import { AuthProvider, useAuth } from "./AuthContext.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import DataManager from "./pages/DataManager.jsx";
 import TopItems from "./pages/TopItems.jsx";
@@ -11,6 +12,10 @@ import FlowsMap from "./pages/FlowsMap.jsx";
 import Stockouts from "./pages/Stockouts.jsx";
 import Inventory from "./pages/Inventory.jsx";
 import Suppliers from "./pages/Suppliers.jsx";
+import Login from "./pages/Login.jsx";
+import UserManagement from "./pages/UserManagement.jsx";
+import AccessDenied from "./pages/AccessDenied.jsx";
+import { canAccessRoute, getRoleDetails } from "./utils/roles.js";
 
 // shared SKU state so the selection survives when switching pages
 export const SkuContext = createContext({
@@ -18,8 +23,27 @@ export const SkuContext = createContext({
   setSku: () => {},
 });
 
+const NAV_ITEMS = [
+  { key: "dashboard", label: "Dashboard", path: "/" },
+  { key: "data", label: "Data Manager", path: "/data" },
+  { key: "top-items", label: "Top Items", path: "/top-items" },
+  { key: "forecast", label: "Forecast", path: "/forecast" },
+  { key: "flows", label: "Flows Map", path: "/flows" },
+  { key: "stockouts", label: "Stockouts", path: "/stockouts" },
+  { key: "inventory", label: "Inventory", path: "/inventory" },
+  { key: "suppliers", label: "Suppliers", path: "/suppliers" },
+  { key: "users", label: "User Management", path: "/users" },
+];
+
+function ProtectedRoute({ allow, children }) {
+  if (!allow) return <AccessDenied />;
+  return children;
+}
+
 function Layout() {
   const [sku, setSku] = useState("");
+  const { user, signOut } = useAuth();
+  const roleDetails = getRoleDetails(user?.role);
 
   // memo so the provider value doesn't change on every render
   const ctxValue = useMemo(() => ({ sku, setSku }), [sku]);
@@ -41,30 +65,16 @@ function Layout() {
               <div className="navSectionLabel">Navigation</div>
               <nav className="nav">
                 {/* className is controlled manually so we can reuse our CSS "active" class */}
-                <NavLink to="/" end className={({ isActive }) => (isActive ? "active" : "")}>
-                  Dashboard
-                </NavLink>
-                <NavLink to="/data" className={({ isActive }) => (isActive ? "active" : "")}>
-                  Data Manager
-                </NavLink>
-                <NavLink to="/top-items" className={({ isActive }) => (isActive ? "active" : "")}>
-                  Top Items
-                </NavLink>
-                <NavLink to="/forecast" className={({ isActive }) => (isActive ? "active" : "")}>
-                  Forecast
-                </NavLink>
-                <NavLink to="/flows" className={({ isActive }) => (isActive ? "active" : "")}>
-                  Flows Map
-                </NavLink>
-                <NavLink to="/stockouts" className={({ isActive }) => (isActive ? "active" : "")}>
-                  Stockouts
-                </NavLink>
-                <NavLink to="/inventory" className={({ isActive }) => (isActive ? "active" : "")}>
-                  Inventory
-                </NavLink>
-                <NavLink to="/suppliers" className={({ isActive }) => (isActive ? "active" : "")}>
-                  Suppliers
-                </NavLink>
+                {NAV_ITEMS.filter((item) => canAccessRoute(user?.role, item.key)).map((item) => (
+                  <NavLink
+                    key={item.key}
+                    to={item.path}
+                    end={item.path === "/"}
+                    className={({ isActive }) => (isActive ? "active" : "")}
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
               </nav>
             </div>
           </div>
@@ -76,6 +86,17 @@ function Layout() {
                 <div className="statusValue">All systems nominal</div>
               </div>
               <div className="statusDot" />
+            </div>
+
+            <div className="profileCard">
+              <div>
+                <div className="statusLabel">Signed in as</div>
+                <div className="statusValue">{user?.name ?? "Guest"}</div>
+                <div className="muted">{roleDetails.label}</div>
+              </div>
+              <button className="button ghost" onClick={signOut} type="button">
+                Sign out
+              </button>
             </div>
 
             {/* just a quick reminder of where the backend is running */}
@@ -101,14 +122,79 @@ function Layout() {
           <div className="mainBody">
             {/* routes stay inside Layout so sidebar/topbar stay fixed */}
             <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/data" element={<DataManager />} />
-              <Route path="/top-items" element={<TopItems />} />
-              <Route path="/forecast" element={<Forecast />} />
-              <Route path="/flows" element={<FlowsMap />} />
-              <Route path="/stockouts" element={<Stockouts />} />
-              <Route path="/inventory" element={<Inventory />} />
-              <Route path="/suppliers" element={<Suppliers />} />
+              <Route
+                path="/"
+                element={
+                  <ProtectedRoute allow={canAccessRoute(user?.role, "dashboard")}>
+                    <Dashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/data"
+                element={
+                  <ProtectedRoute allow={canAccessRoute(user?.role, "data")}>
+                    <DataManager />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/top-items"
+                element={
+                  <ProtectedRoute allow={canAccessRoute(user?.role, "top-items")}>
+                    <TopItems />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/forecast"
+                element={
+                  <ProtectedRoute allow={canAccessRoute(user?.role, "forecast")}>
+                    <Forecast />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/flows"
+                element={
+                  <ProtectedRoute allow={canAccessRoute(user?.role, "flows")}>
+                    <FlowsMap />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/stockouts"
+                element={
+                  <ProtectedRoute allow={canAccessRoute(user?.role, "stockouts")}>
+                    <Stockouts />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/inventory"
+                element={
+                  <ProtectedRoute allow={canAccessRoute(user?.role, "inventory")}>
+                    <Inventory />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/suppliers"
+                element={
+                  <ProtectedRoute allow={canAccessRoute(user?.role, "suppliers")}>
+                    <Suppliers />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/users"
+                element={
+                  <ProtectedRoute allow={canAccessRoute(user?.role, "users")}>
+                    <UserManagement />
+                  </ProtectedRoute>
+                }
+              />
+              <Route path="/access-denied" element={<AccessDenied />} />
             </Routes>
           </div>
         </main>
@@ -117,9 +203,37 @@ function Layout() {
   );
 }
 
+function AppShell() {
+  const { user, loading } = useAuth();
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route
+        path="/*"
+        element={
+          loading ? (
+            <div className="authShell">
+              <div className="authCard">
+                <div className="cardTitle">Loading access control</div>
+                <div className="notice">Preparing your session...</div>
+              </div>
+            </div>
+          ) : user ? (
+            <Layout />
+          ) : (
+            <Login />
+          )
+        }
+      />
+    </Routes>
+  );
+}
+
 // app entry point
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter>
-    <Layout />
+    <AuthProvider>
+      <AppShell />
+    </AuthProvider>
   </BrowserRouter>
 );

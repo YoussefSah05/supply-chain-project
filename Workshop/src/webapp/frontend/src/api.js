@@ -1,20 +1,70 @@
 // Central place for all frontend → backend calls
 const API_BASE = "http://127.0.0.1:8000/api";
 
-// GET helper: throws backend text as error when status != 2xx
+// MUST match AuthContext STORAGE_KEYS.currentUser
+const CURRENT_USER_KEY = "sc_current_user";
+
+function getCurrentUserFromStorage() {
+  try {
+    const raw = localStorage.getItem(CURRENT_USER_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+function buildHeaders(extra = {}) {
+  const user = getCurrentUserFromStorage();
+
+  // Optional identity headers: useful for debugging and for lightweight RBAC
+  // If your backend ignores them, it won't break anything.
+  const identityHeaders = user
+    ? {
+        "X-User-Id": user.id ?? "",
+        "X-User-Email": user.email ?? "",
+        "X-User-Role": user.role ?? "",
+      }
+    : {};
+
+  return { ...identityHeaders, ...extra };
+}
+
+async function readError(res) {
+  const contentType = res.headers.get("content-type") || "";
+  try {
+    if (contentType.includes("application/json")) {
+      const data = await res.json();
+      return data?.error || data?.message || JSON.stringify(data);
+    }
+    return await res.text();
+  } catch {
+    return `HTTP ${res.status}`;
+  }
+}
+
+// GET helper
 async function apiGet(path) {
-  const res = await fetch(`${API_BASE}${path}`);
-  if (!res.ok) throw new Error(await res.text());
+  const res = await fetch(`${API_BASE}${path}`, {
+    method: "GET",
+    credentials: "include",
+    headers: buildHeaders(),
+  });
+
+  if (!res.ok) throw new Error(await readError(res));
   return await res.json();
 }
 
-// POST helper for multipart/form-data uploads (no JSON header on purpose)
+// POST helper for multipart/form-data uploads
 async function apiPost(path, body) {
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
+    credentials: "include",
+    headers: buildHeaders(),
     body,
   });
-  if (!res.ok) throw new Error(await res.text());
+
+  if (!res.ok) throw new Error(await readError(res));
   return await res.json();
 }
 
@@ -22,10 +72,12 @@ async function apiPost(path, body) {
 async function apiPostJson(path, body) {
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    headers: buildHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(await res.text());
+
+  if (!res.ok) throw new Error(await readError(res));
   return await res.json();
 }
 
@@ -57,7 +109,8 @@ export const api = {
   // Data manager endpoints
   resetData: () => apiPost("/data/reset"),
   uploadAll: (formData) => apiPost("/data/upload", formData),
-  uploadTableFile: (name, formData) => apiPost(`/data/table/upload?name=${encodeURIComponent(name)}`, formData),
+  uploadTableFile: (name, formData) =>
+    apiPost(`/data/table/upload?name=${encodeURIComponent(name)}`, formData),
   getTableSchema: (name) => apiGet(`/data/table/schema/${encodeURIComponent(name)}`),
   mode: () => apiGet("/data/mode"),
   getDateRange: () => apiGet("/kpis/date-range"),

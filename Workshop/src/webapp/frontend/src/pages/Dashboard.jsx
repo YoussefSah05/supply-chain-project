@@ -2,8 +2,10 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as echarts from "echarts";
+import { useAuth } from "../AuthContext.jsx";
 import { api } from "../api.js";
 import { formatCompact } from "../utils/format.js";
+import { getRoleDetails } from "../utils/roles.js";
 
 // Small helper hook to bind an ECharts instance to a ref
 function useEChart(option, deps) {
@@ -15,7 +17,6 @@ function useEChart(option, deps) {
     const chart = echarts.init(ref.current);
     chart.setOption(option);
 
-    // keep chart responsive
     const onResize = () => chart.resize();
     window.addEventListener("resize", onResize);
 
@@ -30,125 +31,147 @@ function useEChart(option, deps) {
 }
 
 export default function Dashboard() {
-  const [mode, setMode] = useState("embedded"); // backend data mode
-  const [kpis, setKpis] = useState(null);       // global KPI numbers
-  const [freq, setFreq] = useState("W");        // weekly / monthly
-  const [ts, setTs] = useState([]);              // sales timeseries
-  const [topItems, setTopItems] = useState([]);  // top revenue items
+  const { user } = useAuth();
+
+  // Safe fallback (prevents blank screen on missing mapping)
+  const roleDetails = getRoleDetails(user?.role) ?? getRoleDetails("visitor");
+  const accessLevel = roleDetails?.accessLevel ?? "kpi";
+
+  const canSeeCharts = accessLevel === "full" || accessLevel === "limited";
+  const canSeeRevenueMix = accessLevel === "full";
+  const showNotice = accessLevel === "restricted" || accessLevel === "kpi";
+
+  const [mode, setMode] = useState("embedded");
+  const [kpis, setKpis] = useState(null);
+  const [freq, setFreq] = useState("W");
+  const [chartType, setChartType] = useState("line");
+  const [ts, setTs] = useState([]);
+  const [topItems, setTopItems] = useState([]);
   const [err, setErr] = useState("");
 
-  // Load dashboard data, refetch when aggregation frequency changes
   useEffect(() => {
-    (async () => {
-      try {
-        setErr("");
-        const m = await api.mode();
-        setMode(m.mode);
+    let active = true;
 
-        setKpis(await api.globalKpis());
-        setTs(await api.salesTimeseries(freq));
-        setTopItems(await api.topItems(6));
-      } catch (e) {
-        setErr(String(e));
+    (async () => {
+      setErr("");
+
+      const baseResults = await Promise.allSettled([api.mode(), api.globalKpis()]);
+      const [modeResult, kpisResult] = baseResults;
+
+      if (!active) return;
+
+      if (modeResult.status === "fulfilled") {
+        setMode(modeResult.value.mode);
+      } else {
+        console.warn("Dashboard mode load failed:", modeResult.reason);
+      }
+
+      if (kpisResult.status === "fulfilled") {
+        setKpis(kpisResult.value);
+      } else {
+        console.error("Dashboard KPI load failed:", kpisResult.reason);
+        setErr(kpisResult.reason?.message ? kpisResult.reason.message : String(kpisResult.reason));
+        return;
+      }
+
+      if (canSeeCharts) {
+        try {
+          const t = await api.salesTimeseries(freq);
+          if (!active) return;
+          const normalized = Array.isArray(t)
+            ? t
+                .map((row) => ({
+                  t: row?.t ?? row?.period ?? row?.date ?? row?.time ?? null,
+                  revenue: row?.revenue ?? row?.total_revenue ?? row?.totalRevenue ?? 0,
+                  units: row?.units ?? row?.total_units ?? row?.totalUnits ?? 0,
+                }))
+                .filter((row) => row.t)
+            : [];
+          setTs(normalized);
+        } catch (e) {
+          console.warn("Dashboard timeseries load failed:", e);
+          if (!active) return;
+          setTs([]);
+        }
+      } else {
+        setTs([]);
+      }
+
+      if (canSeeRevenueMix) {
+        try {
+          const top = await api.topItems(6);
+          if (!active) return;
+          const normalized = Array.isArray(top)
+            ? top.map((row) => ({
+                sku: row?.sku ?? row?.Ref ?? row?.ref ?? row?.SKU ?? "Unknown",
+                revenue: row?.revenue ?? row?.total_revenue ?? row?.totalRevenue ?? 0,
+              }))
+            : [];
+          setTopItems(normalized);
+        } catch (e) {
+          console.warn("Dashboard top items load failed:", e);
+          if (!active) return;
+          setTopItems([]);
+        }
+      } else {
+        setTopItems([]);
       }
     })();
-  }, [freq]);
 
-  // Sales over time chart (revenue + units)
-  const option = useMemo(() => {
-    return {
-      tooltip: { trigger: "axis" },
-      legend: { textStyle: { color: "rgba(255,255,255,0.75)" } },
-      xAxis: {
-        type: "category",
-        data: ts.map((r) => r.period),
-        axisLabel: { color: "rgba(255,255,255,0.65)" },
-      },
-      yAxis: [
-        { type: "value", axisLabel: { color: "rgba(255,255,255,0.65)" } },
-        { type: "value", axisLabel: { color: "rgba(255,255,255,0.65)" } },
-      ],
-      series: [
-        {
-          name: "Revenue",
-          type: "line",
-          smooth: true,
-          data: ts.map((r) => r.total_revenue),
-          yAxisIndex: 0,
-        },
-        {
-          name: "Units",
-          type: "bar",
-          data: ts.map((r) => r.total_units),
-          yAxisIndex: 1,
-        },
-      ],
-      grid: { left: 40, right: 30, top: 40, bottom: 40 },
+    return () => {
+      active = false;
     };
-  }, [ts]);
+  }, [freq, canSeeCharts, canSeeRevenueMix]);
 
-  const chartRef = useEChart(option, [option]);
+  const chartRef = useEChart(
+    useMemo(
+      () => ({
+        tooltip: { trigger: "axis" },
+        legend: { data: ["Revenue", "Units"] },
+        xAxis: { type: "category", data: ts.map((d) => d.t) },
+        yAxis: [
+          { type: "value", name: "Revenue" },
+          { type: "value", name: "Units" },
+        ],
+        series: [
+          { name: "Revenue", type: chartType, data: ts.map((d) => d.revenue) },
+          { name: "Units", type: chartType, yAxisIndex: 1, data: ts.map((d) => d.units) },
+        ],
+      }),
+      [ts, chartType]
+    ),
+    [ts, chartType]
+  );
 
-  // Revenue mix for top items
-  const mixOption = useMemo(() => {
-    if (!topItems.length) {
-      return {
-        title: {
-          text: "No items to display yet",
-          left: "center",
-          textStyle: { color: "rgba(255,255,255,0.75)" },
-        },
-      };
-    }
-
-    return {
-      tooltip: { trigger: "item" },
-      legend: {
-        bottom: 0,
-        textStyle: { color: "rgba(255,255,255,0.7)" },
-      },
-      series: [
-        {
-          name: "Top Revenue Mix",
-          type: "pie",
-          radius: ["35%", "70%"],
-          roseType: "radius",
-          data: topItems.map((item) => ({
-            value: Number(item.total_revenue ?? 0),
-            name: item.Ref,
-          })),
-        },
-      ],
-    };
-  }, [topItems]);
-
-  const mixRef = useEChart(mixOption, [mixOption]);
+  const mixRef = useEChart(
+    useMemo(
+      () => ({
+        tooltip: { trigger: "item" },
+        series: [
+          {
+            type: "pie",
+            radius: ["40%", "70%"],
+            data: topItems.map((it) => ({ name: it.sku, value: it.revenue })),
+          },
+        ],
+      }),
+      [topItems]
+    ),
+    [topItems]
+  );
 
   return (
     <>
-      <div className="headerRow">
-        <div>
-          <div className="eyebrow">Supply Chain Control Tower</div>
-          <h2 className="pageTitle">Dashboard</h2>
-          <div className="pillGroup">
-            <div className="pill">
-              Data mode: <b>{mode}</b>
-            </div>
-            <div className="pill subtle">Live KPIs & demand pulse</div>
-          </div>
+      {err ? (
+        <div className="card" style={{ marginBottom: 16 }}>
+          <div className="cardTitle">Dashboard error</div>
+          <div className="notice">{err}</div>
         </div>
+      ) : null}
 
-        <select className="select" value={freq} onChange={(e) => setFreq(e.target.value)}>
-          <option value="W">Weekly</option>
-          <option value="M">Monthly</option>
-        </select>
-      </div>
-
-      {err ? <div className="err">{err}</div> : null}
-
-      <div className="grid kpis">
+      <div className="grid stats">
         <div className="card statCard">
-          <div className="cardTitle">Total Revenue</div>
+          <div className="cardTitle">Revenue</div>
           <div className="cardValue">{kpis ? formatCompact(kpis.total_revenue) : "—"}</div>
         </div>
 
@@ -179,16 +202,65 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="card" style={{ marginTop: 16 }}>
-        <div className="cardTitle">Sales Over Time</div>
-        <div style={{ height: 360 }} ref={chartRef} />
-      </div>
+      {showNotice ? (
+        <div className="card noticeCard" style={{ marginTop: 16 }}>
+          <div className="cardTitle">Limited visibility</div>
+          <div className="notice">
+            Your profile is set to <b>{roleDetails.label}</b>. Detailed trends and mix analytics are hidden to
+            protect sensitive data.
+          </div>
+        </div>
+      ) : null}
+
+      {canSeeCharts ? (
+        <div className="card" style={{ marginTop: 16 }}>
+          <div className="cardTitle">Sales Over Time</div>
+          <div className="row" style={{ marginBottom: 12 }}>
+            <div className="formRow" style={{ minWidth: 180 }}>
+              <label className="formLabel" htmlFor="trend-frequency">
+                Trend Frequency
+              </label>
+              <select
+                id="trend-frequency"
+                className="select"
+                value={freq}
+                onChange={(event) => setFreq(event.target.value)}
+              >
+                <option value="W">Weekly</option>
+                <option value="M">Monthly</option>
+              </select>
+            </div>
+            <div className="formRow" style={{ minWidth: 180 }}>
+              <label className="formLabel" htmlFor="trend-chart">
+                Chart Style
+              </label>
+              <select
+                id="trend-chart"
+                className="select"
+                value={chartType}
+                onChange={(event) => setChartType(event.target.value)}
+              >
+                <option value="line">Line</option>
+                <option value="bar">Bar</option>
+              </select>
+            </div>
+          </div>
+          <div style={{ height: 360 }} ref={chartRef} />
+        </div>
+      ) : null}
 
       <div className="grid insights" style={{ marginTop: 16 }}>
-        <div className="card">
-          <div className="cardTitle">Revenue Mix (Top Items)</div>
-          <div className="chartShell" ref={mixRef} />
-        </div>
+        {canSeeRevenueMix ? (
+          <div className="card">
+            <div className="cardTitle">Revenue Mix (Top Items)</div>
+            <div className="chartShell" ref={mixRef} />
+          </div>
+        ) : (
+          <div className="card mutedCard">
+            <div className="cardTitle">Revenue Mix (Top Items)</div>
+            <div className="notice">Revenue mix details are available to managers and admins only.</div>
+          </div>
+        )}
 
         <div className="card">
           <div className="cardTitle">Operational Notes</div>
