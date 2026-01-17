@@ -2,24 +2,27 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict, Optional
+from pathlib import Path
 
+import threading
 import pandas as pd
 
 from src.data_loader import DataBundle, load_embedded_data, bundle_from_frames
+from src.db_service import get_default_db_path, ingest_frames_to_sqlite, load_bundle_from_sqlite
 
 
 @dataclass
 class AppState:
-    # holds the embedded data and optional user overrides
     base: DataBundle
     overrides: Optional[Dict[str, pd.DataFrame]] = None
 
-    def active_bundle(self) -> DataBundle:
-        # return base data unless overrides are active
+    db_path: Path = get_default_db_path()
+    lock: threading.Lock = threading.Lock()
+
+    def active_bundle_in_memory(self) -> DataBundle:
         if self.overrides is None:
             return self.base
 
-        # merge overrides on top of base (partial overrides allowed)
         frames = {
             "Orders": self.base.orders,
             "SKU": self.base.sku,
@@ -33,10 +36,18 @@ class AppState:
 # global application state (initialized with embedded data)
 STATE = AppState(base=load_embedded_data())
 
+_ingest = {
+    "Orders": STATE.base.orders.copy(),
+    "SKU": STATE.base.sku.copy(),
+    "Catalog": STATE.base.catalog.copy(),
+    "StockOuts": STATE.base.stockouts.copy(),
+}
+ingest_frames_to_sqlite(STATE.db_path, _ingest)
+
 
 def get_active_bundle() -> DataBundle:
     # public accessor used by all routes/services
-    return STATE.active_bundle()
+    return load_bundle_from_sqlite(STATE.db_path)
 
 
 def set_override_table(name: str, df: pd.DataFrame) -> None:
@@ -45,10 +56,29 @@ def set_override_table(name: str, df: pd.DataFrame) -> None:
         STATE.overrides = {}
     STATE.overrides[name] = df
 
+    # Rebuild full active dataset -> ingest into SQLite
+    with STATE.lock:
+        active = STATE.active_bundle_in_memory()
+        frames = {
+            "Orders": active.orders,
+            "SKU": active.sku,
+            "Catalog": active.catalog,
+            "StockOuts": active.stockouts,
+        }
+        ingest_frames_to_sqlite(STATE.db_path, frames)
+
 
 def clear_overrides() -> None:
     # drop all overrides and revert to embedded data
     STATE.overrides = None
+    with STATE.lock:
+        frames = {
+            "Orders": STATE.base.orders,
+            "SKU": STATE.base.sku,
+            "Catalog": STATE.base.catalog,
+            "StockOuts": STATE.base.stockouts,
+        }
+        ingest_frames_to_sqlite(STATE.db_path, frames)
 
 
 def has_overrides() -> bool:

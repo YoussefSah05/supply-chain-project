@@ -17,8 +17,8 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.data_loader import *
 from src.analysis_service import (
-    compute_global_kpis, 
-    get_top_items_by_revenue, 
+    compute_global_kpis,
+    get_top_items_by_revenue,
     get_global_sales_time_series,
     compute_stockout_kpis,
     get_stockout_time_series,
@@ -36,8 +36,10 @@ from src.forecast_service import get_sku_forecast
 from src.forecast_service import probabilistic_forecast
 from src.location_helper import *
 from src.layout import *
+from src.db_service import get_default_db_path, ingest_frames_to_sqlite, load_bundle_from_sqlite
 
-# Functions 
+
+# Functions
 def load_css():
     base_dir = os.path.dirname(os.path.dirname(__file__))  # project root
     path = os.path.join(base_dir, "web", "style.css")
@@ -45,15 +47,34 @@ def load_css():
         with open(path, "r", encoding="utf-8") as f:
             st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
+
+def sync_sqlite_from_frames(frames_dict: dict[str, pd.DataFrame]) -> None:
+    db_path = st.session_state["db_path"]
+    ingest_frames_to_sqlite(db_path, frames_dict)
+    st.session_state["data"] = load_bundle_from_sqlite(db_path)
+
+
 def init_data_state():
+    if "db_path" not in st.session_state:
+        st.session_state["db_path"] = get_default_db_path()
+
     if "base_data" not in st.session_state:
         st.session_state["base_data"] = load_embedded_data()
 
-    if "data_overrides" not in st.session_state:
-        st.session_state["data_overrides"] = None  
+        base = st.session_state["base_data"]
+        frames = {
+            "Orders": base.orders.copy(),
+            "SKU": base.sku.copy(),
+            "Catalog": base.catalog.copy(),
+            "StockOuts": base.stockouts.copy(),
+        }
+        sync_sqlite_from_frames(frames)
 
-    if "data" not in st.session_state:
-        st.session_state["data"] = st.session_state["base_data"]
+    if "data_overrides" not in st.session_state:
+        st.session_state["data_overrides"] = None
+
+    # st.session_state["data"] est défini via sync_sqlite_from_frames
+
 
 def refresh_active_data():
     if st.session_state["data_overrides"] is None:
@@ -61,13 +82,16 @@ def refresh_active_data():
     else:
         st.session_state["data"] = bundle_from_frames(st.session_state["data_overrides"])
 
+
 init_data_state()
 refresh_active_data()
+
 
 def parse_upload(file) -> pd.DataFrame:
     if file.name.lower().endswith(".tsv"):
         return pd.read_csv(file, sep="\t")
     return pd.read_csv(file)
+
 
 def ensure_overrides_exist():
     if st.session_state["data_overrides"] is None:
@@ -79,9 +103,11 @@ def ensure_overrides_exist():
             "StockOuts": base.stockouts.copy(),
         }
 
+
 st.set_page_config(layout = "wide")
 load_css() # added this line to load a custom CSS
 st.sidebar.title("Navigation")
+
 
 pages = ["Import des données", "Data", "Dashboard", "Top Items", "Prévisions SKU", "Carte des Flux", "Analyse des Ruptures", "Optimisation Inventaire", "Performance Fournisseurs"]
 
@@ -148,9 +174,10 @@ if page == "Import des données":
                     "Catalog": catalog_df,
                     "StockOuts": stockouts_df,
                 }
-                refresh_active_data()
-                st.success("Override activé : toutes les pages utilisent maintenant ces données.")
+                sync_sqlite_from_frames(st.session_state["data_overrides"])
+                st.success("Override activé : données ingérées dans SQLite.")
                 st.rerun()
+
             except Exception as e:
                 st.error(f"Erreur pendant le chargement : {e}")
         else:
@@ -160,8 +187,18 @@ if page == "Import des données":
     with cols[0]:
         if st.button("Revenir aux données internes", key="reset_override_import"):
             st.session_state["data_overrides"] = None
-            refresh_active_data()
-            st.warning("Override désactivé : retour aux TSV internes.")
+
+            base = st.session_state["base_data"]
+            frames = {
+                "Orders": base.orders.copy(),
+                "SKU": base.sku.copy(),
+                "Catalog": base.catalog.copy(),
+                "StockOuts": base.stockouts.copy(),
+            }
+
+            sync_sqlite_from_frames(frames)
+
+            st.warning("Override désactivé : retour aux TSV internes (ré-ingérés dans SQLite).")
             st.rerun()
 
     with cols[1]:
