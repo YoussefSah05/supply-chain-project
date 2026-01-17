@@ -2,8 +2,10 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as echarts from "echarts";
+import { useAuth } from "../AuthContext.jsx";
 import { api } from "../api.js";
 import { formatCompact } from "../utils/format.js";
+import { getRoleDetails } from "../utils/roles.js";
 
 // Small helper hook to bind an ECharts instance to a ref
 function useEChart(option, deps) {
@@ -30,6 +32,12 @@ function useEChart(option, deps) {
 }
 
 export default function Dashboard() {
+  const { user } = useAuth();
+  const roleDetails = getRoleDetails(user?.role);
+  const accessLevel = roleDetails.accessLevel;
+  const canSeeCharts = accessLevel === "full" || accessLevel === "limited";
+  const canSeeRevenueMix = accessLevel === "full";
+  const showNotice = accessLevel === "restricted" || accessLevel === "kpi";
   const [mode, setMode] = useState("embedded"); // backend data mode
   const [kpis, setKpis] = useState(null);       // global KPI numbers
   const [freq, setFreq] = useState("W");        // weekly / monthly
@@ -55,100 +63,49 @@ export default function Dashboard() {
   }, [freq]);
 
   // Sales over time chart (revenue + units)
-  const option = useMemo(() => {
-    return {
-      tooltip: { trigger: "axis" },
-      legend: { textStyle: { color: "rgba(255,255,255,0.75)" } },
-      xAxis: {
-        type: "category",
-        data: ts.map((r) => r.period),
-        axisLabel: { color: "rgba(255,255,255,0.65)" },
-      },
-      yAxis: [
-        { type: "value", axisLabel: { color: "rgba(255,255,255,0.65)" } },
-        { type: "value", axisLabel: { color: "rgba(255,255,255,0.65)" } },
-      ],
-      series: [
-        {
-          name: "Revenue",
-          type: "line",
-          smooth: true,
-          data: ts.map((r) => r.total_revenue),
-          yAxisIndex: 0,
-        },
-        {
-          name: "Units",
-          type: "bar",
-          data: ts.map((r) => r.total_units),
-          yAxisIndex: 1,
-        },
-      ],
-      grid: { left: 40, right: 30, top: 40, bottom: 40 },
-    };
-  }, [ts]);
+  const chartRef = useEChart(
+    useMemo(
+      () => ({
+        tooltip: { trigger: "axis" },
+        legend: { data: ["Revenue", "Units"] },
+        xAxis: { type: "category", data: ts.map((d) => d.t) },
+        yAxis: [
+          { type: "value", name: "Revenue" },
+          { type: "value", name: "Units" },
+        ],
+        series: [
+          { name: "Revenue", type: "line", data: ts.map((d) => d.revenue) },
+          { name: "Units", type: "line", yAxisIndex: 1, data: ts.map((d) => d.units) },
+        ],
+      }),
+      [ts]
+    ),
+    [ts]
+  );
 
-  const chartRef = useEChart(option, [option]);
-
-  // Revenue mix for top items
-  const mixOption = useMemo(() => {
-    if (!topItems.length) {
-      return {
-        title: {
-          text: "No items to display yet",
-          left: "center",
-          textStyle: { color: "rgba(255,255,255,0.75)" },
-        },
-      };
-    }
-
-    return {
-      tooltip: { trigger: "item" },
-      legend: {
-        bottom: 0,
-        textStyle: { color: "rgba(255,255,255,0.7)" },
-      },
-      series: [
-        {
-          name: "Top Revenue Mix",
-          type: "pie",
-          radius: ["35%", "70%"],
-          roseType: "radius",
-          data: topItems.map((item) => ({
-            value: Number(item.total_revenue ?? 0),
-            name: item.Ref,
-          })),
-        },
-      ],
-    };
-  }, [topItems]);
-
-  const mixRef = useEChart(mixOption, [mixOption]);
+  // Revenue mix chart
+  const mixRef = useEChart(
+    useMemo(
+      () => ({
+        tooltip: { trigger: "item" },
+        series: [
+          {
+            type: "pie",
+            radius: ["40%", "70%"],
+            data: topItems.map((it) => ({ name: it.sku, value: it.revenue })),
+          },
+        ],
+      }),
+      [topItems]
+    ),
+    [topItems]
+  );
 
   return (
     <>
-      <div className="headerRow">
-        <div>
-          <div className="eyebrow">Supply Chain Control Tower</div>
-          <h2 className="pageTitle">Dashboard</h2>
-          <div className="pillGroup">
-            <div className="pill">
-              Data mode: <b>{mode}</b>
-            </div>
-            <div className="pill subtle">Live KPIs & demand pulse</div>
-          </div>
-        </div>
-
-        <select className="select" value={freq} onChange={(e) => setFreq(e.target.value)}>
-          <option value="W">Weekly</option>
-          <option value="M">Monthly</option>
-        </select>
-      </div>
-
-      {err ? <div className="err">{err}</div> : null}
-
-      <div className="grid kpis">
+      <div className="grid stats">
         <div className="card statCard">
-          <div className="cardTitle">Total Revenue</div>
+          <div className="cardTitle">Revenue</div>
           <div className="cardValue">{kpis ? formatCompact(kpis.total_revenue) : "—"}</div>
         </div>
 
@@ -179,16 +136,35 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="card" style={{ marginTop: 16 }}>
-        <div className="cardTitle">Sales Over Time</div>
-        <div style={{ height: 360 }} ref={chartRef} />
-      </div>
+      {showNotice ? (
+        <div className="card noticeCard" style={{ marginTop: 16 }}>
+          <div className="cardTitle">Limited visibility</div>
+          <div className="notice">
+            Your profile is set to <b>{roleDetails.label}</b>. Detailed trends and mix analytics are hidden to
+            protect sensitive data.
+          </div>
+        </div>
+      ) : null}
+
+      {canSeeCharts ? (
+        <div className="card" style={{ marginTop: 16 }}>
+          <div className="cardTitle">Sales Over Time</div>
+          <div style={{ height: 360 }} ref={chartRef} />
+        </div>
+      ) : null}
 
       <div className="grid insights" style={{ marginTop: 16 }}>
-        <div className="card">
-          <div className="cardTitle">Revenue Mix (Top Items)</div>
-          <div className="chartShell" ref={mixRef} />
-        </div>
+        {canSeeRevenueMix ? (
+          <div className="card">
+            <div className="cardTitle">Revenue Mix (Top Items)</div>
+            <div className="chartShell" ref={mixRef} />
+          </div>
+        ) : (
+          <div className="card mutedCard">
+            <div className="cardTitle">Revenue Mix (Top Items)</div>
+            <div className="notice">Revenue mix details are available to managers and admins only.</div>
+          </div>
+        )}
 
         <div className="card">
           <div className="cardTitle">Operational Notes</div>
