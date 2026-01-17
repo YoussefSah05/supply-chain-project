@@ -1,6 +1,7 @@
 import os
 import streamlit as st
 
+
 def load_css():
     base_dir = os.path.dirname(os.path.dirname(__file__))  # project root
     css_path = os.path.join(base_dir, "web", "style.css")
@@ -8,9 +9,11 @@ def load_css():
         with open(css_path, "r", encoding="utf-8") as f:
             st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
+
 def badge(text: str, kind: str = "info"):
     # kinds: info, success, warning, danger
     st.markdown(f'<span class="badge badge-{kind}">{text}</span>', unsafe_allow_html=True)
+
 
 def kpi(label: str, value: str, hint: str | None = None):
     hint_html = f'<div class="kpi-hint">{hint}</div>' if hint else ""
@@ -25,6 +28,7 @@ def kpi(label: str, value: str, hint: str | None = None):
         unsafe_allow_html=True,
     )
 
+
 def section(title: str, subtitle: str | None = None):
     sub = f'<div class="section-subtitle">{subtitle}</div>' if subtitle else ""
     st.markdown(
@@ -36,6 +40,7 @@ def section(title: str, subtitle: str | None = None):
         """,
         unsafe_allow_html=True,
     )
+
 
 def topbar(title: str, subtitle: str = ""):
     st.markdown(
@@ -49,6 +54,7 @@ def topbar(title: str, subtitle: str = ""):
         """,
         unsafe_allow_html=True,
     )
+
 
 def render_shell(page_title: str, page_subtitle: str = ""):
     """
@@ -67,6 +73,7 @@ def render_shell(page_title: str, page_subtitle: str = ""):
         else:
             badge("INTERNAL DATA", "success")
         st.markdown("</div>", unsafe_allow_html=True)
+
 
 def sidebar_brand(app_name="Supply Chain Globe"):
     st.sidebar.markdown(
