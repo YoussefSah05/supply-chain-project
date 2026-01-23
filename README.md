@@ -25,12 +25,16 @@ Ce projet de supply chain management propose une solution complète d'analyse et
 
 L'application permet de gérer l'ensemble de la chaîne d'approvisionnement : de l'analyse des ventes à l'optimisation des stocks, en passant par la prévision de la demande, l'analyse des ruptures de stock et l'évaluation de la performance des fournisseurs.
 
+Dans la webapp, les imports utilisateur alimentent une base **SQLite** (base locale).  Cela fournit une **source de vérité unique** partagée par toutes les routes de l’API, et prépare une future migration vers PostgreSQL.
+
 ## Fonctionnalités Principales
 
 ### 1. **Import et Validation des Données**
 - Chargement de 4 fichiers TSV essentiels : Catalogue, SKU, Commandes et Ruptures de stock
 - Validation automatique des colonnes requises
 - Stockage sécurisé des données en session
+- **Webapp : stockage du dataset actif dans une base SQLite**
+- Possibilité de revenir au dataset initial embarqué (mode “embedded”)
 
 ### 2. **Dashboard Global (Workshop #2)**
 - **KPI Clés** :
@@ -103,6 +107,8 @@ L'application permet de gérer l'ensemble de la chaîne d'approvisionnement : de
   │ ├── forecast_service.py       # Services de prévision
   │ └── webapp/                   # Webapp moderne (FastAPI + React)
   │     ├── backend/              # API FastAPI
+  │     │  ├── state.py            # État de l'application (embedded vs overrides)
+  │     │  ├── db_service.py       # Gestion SQLite (ingestion + chargement)
   │     │   ├── main.py
   │     │   └── routes/           # Routes API par domaine
   │     └── frontend/              # Interface React
@@ -143,3 +149,11 @@ Depuis le dossier `Workshop/src/` :
   ```
 
 L'application sera accessible sur `http://localhost:5173` (frontend) et l'API sur `http://localhost:8000`.
+
+## Données & Base SQLite (Webapp)
+
+- Par défaut, la webapp démarre avec un dataset **embarqué** (“embedded”).
+- Lorsqu’un utilisateur upload un fichier (ex. Orders), la table est **mise à jour** dans le dataset actif.
+- Le dataset actif est stocké dans une **base SQLite locale** côté backend, ce qui garantit la cohérence des pages et des calculs.
+
+> Objectif : une gestion de données plus fiable qu’un simple stockage “en mémoire”, tout en restant léger et facile à exécuter en local.
