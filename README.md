@@ -107,8 +107,8 @@ Dans la webapp, les imports utilisateur alimentent une base **SQLite** (base loc
   │ ├── forecast_service.py       # Services de prévision
   │ └── webapp/                   # Webapp moderne (FastAPI + React)
   │     ├── backend/              # API FastAPI
-  │     │  ├── state.py            # État de l'application (embedded vs overrides)
-  │     │  ├── db_service.py       # Gestion SQLite (ingestion + chargement)
+  │     │   ├── state.py            # État de l'application (embedded vs overrides)
+  │     │   ├── db_service.py       # Gestion SQLite (ingestion + chargement)
   │     │   ├── main.py
   │     │   └── routes/           # Routes API par domaine
   │     └── frontend/              # Interface React
