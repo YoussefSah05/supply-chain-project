@@ -1,11 +1,20 @@
 # Imports :
 
-import streamlit as st
 import os
+import sys
+from pathlib import Path
+
+import streamlit as st
 import pandas as pd
 import altair as alt
 import pydeck as pdk
 import numpy as np
+
+# Ensure project root is on sys.path so `src.*` imports work regardless of CWD.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from src.data_loader import *
 from src.analysis_service import (
     compute_global_kpis, 
@@ -844,5 +853,3 @@ elif page == "Performance Fournisseurs":
         # Risk analysis
         st.header("Analyse des Risques")
         st.dataframe(risk_df, width="stretch")
-
-
