@@ -167,7 +167,8 @@ supply-chain-project/
     │   └── StockOuts.tsv
     ├── runtime/                    # Base SQLite locale (webapp)
     ├── src/
-    │   ├── app.py                  # Application Streamlit (baseline)
+    │   ├── streamlit/              # Application Streamlit (baseline)
+    │   │   └── app.py
     │   ├── data_loader.py          # Chargement et validation des données
     │   ├── analysis_service.py     # Services d'analyse (KPIs, ABC, etc.)
     │   ├── forecast_service.py     # Services de prévision
@@ -191,9 +192,9 @@ supply-chain-project/
 
 ### Application Streamlit (Baseline)
 
-Depuis le dossier `Workshop/src/` :
+Depuis le dossier `Workshop/` :
   ```bash
-  streamlit run app.py
+  streamlit run src/streamlit/app.py
   ```
 
 ### Webapp Moderne (FastAPI + React)

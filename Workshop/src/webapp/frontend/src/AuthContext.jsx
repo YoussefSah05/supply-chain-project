@@ -137,7 +137,6 @@ export function AuthProvider({ children }) {
       if (!active) return;
       localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(parsedUsers));
       setUsers(parsedUsers);
-      // Ensure older persisted logins are cleared between sessions.
       localStorage.removeItem(STORAGE_KEYS.currentUser);
       setUser(loadCurrentUser(parsedUsers));
       setLoading(false);

@@ -20,7 +20,7 @@ def _sanitize(obj: Any) -> Any:
     - numpy floats -> python float
     - pandas timestamps -> ISO strings
     """
-    # helper used right before returning JSON (keeps FastAPI/JSON encoder happy)
+    # make values JSON-safe
     if obj is None:
         return None
 
@@ -79,7 +79,7 @@ def forecast_sku(
 
     out = df.copy()
 
-    # frontend expects a simple YYYY-MM-DD period string
+    # frontend expects YYYY-MM-DD period strings
     if "period" in out.columns:
         out["period"] = out["period"].astype("datetime64[ns]").dt.strftime("%Y-%m-%d")
 

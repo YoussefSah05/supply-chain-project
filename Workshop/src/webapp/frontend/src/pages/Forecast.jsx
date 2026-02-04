@@ -5,7 +5,7 @@ import SkuNavBar from "../components/SkuNavBar.jsx";
 import { SkuContext } from "../main.jsx";
 import { formatCompact } from "../utils/format.js";
 
-// simple ECharts wrapper to handle lifecycle + resize
+// ECharts wrapper for lifecycle + resize
 function Chart({ option }) {
   const ref = useRef(null);
 
@@ -28,7 +28,7 @@ function Chart({ option }) {
   return <div ref={ref} style={{ height: 460, width: "100%" }} />;
 }
 
-// helper to build shaded confidence bands
+// Build shaded confidence bands
 function bandSeries(low, high, name, opacity) {
   const diff = high.map((h, i) =>
     h == null || low[i] == null ? null : h - low[i]
@@ -123,7 +123,7 @@ export default function Forecast() {
     const bands = [];
     const traj = [];
 
-    // optional Monte Carlo paths
+    // Monte Carlo paths
     if (showTrajectories && Array.isArray(rows[0]?.samples)) {
       for (let i = 0; i < Math.min(rows[0].samples.length, 20); i++) {
         const s = rows.map((r) => r.samples?.[i]);

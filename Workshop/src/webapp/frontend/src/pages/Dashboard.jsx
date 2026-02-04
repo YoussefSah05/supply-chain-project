@@ -7,7 +7,7 @@ import { api } from "../api.js";
 import { formatCompact } from "../utils/format.js";
 import { getRoleDetails } from "../utils/roles.js";
 
-// Small helper hook to bind an ECharts instance to a ref
+// Hook to bind an ECharts instance to a ref
 function useEChart(option, deps) {
   const ref = useRef(null);
 

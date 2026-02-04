@@ -93,7 +93,6 @@ def clear_overrides() -> None:
 
 
 def has_overrides() -> bool:
-    # simple flag for current data mode
     return STATE.overrides is not None
 
 

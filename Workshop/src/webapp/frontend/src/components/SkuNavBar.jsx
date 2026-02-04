@@ -31,7 +31,7 @@ export default function SkuNavBar({
   // list of available SKUs fetched from backend
   const [skus, setSkus] = useState([]);
 
-  // simple loading flag for SKU fetch
+  // Loading flag for SKU fetch
   const [loading, setLoading] = useState(false);
 
   // load SKU list once on mount
