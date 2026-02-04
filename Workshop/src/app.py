@@ -1,7 +1,14 @@
 # Imports :
 
-import streamlit as st
 import os
+import sys
+from pathlib import Path
+
+project_root = str(Path(__file__).resolve().parents[1])
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+import streamlit as st
 import pandas as pd
 import altair as alt
 import pydeck as pdk
@@ -881,5 +888,3 @@ elif page == "Performance Fournisseurs":
         # Risk analysis
         st.header("Analyse des Risques")
         st.dataframe(risk_df, width="stretch")
-
-
