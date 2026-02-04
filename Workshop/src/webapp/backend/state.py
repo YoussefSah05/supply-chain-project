@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, Optional
 from pathlib import Path
 
@@ -17,7 +17,9 @@ class AppState:
     overrides: Optional[Dict[str, pd.DataFrame]] = None
 
     db_path: Path = get_default_db_path()
-    lock: threading.Lock = threading.Lock()
+    lock: threading.Lock = field(default_factory=threading.Lock)
+    cache: Optional[DataBundle] = None
+    version: int = 0
 
     def active_bundle_in_memory(self) -> DataBundle:
         if self.overrides is None:
@@ -43,11 +45,16 @@ _ingest = {
     "StockOuts": STATE.base.stockouts.copy(),
 }
 ingest_frames_to_sqlite(STATE.db_path, _ingest)
+STATE.cache = STATE.base
 
 
 def get_active_bundle() -> DataBundle:
     # public accessor used by all routes/services
-    return load_bundle_from_sqlite(STATE.db_path)
+    if STATE.cache is not None:
+        return STATE.cache
+    bundle = load_bundle_from_sqlite(STATE.db_path)
+    STATE.cache = bundle
+    return bundle
 
 
 def set_override_table(name: str, df: pd.DataFrame) -> None:
@@ -66,6 +73,8 @@ def set_override_table(name: str, df: pd.DataFrame) -> None:
             "StockOuts": active.stockouts,
         }
         ingest_frames_to_sqlite(STATE.db_path, frames)
+        STATE.cache = active
+        STATE.version += 1
 
 
 def clear_overrides() -> None:
@@ -79,8 +88,14 @@ def clear_overrides() -> None:
             "StockOuts": STATE.base.stockouts,
         }
         ingest_frames_to_sqlite(STATE.db_path, frames)
+        STATE.cache = STATE.base
+        STATE.version += 1
 
 
 def has_overrides() -> bool:
     # simple flag for current data mode
     return STATE.overrides is not None
+
+
+def get_data_version() -> int:
+    return STATE.version

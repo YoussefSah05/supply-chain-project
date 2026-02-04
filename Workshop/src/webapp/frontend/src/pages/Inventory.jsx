@@ -37,20 +37,51 @@ export default function Inventory() {
   const [filterAbc, setFilterAbc] = useState("all");
   const [err, setErr] = useState("");
 
+  const debouncedLeadTime = useDebouncedValue(leadTimeDays, 350);
+  const debouncedServiceLevel = useDebouncedValue(serviceLevel, 350);
+
   // Load inventory data
   useEffect(() => {
+    let active = true;
     (async () => {
       try {
         setErr("");
-        setSummary(await api.inventorySummary());
-        setAbcData(await api.inventoryAbcAnalysis());
-        setDoiData(await api.inventoryDaysOfInventory());
-        setRecommendations(await api.inventoryRecommendations(leadTimeDays, serviceLevel));
+        const [summaryRes, abcRes, doiRes] = await Promise.all([
+          api.inventorySummary(),
+          api.inventoryAbcAnalysis(),
+          api.inventoryDaysOfInventory(),
+        ]);
+        if (!active) return;
+        setSummary(summaryRes);
+        setAbcData(abcRes);
+        setDoiData(doiRes);
       } catch (e) {
+        if (!active) return;
         setErr(String(e));
       }
     })();
-  }, [leadTimeDays, serviceLevel]);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        setErr("");
+        const recs = await api.inventoryRecommendations(debouncedLeadTime, debouncedServiceLevel);
+        if (!active) return;
+        setRecommendations(recs);
+      } catch (e) {
+        if (!active) return;
+        setErr(String(e));
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [debouncedLeadTime, debouncedServiceLevel]);
 
   // ABC Analysis chart
   const abcOption = useMemo(() => {
@@ -418,4 +449,15 @@ export default function Inventory() {
       </div>
     </>
   );
+}
+
+function useDebouncedValue(value, delayMs) {
+  const [debounced, setDebounced] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delayMs);
+    return () => clearTimeout(timer);
+  }, [value, delayMs]);
+
+  return debounced;
 }
