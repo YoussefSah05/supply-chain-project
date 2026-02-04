@@ -89,6 +89,27 @@ Dans la webapp, les imports utilisateur alimentent une base **SQLite** (base loc
 - Python >=3.8
 - pip
 - Node.js >=18 + npm (pour le frontend)
+- Docker Desktop (optionnel, pour un lancement en un seul command)
+
+#### Installer Docker (macOS)
+1. Télécharger Docker Desktop (macOS) depuis le site officiel.
+2. Ouvrir le `.dmg` et déplacer Docker dans Applications.
+3. Lancer Docker Desktop et terminer l’installation.
+4. Vérifier dans le terminal :
+   ```bash
+   docker --version
+   docker compose version
+   ```
+
+#### Installer Docker (Windows)
+1. Télécharger Docker Desktop (Windows) depuis le site officiel.
+2. Lancer l’installer et accepter les options par défaut (WSL2 recommandé).
+3. Démarrer Docker Desktop et terminer la configuration.
+4. Vérifier dans PowerShell :
+   ```powershell
+   docker --version
+   docker compose version
+   ```
 
 ## Étapes d'installation
 
@@ -98,7 +119,16 @@ Dans la webapp, les imports utilisateur alimentent une base **SQLite** (base loc
    cd supply-chain-project
    ```
 
-2. **Installer les dépendances Python**
+2. **(Option Docker) Lancement rapide**
+   ```bash
+   cd Workshop
+   docker compose up --build
+   ```
+
+3. **Installation manuelle (sans Docker)**
+   Suivez les étapes ci-dessous.
+
+4. **Installer les dépendances Python**
    ```bash
    cd Workshop
    python -m venv .venv
@@ -108,7 +138,7 @@ Dans la webapp, les imports utilisateur alimentent une base **SQLite** (base loc
    pip install fastapi uvicorn pydantic python-multipart
    ```
 
-3. **Installer les dépendances frontend**
+5. **Installer les dépendances frontend**
    ```bash
    cd src/webapp/frontend
    npm install
@@ -119,6 +149,11 @@ Dans la webapp, les imports utilisateur alimentent une base **SQLite** (base loc
 supply-chain-project/
 ├── README.md
 └── Workshop/
+    ├── docker/                     # Dockerfiles + config Nginx
+    │   ├── Dockerfile.backend
+    │   ├── Dockerfile.frontend
+    │   └── nginx.conf
+    ├── docker-compose.yml
     ├── files/                      # Données TSV
     │   ├── Catalog.tsv
     │   ├── SKU.tsv
@@ -172,6 +207,22 @@ Depuis le dossier `Workshop/src/` :
 **Accès webapp** :
 - UI: `http://localhost:5173`
 - API: `http://localhost:8000`
+
+### Webapp Moderne via Docker
+
+Depuis le dossier `Workshop/` :
+  ```bash
+  docker compose up --build
+  ```
+
+**Accès webapp (Docker)** :
+- UI: `http://localhost:8080`
+- API: `http://localhost:8000`
+
+**Arrêter Docker** :
+  ```bash
+  docker compose down
+  ```
 
 ## Données & Base SQLite (Webapp)
 
