@@ -4,6 +4,8 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
 # Node / Frontend
 node_modules/
@@ -14,3 +16,8 @@ build/
 # Virtual environments
 .venv/
 venv/
+
+# Runtime / local artifacts
+runtime/
+*.db
+.coverage
