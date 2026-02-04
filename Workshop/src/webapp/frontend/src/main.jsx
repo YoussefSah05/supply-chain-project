@@ -99,7 +99,7 @@ function Layout() {
               </button>
             </div>
 
-            {/* just a quick reminder of where the backend is running */}
+            {/* Backend status */}
             <div className="notice" style={{ marginTop: 12 }}>
               Backend: <b>127.0.0.1:8000</b>
             </div>

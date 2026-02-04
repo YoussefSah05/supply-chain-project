@@ -43,7 +43,7 @@ class DataBundle:
 
     def summary(self) -> dict:
         """
-        Small helper used in UI as a log when uploading the files.
+        Used in UI for upload summaries.
 
         Returns counts based on expected column names.
         """

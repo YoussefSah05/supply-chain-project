@@ -5,7 +5,7 @@ Deterministic computations on a DataBundle.
 
 Design goals:
 - Explicit precondition checks (raise ValueError for invalid arguments).
-- Small helpers to keep code readable and testable.
+- Helpers and metrics used across the app.
 """
 
 from __future__ import annotations

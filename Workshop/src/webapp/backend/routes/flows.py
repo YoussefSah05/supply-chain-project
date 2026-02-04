@@ -13,7 +13,7 @@ router = APIRouter()
 
 
 def _scale_height(v: float, min_h: float = 3000.0, max_h: float = 120000.0) -> float:
-    """Simple log scaling for 3D column height (no helper dependency)."""
+    """Log scaling for 3D column height."""
     # keep heights readable on the map (log scale + clamped range)
     v = float(v) if v is not None else 0.0
     if not np.isfinite(v) or v < 0:
@@ -116,7 +116,7 @@ def flow_lanes(start: str, end: str, top_n: int = 80):
     flows["dst_lon"] = flows["Loc"].astype(str).map(lambda x: shops_map.get(x, {}).get("lon"))
     flows = flows.dropna(subset=["src_lat", "src_lon", "dst_lat", "dst_lon"]).copy()
 
-    # Arc width scaling (kept in a small range for visuals)
+    # Arc width scaling
     flows["arc_width"] = np.clip(np.log1p(flows["delivery_qty"]), 1.0, 8.0)
 
     # keep only the strongest lanes to avoid overplotting

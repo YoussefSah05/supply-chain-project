@@ -37,7 +37,6 @@ app.include_router(suppliers.router, prefix="/api/suppliers", tags=["suppliers"]
 
 @app.get("/api/health")
 def health():
-    # simple health + dataset mode endpoint
     bundle = get_active_bundle()
     nb_orders = int(bundle.orders["OrderId"].nunique()) if "OrderId" in bundle.orders.columns else 0
     mode = "overrides" if has_overrides() else "embedded"
