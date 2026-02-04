@@ -18,7 +18,8 @@ const STORAGE_KEYS = {
   users: "sc_users",
 };
 
-const DEFAULT_PASSWORD = "SupplyChain2024!";
+const DEFAULT_PASSWORD = "supplychain2026";
+const DEFAULT_PASSWORD_VERSION = "2026-02";
 
 const DEFAULT_USERS = [
   { id: "user-admin", name: "Alex Admin", email: "admin@supplychain.io", role: "admin" },
@@ -69,23 +70,28 @@ async function hashPassword(password, saltBase64) {
 }
 
 async function ensurePasswordHashes(users) {
-  const needsHash = users.some((u) => !u.passwordHash);
-  if (!needsHash) return users;
-
   const updated = [];
   for (const profile of users) {
-    if (profile.passwordHash) {
+    const isDefault = DEFAULT_USERS.some((u) => u.id === profile.id);
+    const needsDefaultUpdate =
+      isDefault && profile.passwordVersion !== DEFAULT_PASSWORD_VERSION;
+    if (profile.passwordHash && !needsDefaultUpdate) {
       updated.push(profile);
       continue;
     }
     const { hash, salt } = await hashPassword(DEFAULT_PASSWORD);
-    updated.push({ ...profile, passwordHash: hash, passwordSalt: salt });
+    updated.push({
+      ...profile,
+      passwordHash: hash,
+      passwordSalt: salt,
+      passwordVersion: isDefault ? DEFAULT_PASSWORD_VERSION : profile.passwordVersion,
+    });
   }
   return updated;
 }
 
 function loadCurrentUser(users) {
-  const raw = localStorage.getItem(STORAGE_KEYS.currentUser);
+  const raw = sessionStorage.getItem(STORAGE_KEYS.currentUser);
   if (!raw) return null;
 
   try {
@@ -131,6 +137,8 @@ export function AuthProvider({ children }) {
       if (!active) return;
       localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(parsedUsers));
       setUsers(parsedUsers);
+      // Ensure older persisted logins are cleared between sessions.
+      localStorage.removeItem(STORAGE_KEYS.currentUser);
       setUser(loadCurrentUser(parsedUsers));
       setLoading(false);
     })();
@@ -146,9 +154,9 @@ export function AuthProvider({ children }) {
     localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
 
     if (user) {
-      localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(user));
+      sessionStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(user));
     } else {
-      localStorage.removeItem(STORAGE_KEYS.currentUser);
+      sessionStorage.removeItem(STORAGE_KEYS.currentUser);
     }
   }, [users, user]);
 
@@ -158,7 +166,7 @@ export function AuthProvider({ children }) {
     const exists = users.some((u) => u.id === user.id);
     if (!exists) {
       setUser(null);
-      localStorage.removeItem(STORAGE_KEYS.currentUser);
+      sessionStorage.removeItem(STORAGE_KEYS.currentUser);
     }
   }, [users, user]);
 

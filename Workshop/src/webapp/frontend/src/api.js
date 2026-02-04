@@ -6,7 +6,7 @@ const CURRENT_USER_KEY = "sc_current_user";
 
 function getCurrentUserFromStorage() {
   try {
-    const raw = localStorage.getItem(CURRENT_USER_KEY);
+    const raw = sessionStorage.getItem(CURRENT_USER_KEY);
     if (!raw) return null;
     return JSON.parse(raw);
   } catch {

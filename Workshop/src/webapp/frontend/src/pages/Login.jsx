@@ -90,7 +90,7 @@ export default function Login() {
           <div className="authPanel">
             <div className="panelTitle">Demo access</div>
             <div className="notice">
-              Use any demo account below. Default password: <b>SupplyChain2024!</b>
+              Use any demo account below. Default password: <b>supplychain2026</b>
             </div>
             <div className="profileList" style={{ marginTop: 12 }}>
               {defaultProfiles.map((profile) => (
