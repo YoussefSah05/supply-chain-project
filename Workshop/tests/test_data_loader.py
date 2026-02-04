@@ -57,3 +57,29 @@ def test_bundle_from_frames_missing_keys_raises(catalog_df, sku_df, stockouts_df
     frames = {"Catalog": catalog_df, "SKU": sku_df, "StockOuts": stockouts_df}  # missing Orders
     with pytest.raises(KeyError):
         data_loader.bundle_from_frames(frames)
+
+
+def test_load_all_data(tsv_dir):
+    bundle = data_loader.load_all_data(
+        tsv_dir / "Catalog.tsv",
+        tsv_dir / "SKU.tsv",
+        tsv_dir / "Orders.tsv",
+        tsv_dir / "StockOuts.tsv",
+    )
+    assert bundle.orders is not None
+    assert bundle.sku is not None
+    assert bundle.catalog is not None
+    assert bundle.stockouts is not None
+
+
+def test_load_embedded_data_uses_files():
+    bundle = data_loader.load_embedded_data()
+    assert len(bundle.orders) > 0
+    assert len(bundle.sku) > 0
+    assert len(bundle.catalog) > 0
+    assert len(bundle.stockouts) > 0
+
+
+def test_read_tsv_missing_file_raises(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        data_loader._read_tsv(tmp_path / "missing.tsv")

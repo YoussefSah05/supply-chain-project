@@ -144,6 +144,12 @@ Dans la webapp, les imports utilisateur alimentent une base **SQLite** (base loc
    npm install
    ```
 
+6. **(Optionnel) Installer les dépendances de test**
+   ```bash
+   cd Workshop
+   pip install -r requirements-dev.txt
+   ```
+
 ### Structure du Projet
 ```text
 supply-chain-project/
@@ -222,6 +228,13 @@ Depuis le dossier `Workshop/` :
 **Arrêter Docker** :
   ```bash
   docker compose down
+  ```
+
+## Tests (Pytest)
+
+Depuis le dossier `Workshop/` :
+  ```bash
+  pytest
   ```
 
 ## Données & Base SQLite (Webapp)
