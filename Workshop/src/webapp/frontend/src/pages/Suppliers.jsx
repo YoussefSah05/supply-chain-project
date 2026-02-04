@@ -36,18 +36,31 @@ export default function Suppliers() {
 
   // Load supplier data
   useEffect(() => {
+    let active = true;
     (async () => {
       try {
         setErr("");
-        setSummary(await api.supplierSummary());
-        setPerformance(await api.supplierPerformance());
-        setLeadTimes(await api.supplierLeadTimes());
-        setRanking(await api.supplierRanking());
-        setRisk(await api.supplierRisk());
+        const [summaryRes, performanceRes, leadTimesRes, rankingRes, riskRes] = await Promise.all([
+          api.supplierSummary(),
+          api.supplierPerformance(),
+          api.supplierLeadTimes(),
+          api.supplierRanking(),
+          api.supplierRisk(),
+        ]);
+        if (!active) return;
+        setSummary(summaryRes);
+        setPerformance(performanceRes);
+        setLeadTimes(leadTimesRes);
+        setRanking(rankingRes);
+        setRisk(riskRes);
       } catch (e) {
+        if (!active) return;
         setErr(String(e));
       }
     })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Revenue distribution chart

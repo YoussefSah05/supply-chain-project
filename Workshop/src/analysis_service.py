@@ -640,6 +640,245 @@ def calculate_days_of_inventory(bundle: DataBundle) -> pd.DataFrame:
     return out
 
 
+def compute_inventory_recommendation_base(bundle: DataBundle) -> pd.DataFrame:
+    """
+    Precompute baseline metrics for inventory recommendations.
+
+    Output columns:
+      SKU, Ref, Brand, Loc, StockOnHand, avg_daily_demand,
+      forecast_mean_weekly, forecast_std_weekly, abc_class
+    """
+    from src.forecast_service import exponential_smoothing_forecast
+
+    orders = _prepare_orders(bundle.orders)
+    sku_df = bundle.sku.copy()
+
+    for col in ["StockOnHand"]:
+        if col in sku_df.columns:
+            sku_df[col] = pd.to_numeric(sku_df[col], errors="coerce").fillna(0.0)
+
+    if len(orders) == 0 or "SKU" not in sku_df.columns:
+        return pd.DataFrame(
+            columns=[
+                "SKU",
+                "Ref",
+                "Brand",
+                "Loc",
+                "StockOnHand",
+                "avg_daily_demand",
+                "forecast_mean_weekly",
+                "forecast_std_weekly",
+                "abc_class",
+            ]
+        )
+
+    orders["date"] = pd.to_datetime(orders["date"], errors="coerce")
+    orders = orders.dropna(subset=["date"])
+    if len(orders) == 0:
+        return pd.DataFrame(
+            columns=[
+                "SKU",
+                "Ref",
+                "Brand",
+                "Loc",
+                "StockOnHand",
+                "avg_daily_demand",
+                "forecast_mean_weekly",
+                "forecast_std_weekly",
+                "abc_class",
+            ]
+        )
+
+    sku_demand = (
+        orders.groupby("SKU", as_index=False)
+        .agg(
+            total_units=("DeliveryQty", "sum"),
+            total_days=("date", "nunique"),
+        )
+    )
+    sku_demand["avg_daily_demand"] = (
+        sku_demand["total_units"] / sku_demand["total_days"]
+    ).fillna(0.0)
+    sku_demand["SKU_str"] = sku_demand["SKU"].astype(str)
+
+    avg_daily_map = (
+        sku_demand.set_index("SKU_str")["avg_daily_demand"].to_dict()
+        if len(sku_demand) > 0
+        else {}
+    )
+
+    orders["SKU_str"] = orders["SKU"].astype(str)
+    orders["period"] = orders["date"].dt.to_period("W").dt.start_time
+    weekly = (
+        orders.groupby(["SKU_str", "period"], as_index=False)
+        .agg(total_units=("DeliveryQty", "sum"))
+        .sort_values(["SKU_str", "period"])
+        .reset_index(drop=True)
+    )
+
+    weekly_groups = {sku: grp for sku, grp in weekly.groupby("SKU_str")} if len(weekly) else {}
+
+    abc_df = compute_abc_analysis(bundle)
+    abc_map = (
+        abc_df.assign(SKU_str=abc_df["SKU"].astype(str)).set_index("SKU_str")["abc_class"].to_dict()
+        if len(abc_df) > 0 and "SKU" in abc_df.columns
+        else {}
+    )
+
+    stock_map = (
+        sku_df.assign(SKU_str=sku_df["SKU"].astype(str))
+        .groupby("SKU_str", as_index=False)["StockOnHand"]
+        .first()
+        .set_index("SKU_str")["StockOnHand"]
+        .to_dict()
+        if "SKU" in sku_df.columns
+        else {}
+    )
+
+    results = []
+    for sku in sku_df["SKU"].unique():
+        sku_str = str(sku)
+        current_stock = float(stock_map.get(sku_str, 0.0))
+        avg_daily = float(avg_daily_map.get(sku_str, 0.0))
+
+        grp = weekly_groups.get(sku_str)
+        if grp is not None and len(grp) >= 2:
+            ts_series = grp.set_index("period")["total_units"]
+            forecast_mean, forecast_std = exponential_smoothing_forecast(ts_series, horizon=1)
+            forecast_mean_weekly = float(forecast_mean[0]) if len(forecast_mean) > 0 else avg_daily * 7
+            forecast_std_weekly = float(forecast_std)
+        else:
+            forecast_mean_weekly = avg_daily * 7
+            forecast_std_weekly = avg_daily * 0.3 * 7
+
+        results.append(
+            {
+                "SKU": sku_str,
+                "StockOnHand": current_stock,
+                "avg_daily_demand": avg_daily,
+                "forecast_mean_weekly": forecast_mean_weekly,
+                "forecast_std_weekly": forecast_std_weekly,
+                "abc_class": abc_map.get(sku_str, "C"),
+            }
+        )
+
+    result_df = pd.DataFrame(results)
+
+    sku_cols = [c for c in ["SKU", "Ref", "Brand", "Loc"] if c in bundle.sku.columns]
+    sku_meta = bundle.sku[sku_cols].drop_duplicates("SKU") if "SKU" in sku_cols else pd.DataFrame(columns=sku_cols)
+    if "SKU" in sku_meta.columns:
+        sku_meta = sku_meta.assign(SKU=sku_meta["SKU"].astype(str))
+
+    out = result_df.merge(sku_meta, on="SKU", how="left")
+
+    for c in ["Ref", "Brand", "Loc"]:
+        if c not in out.columns:
+            out[c] = None
+
+    out = out[
+        [
+            "SKU",
+            "Ref",
+            "Brand",
+            "Loc",
+            "StockOnHand",
+            "avg_daily_demand",
+            "forecast_mean_weekly",
+            "forecast_std_weekly",
+            "abc_class",
+        ]
+    ]
+    return out
+
+
+def build_inventory_recommendations_from_base(
+    base: pd.DataFrame,
+    lead_time_days: int = 7,
+    service_level: float = 0.95,
+) -> pd.DataFrame:
+    """
+    Build inventory recommendations from a precomputed baseline dataframe.
+    """
+    if len(base) == 0:
+        return pd.DataFrame(
+            columns=[
+                "SKU",
+                "Ref",
+                "Brand",
+                "Loc",
+                "StockOnHand",
+                "avg_daily_demand",
+                "forecast_mean",
+                "forecast_std",
+                "safety_stock",
+                "reorder_point",
+                "current_status",
+                "abc_class",
+                "recommendation",
+            ]
+        )
+
+    z_scores = {0.90: 1.282, 0.95: 1.645, 0.99: 2.326}
+    z = z_scores.get(service_level, 1.645)
+    lead_time_weeks = max(1, lead_time_days / 7.0)
+
+    safety_stock = z * np.sqrt(lead_time_weeks) * base["forecast_std_weekly"]
+    reorder_point = base["avg_daily_demand"] * lead_time_days + safety_stock
+
+    current_stock = base["StockOnHand"]
+    current_status = np.select(
+        [
+            current_stock == 0,
+            current_stock < reorder_point,
+            current_stock < reorder_point * 1.5,
+        ],
+        ["Out of Stock", "Below ROP", "At ROP"],
+        default="Above ROP",
+    )
+
+    recommendations = []
+    for stock, rop in zip(current_stock, reorder_point):
+        if stock == 0:
+            rec = "URGENT: Reorder immediately"
+        elif stock < rop:
+            rec = f"Reorder now (current: {stock:.0f} < ROP: {rop:.0f})"
+        elif stock < rop * 1.2:
+            rec = "Monitor closely - approaching reorder point"
+        elif stock > rop * 3:
+            rec = "Excess inventory - consider reducing orders"
+        else:
+            rec = "Stock level optimal"
+        recommendations.append(rec)
+
+    out = base.copy()
+    out["forecast_mean"] = out["forecast_mean_weekly"]
+    out["forecast_std"] = out["forecast_std_weekly"]
+    out["safety_stock"] = safety_stock
+    out["reorder_point"] = reorder_point
+    out["current_status"] = current_status
+    out["recommendation"] = recommendations
+
+    out = out[
+        [
+            "SKU",
+            "Ref",
+            "Brand",
+            "Loc",
+            "StockOnHand",
+            "avg_daily_demand",
+            "forecast_mean",
+            "forecast_std",
+            "safety_stock",
+            "reorder_point",
+            "current_status",
+            "abc_class",
+            "recommendation",
+        ]
+    ]
+
+    return out
+
+
 def get_inventory_optimization_recommendations(
     bundle: DataBundle,
     lead_time_days: int = 7,
@@ -658,136 +897,8 @@ def get_inventory_optimization_recommendations(
       SKU, Ref, Brand, Loc, StockOnHand, avg_daily_demand, forecast_mean, forecast_std,
       safety_stock, reorder_point, current_status, abc_class, recommendation
     """
-    from src.forecast_service import get_sku_time_series, exponential_smoothing_forecast
-    
-    orders = _prepare_orders(bundle.orders)
-    sku_df = bundle.sku.copy()
-    
-    # Coerce numeric columns
-    for col in ["StockOnHand"]:
-        if col in sku_df.columns:
-            sku_df[col] = pd.to_numeric(sku_df[col], errors="coerce").fillna(0.0)
-    
-    if len(orders) == 0:
-        return pd.DataFrame(columns=["SKU", "Ref", "Brand", "Loc", "StockOnHand", "avg_daily_demand", 
-                                     "forecast_mean", "forecast_std", "safety_stock", "reorder_point", 
-                                     "current_status", "abc_class", "recommendation"])
-    
-    # Calculate average daily demand
-    orders["date"] = pd.to_datetime(orders["date"], errors="coerce")
-    orders = orders.dropna(subset=["date"])
-    
-    sku_demand = (
-        orders.groupby("SKU", as_index=False)
-        .agg(
-            total_units=("DeliveryQty", "sum"),
-            total_days=("date", "nunique")
-        )
-    )
-    sku_demand["avg_daily_demand"] = (
-        sku_demand["total_units"] / sku_demand["total_days"]
-    ).fillna(0.0)
-    
-    # Get ABC classification
-    abc_df = compute_abc_analysis(bundle)
-    
-    # For each SKU, get forecast and calculate recommendations
-    recommendations = []
-    
-    for sku in sku_df["SKU"].unique():
-        sku_str = str(sku)
-        current_stock = float(sku_df[sku_df["SKU"] == sku]["StockOnHand"].iloc[0] if len(sku_df[sku_df["SKU"] == sku]) > 0 else 0)
-        
-        # Get demand data
-        demand_row = sku_demand[sku_demand["SKU"] == sku]
-        avg_daily = float(demand_row["avg_daily_demand"].iloc[0]) if len(demand_row) > 0 else 0.0
-        
-        # Get forecast (weekly, convert to daily)
-        try:
-            ts_data = get_sku_time_series(bundle, sku_str, freq="W")
-            if len(ts_data) >= 2:
-                ts_series = ts_data.set_index("period")["total_units"]
-                forecast_mean, forecast_std = exponential_smoothing_forecast(ts_series, horizon=1)
-                forecast_mean_daily = forecast_mean[0] / 7.0 if len(forecast_mean) > 0 else avg_daily
-                forecast_std_daily = forecast_std / 7.0
-            else:
-                forecast_mean_daily = avg_daily
-                forecast_std_daily = avg_daily * 0.3  # Assume 30% variability
-        except:
-            forecast_mean_daily = avg_daily
-            forecast_std_daily = avg_daily * 0.3
-        
-        # Calculate safety stock and reorder point
-        safety_stock = calculate_safety_stock(
-            forecast_mean_daily * 7,  # Weekly mean
-            forecast_std_daily * 7,    # Weekly std
-            lead_time_days,
-            service_level
-        )
-        
-        reorder_point = calculate_reorder_point(
-            forecast_mean_daily,
-            lead_time_days,
-            safety_stock
-        )
-        
-        # Current status
-        if current_stock == 0:
-            status = "Out of Stock"
-        elif current_stock < reorder_point:
-            status = "Below ROP"
-        elif current_stock < reorder_point * 1.5:
-            status = "At ROP"
-        else:
-            status = "Above ROP"
-        
-        # Recommendation
-        if current_stock == 0:
-            rec = "URGENT: Reorder immediately"
-        elif current_stock < reorder_point:
-            rec = f"Reorder now (current: {current_stock:.0f} < ROP: {reorder_point:.0f})"
-        elif current_stock < reorder_point * 1.2:
-            rec = "Monitor closely - approaching reorder point"
-        elif current_stock > reorder_point * 3:
-            rec = "Excess inventory - consider reducing orders"
-        else:
-            rec = "Stock level optimal"
-        
-        # Get ABC class
-        abc_row = abc_df[abc_df["SKU"] == sku]
-        abc_class = abc_row["abc_class"].iloc[0] if len(abc_row) > 0 else "C"
-        
-        recommendations.append({
-            "SKU": sku_str,
-            "StockOnHand": current_stock,
-            "avg_daily_demand": avg_daily,
-            "forecast_mean": forecast_mean_daily * 7,  # Weekly
-            "forecast_std": forecast_std_daily * 7,    # Weekly
-            "safety_stock": safety_stock,
-            "reorder_point": reorder_point,
-            "current_status": status,
-            "abc_class": abc_class,
-            "recommendation": rec,
-        })
-    
-    result_df = pd.DataFrame(recommendations)
-    
-    # Join SKU metadata
-    sku_cols = [c for c in ["SKU", "Ref", "Brand", "Loc"] if c in bundle.sku.columns]
-    sku_meta = bundle.sku[sku_cols].drop_duplicates("SKU") if "SKU" in sku_cols else pd.DataFrame(columns=sku_cols)
-    
-    out = result_df.merge(sku_meta, on="SKU", how="left")
-    
-    for c in ["Ref", "Brand", "Loc"]:
-        if c not in out.columns:
-            out[c] = None
-    
-    # Reorder columns
-    out = out[["SKU", "Ref", "Brand", "Loc", "StockOnHand", "avg_daily_demand", 
-               "forecast_mean", "forecast_std", "safety_stock", "reorder_point", 
-               "current_status", "abc_class", "recommendation"]]
-    
-    return out
+    base = compute_inventory_recommendation_base(bundle)
+    return build_inventory_recommendations_from_base(base, lead_time_days, service_level)
 
 
 # Supplier Performance Functions
