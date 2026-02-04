@@ -88,6 +88,7 @@ Dans la webapp, les imports utilisateur alimentent une base **SQLite** (base loc
 ### Prérequis
 - Python >=3.8
 - pip
+- Node.js >=18 + npm (pour le frontend)
 
 ## Étapes d'installation
 
@@ -95,34 +96,55 @@ Dans la webapp, les imports utilisateur alimentent une base **SQLite** (base loc
    ```bash
    git clone https://github.com/YoussefSah05/supply-chain-project.git
    cd supply-chain-project
+   ```
 
-###  Structure du Projet
-  ```text
-  supply-chain-project/
-  └── Workshop/
-  ├── src/
-  │ ├── app.py                    # Application Streamlit (baseline)
-  │ ├── data_loader.py            # Chargement et validation des données
-  │ ├── analysis_service.py       # Services d'analyse (KPIs, ABC, etc.)
-  │ ├── forecast_service.py       # Services de prévision
-  │ └── webapp/                   # Webapp moderne (FastAPI + React)
-  │     ├── backend/              # API FastAPI
-  │     │   ├── state.py            # État de l'application (embedded vs overrides)
-  │     │   ├── db_service.py       # Gestion SQLite (ingestion + chargement)
-  │     │   ├── main.py
-  │     │   └── routes/           # Routes API par domaine
-  │     └── frontend/              # Interface React
-  │         └── src/
-  │             ├── pages/        # Pages de l'application
-  │             └── components/  # Composants réutilisables
-  ├── files/                      # Données TSV
-  │ ├── Catalog.tsv
-  │ ├── SKU.tsv
-  │ ├── Orders.tsv
-  │ └── StockOuts.tsv
-  ├── README.md
-  └── requirements.txt
-  ```
+2. **Installer les dépendances Python**
+   ```bash
+   cd Workshop
+   python -m venv .venv
+   source .venv/bin/activate  # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   # Dépendances webapp (si non incluses dans requirements.txt)
+   pip install fastapi uvicorn pydantic python-multipart
+   ```
+
+3. **Installer les dépendances frontend**
+   ```bash
+   cd src/webapp/frontend
+   npm install
+   ```
+
+### Structure du Projet
+```text
+supply-chain-project/
+├── README.md
+└── Workshop/
+    ├── files/                      # Données TSV
+    │   ├── Catalog.tsv
+    │   ├── SKU.tsv
+    │   ├── Orders.tsv
+    │   └── StockOuts.tsv
+    ├── runtime/                    # Base SQLite locale (webapp)
+    ├── src/
+    │   ├── app.py                  # Application Streamlit (baseline)
+    │   ├── data_loader.py          # Chargement et validation des données
+    │   ├── analysis_service.py     # Services d'analyse (KPIs, ABC, etc.)
+    │   ├── forecast_service.py     # Services de prévision
+    │   └── webapp/                 # Webapp moderne (FastAPI + React)
+    │       ├── backend/            # API FastAPI
+    │       │   ├── state.py        # État de l'application (embedded vs overrides)
+    │       │   ├── db_service.py   # Gestion SQLite (ingestion + chargement)
+    │       │   ├── main.py
+    │       │   └── routes/         # Routes API par domaine
+    │       └── frontend/           # Interface React
+    │           └── src/
+    │               ├── pages/      # Pages de l'application
+    │               └── components/ # Composants réutilisables
+    ├── web/                        # Fichiers géographiques
+    │   └── locations.json
+    ├── tests/
+    └── requirements.txt
+```
 
 ## Lancement de l'application
 
@@ -137,18 +159,19 @@ Depuis le dossier `Workshop/src/` :
 
 **Backend (FastAPI)** :
   ```bash
-  cd Workshop/src/webapp/backend
-  uvicorn main:app --reload --port 8000
+  cd Workshop
+  uvicorn src.webapp.backend.main:app --reload --port 8000
   ```
 
 **Frontend (React)** :
   ```bash
   cd Workshop/src/webapp/frontend
-  npm install
   npm run dev
   ```
 
-L'application sera accessible sur `http://localhost:5173` (frontend) et l'API sur `http://localhost:8000`.
+**Accès webapp** :
+- UI: `http://localhost:5173`
+- API: `http://localhost:8000`
 
 ## Données & Base SQLite (Webapp)
 
