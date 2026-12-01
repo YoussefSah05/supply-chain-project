@@ -62,6 +62,13 @@ All screenshots come from the real app running locally at 1440×900 on the embed
 [docs/showcase/use-cases.md](docs/showcase/use-cases.md) walks through four planner workflows with more captures. The
 "Live mode", "UTC 00:00" and "All systems nominal" badges in the shell are static placeholders, not live status.
 
+![Flows map for 2022 being orbited: purple supplier arcs and green store arcs over Europe](docs/assets/gifs/flows-map-rotate.gif)
+
+<sub>Recorded 2026-12-01 from the running app (headless Chrome, SwiftShader WebGL), real workshop data, no edits beyond
+trimming. The full 63-second walkthrough, from sign-in through dashboard, forecast, trajectories, inventory, stockouts
+and the flows map, is [control-tower-walkthrough-1440.mp4](docs/assets/videos/control-tower-walkthrough-1440.mp4)
+(1440×900, no audio).</sub>
+
 ## Architecture
 
 ```mermaid

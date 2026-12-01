@@ -1,7 +1,10 @@
 # Video storyboard
 
 Planning document for a product video of the Supply Chain Control Tower. Scenes either reuse an existing capture
-from `docs/assets/screenshots/` or are marked **TO RECORD**. No video has been recorded yet. Every recording uses the
+from `docs/assets/screenshots/` or are marked **TO RECORD**. A raw screen recording now exists: `docs/assets/videos/control-tower-walkthrough-1440.mp4` (63 s, 1440×900,
+recorded 2026-12-01 with Playwright against the local app; no cursor is drawn, because the browser ran headless). It
+covers scenes 2, 3, 4, 6, 7, 8 and 10 and can be cut into the edit below; `docs/assets/gifs/flows-map-rotate.gif` is
+the 8 s map orbit. Scenes still marked **TO RECORD** need a cursor, hover tooltips or a terminal. Every recording uses the
 local app on the embedded workshop dataset at 1440×900. Two rules apply to all footage:
 
 - Do not show the Suppliers page tables, the supplier bar chart, the Data Manager Orders editor header, or the
