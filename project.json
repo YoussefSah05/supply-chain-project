@@ -1,0 +1,112 @@
+{
+  "schema": "youssefsah05.project/1",
+  "slug": "supply-chain-project",
+  "name": "Supply Chain Control Tower",
+  "tagline": "Retail sales analysis, probabilistic demand forecasting and inventory analytics in a FastAPI + React app.",
+  "description": "A team school project built on two supply-chain workshops (sales analysis and demand forecasting) provided by an industry partner. A pandas/NumPy service layer computes KPIs, ABC classes, safety stock and reorder points, stockout impact and supplier scores. It also produces SKU-level forecasts with Holt smoothing, optional seasonal decomposition and Monte Carlo P10–P90 quantiles. FastAPI serves the results from a SQLite-backed active dataset to a React dashboard with ECharts charts and a deck.gl 3D flows map. A Streamlit prototype that uses the same services is kept as the phase-1 baseline.",
+  "category": "web-app",
+  "status": "complete",
+  "visibility": "public",
+  "repository": {
+    "url": "https://github.com/YoussefSah05/supply-chain-project",
+    "default_branch": "main",
+    "documented_revision": "dcd1c3af913d925bd114112408f28dbf5cbef5d0"
+  },
+  "live_url": null,
+  "license": null,
+  "period": { "start": "2025-10", "end": "2026-04" },
+  "team": {
+    "type": "team",
+    "owner_role": "Youssef Sahraoui (48 commits): developed the Streamlit prototype further (data loader, embedded/imported data management, stock and flows map); migrated it to FastAPI + React (backend app, state, schemas and most routes; Dashboard, Data Manager, Top Items, Forecast and Flows Map pages); added the inventory, stockout and supplier analysis services; built the client-side sign-in, role-based navigation, user management and version-keyed caching; wrote the pytest suite and the Docker Compose setup; refactored the forecast service.",
+    "credits": [
+      "Soufiane Sondali (30 commits): imported the dataset and organised the repository, wrote the early analysis and forecast service functions, integrated SQLite (db_service.py, SQLite-backed state), and built the Inventory, Stockouts and Suppliers React pages.",
+      "Achraf Badali (3 commits): wrote the first Streamlit app.py and the forecasting method (Holt smoothing, seasonal decomposition, Monte Carlo quantiles) that the forecast service is built on."
+    ]
+  },
+  "stack": {
+    "languages": ["Python", "JavaScript"],
+    "frameworks": ["FastAPI", "Pydantic", "Uvicorn", "React 18", "React Router", "Vite", "Streamlit"],
+    "data": ["pandas", "NumPy", "SQLite", "TSV"],
+    "ml": ["Holt exponential smoothing", "multiplicative seasonal decomposition", "Monte Carlo quantile forecasting"],
+    "infra": ["Docker Compose", "nginx", "pytest"]
+  },
+  "features": [
+    { "title": "Probabilistic SKU forecasts", "detail": "Holt smoothing (alpha 0.3, beta 0.1) with optional multiplicative seasonality (period 4 weekly / 12 monthly) and seeded Monte Carlo sampling producing P10/P25/P50/P75/P90 per period.", "evidence": "Workshop/src/forecast_service.py" },
+    { "title": "Inventory policy", "detail": "Safety stock = z * sqrt(lead time in weeks) * weekly forecast error; reorder point = average daily demand * lead time + safety stock; lead time and service level (90/95/99 %) are user inputs.", "evidence": "Workshop/src/analysis_service.py" },
+    { "title": "ABC classification and days of inventory", "detail": "SKUs classed A/B/C at 80 % / 95 % cumulative revenue; stock status derived from days of inventory.", "evidence": "Workshop/src/analysis_service.py" },
+    { "title": "Stockout analysis", "detail": "Stockout frequency, duration and estimated lost revenue (stockout days * average daily revenue on days without a stockout).", "evidence": "Workshop/src/analysis_service.py" },
+    { "title": "Supplier scoring", "detail": "Weighted score of revenue (0.4), reliability (0.3), order frequency (0.2) and average order value (0.1); lead time approximated from intervals between orders.", "evidence": "Workshop/src/analysis_service.py" },
+    { "title": "3D flows map", "detail": "deck.gl arcs from suppliers to stores over a MapLibre basemap, columns for stock on order and on hand, filtered by date range.", "evidence": "Workshop/src/webapp/frontend/src/pages/FlowsMap.jsx" },
+    { "title": "TSV import with validation", "detail": "Upload all four tables or replace one; required columns are checked before ingestion into SQLite; rows are editable in the browser; reset to the embedded dataset.", "evidence": "Workshop/src/webapp/backend/routes/data.py" },
+    { "title": "Role-based UI demo", "detail": "Five demo roles control page visibility; accounts and PBKDF2 hashes live in browser storage only. Not access control: the API has no authentication.", "evidence": "Workshop/src/webapp/frontend/src/AuthContext.jsx" }
+  ],
+  "technical_highlights": [
+    { "title": "Shared service layer", "detail": "Analysis and forecast logic is plain pandas/NumPy, used by both the Streamlit prototype and the FastAPI routes.", "evidence": "Workshop/src/streamlit/app.py" },
+    { "title": "SQLite active dataset with version counter", "detail": "Uploads become override tables; the full bundle is re-ingested into SQLite and a version counter increments, keying lru_cache on inventory and supplier endpoints.", "evidence": "Workshop/src/webapp/backend/state.py" },
+    { "title": "Tested service and API layers", "detail": "41 pytest tests (12 modules) covering loaders, services, SQLite round trips, state and routes via TestClient.", "evidence": "Workshop/tests" }
+  ],
+  "architecture_decisions": [
+    { "decision": "Move from a Streamlit script to FastAPI + React", "reason": "Keep the analysis reusable behind an API and build a multi-page UI with richer charts and a 3D map.", "evidence": "Workshop/src/webapp" },
+    { "decision": "SQLite as the single active dataset", "reason": "The original README states it gives one source of truth shared by all API routes instead of per-session memory, and prepares a later PostgreSQL migration.", "evidence": "Workshop/src/db_service.py" },
+    { "decision": "Quantile forecasts instead of point forecasts", "reason": "Follows the probabilistic approach of the partner's demand-forecasting workshop.", "evidence": "Workshop/src/forecast_service.py" }
+  ],
+  "use_cases": [
+    { "title": "Read the state of the business", "summary": "Dashboard KPIs, weekly sales and the supplier-to-store flows map.", "doc": "docs/showcase/use-cases.md#1-read-the-state-of-the-business" },
+    { "title": "Forecast demand with uncertainty bands", "summary": "Run a seeded Monte Carlo forecast for one SKU and read P10–P90.", "doc": "docs/showcase/use-cases.md#2-forecast-demand-for-one-sku-with-uncertainty-bands" },
+    { "title": "Decide what to reorder", "summary": "Safety stock, reorder point, ABC class and a recommendation per SKU.", "doc": "docs/showcase/use-cases.md#3-decide-what-to-reorder" },
+    { "title": "Find stockouts that cost revenue", "summary": "Stockout trends, top SKUs and the estimated lost revenue.", "doc": "docs/showcase/use-cases.md#4-find-stockouts-that-cost-revenue" },
+    { "title": "Load a new dataset", "summary": "Validated TSV/CSV import into SQLite, row editing and reset.", "doc": "docs/showcase/use-cases.md#5-load-a-new-dataset" }
+  ],
+  "challenges": [
+    { "problem": "Imports and edits held in per-session memory diverged between pages.", "solution": "Ingest the active dataset into SQLite and read it through one state accessor.", "evidence": "Workshop/src/webapp/backend/state.py" },
+    { "problem": "Inventory and supplier pages recomputed heavy aggregations on every request.", "solution": "lru_cache keyed on a data-version counter that changes only on import or reset.", "evidence": "Workshop/src/webapp/backend/routes/inventory.py" },
+    { "problem": "The dataset has no promised or actual delivery dates.", "solution": "Approximate supplier lead time from intervals between orders (documented as a proxy).", "evidence": "Workshop/src/analysis_service.py" }
+  ],
+  "verified_results": [
+    { "result": "41 tests passed", "source": "pytest run from Workshop/", "conditions": "2026-12-01, Python 3.11.16, requirements.txt + requirements-dev.txt, revision dcd1c3af" },
+    { "result": "Backend health on the embedded dataset reports 105,703 distinct orders", "source": "GET /api/health", "conditions": "2026-12-01, local uvicorn, embedded dataset" }
+  ],
+  "media": {
+    "hero": {
+      "path": "docs/assets/screenshots/forecast-bands-monthly-1440.webp",
+      "alt": "Forecast chart for SKU 10014552/Berlin: monthly demand history then a 12-month P10–P90 band",
+      "caption": "Forecast page at 1440×900 on the embedded workshop dataset: monthly buckets, 12-month horizon, 250 samples, seed 42.",
+      "data": "real"
+    },
+    "gallery": [
+      { "path": "docs/assets/screenshots/dashboard-kpis-1440.webp", "alt": "Dashboard KPI tiles and weekly revenue/units chart", "caption": "Global KPIs and weekly sales, 2019-02 to 2022-12.", "data": "real" },
+      { "path": "docs/assets/screenshots/inventory-abc-status-1440.webp", "alt": "Inventory KPIs, ABC donut and stock status pie", "caption": "ABC classes and stock status at 7-day lead time, 95 % service level.", "data": "real" },
+      { "path": "docs/assets/screenshots/inventory-recommendations-1440.webp", "alt": "Inventory recommendations table", "caption": "Safety stock, reorder point and recommendation per store-level SKU.", "data": "real" },
+      { "path": "docs/assets/screenshots/stockouts-trend-impact-1440.webp", "alt": "Stockout KPIs and weekly trend chart", "caption": "Stockout days, SKUs affected and estimated lost revenue over time.", "data": "real" },
+      { "path": "docs/assets/screenshots/stockouts-revenue-impact-1440.webp", "alt": "Top stockout SKUs and revenue impact chart", "caption": "Which SKUs' stockouts cost the most (heuristic estimate).", "data": "real" },
+      { "path": "docs/assets/screenshots/flows-map-2022-1440.webp", "alt": "3D flows map of supplier-to-store arcs over Europe", "caption": "21 supplier→store lanes for 2022.", "data": "real" },
+      { "path": "docs/assets/screenshots/data-manager-import-1440.webp", "alt": "Data Manager upload panel and table controls", "caption": "TSV/CSV import and table editor (top 485 px of the viewport).", "data": "real" },
+      { "path": "docs/assets/screenshots/sign-in-demo-roles-1440.webp", "alt": "Sign-in page with five demo accounts", "caption": "Client-side demo sign-in with five roles.", "data": "real" }
+    ],
+    "videos": [{ "status": "planned", "storyboard": "docs/showcase/video-storyboard.md" }]
+  },
+  "libraries": [
+    { "name": "pandas", "role": "data wrangling and aggregation", "owner": "third-party" },
+    { "name": "NumPy", "role": "smoothing, sampling and percentiles", "owner": "third-party" },
+    { "name": "FastAPI", "role": "HTTP API", "owner": "third-party" },
+    { "name": "ECharts", "role": "charts", "owner": "third-party" },
+    { "name": "deck.gl", "role": "3D arcs and columns", "owner": "third-party" },
+    { "name": "MapLibre GL", "role": "basemap", "owner": "third-party" },
+    { "name": "Streamlit", "role": "phase-1 prototype UI", "owner": "third-party" }
+  ],
+  "related_projects": [],
+  "portfolio": {
+    "positioning": "Probabilistic demand forecasting and inventory analytics, from a Streamlit prototype to a FastAPI + React app, built as a team of three.",
+    "priority": null,
+    "do_not_claim": [
+      "Naming the partner company or the workshop organiser",
+      "Secure authentication or authorisation (roles are a client-side UI demo; the API is unauthenticated)",
+      "Forecast accuracy metrics (no backtest exists in the repo)",
+      "Real-time stock representation or live data",
+      "A hosted deployment",
+      "Measured supplier lead times (they are a proxy from order intervals)",
+      "Test coverage percentage (only stated in a commit message, not reproduced)",
+      "Solo authorship"
+    ]
+  }
+}
